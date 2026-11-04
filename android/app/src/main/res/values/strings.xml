@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen widget texts shown before the app sends its own. -->
+<resources>
+    <string name="widget_name">Balance</string>
+    <string name="widget_description">Your total balance and this month\'s spending, with a button to add a transaction.</string>
+    <string name="widget_label">Total balance</string>
+    <string name="widget_add">Add a transaction</string>
+    <string name="widget_open_app">Open the app to see your balance</string>
+</resources>

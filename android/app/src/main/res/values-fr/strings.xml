@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Solde</string>
+    <string name="widget_description">Votre solde total et vos dépenses du mois, avec un bouton pour ajouter une transaction.</string>
+    <string name="widget_label">Solde total</string>
+    <string name="widget_add">Ajouter une transaction</string>
+    <string name="widget_open_app">Ouvrez l\'app pour voir votre solde</string>
+</resources>
