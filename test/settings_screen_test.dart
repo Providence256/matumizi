@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:expense_tracker/features/settings/data/notification_settings.dart';
-import 'package:expense_tracker/features/settings/presentation/settings_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/features/settings/data/notification_settings_repository.dart';
+import 'package:matumizi/src/features/settings/presentation/settings_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,11 +33,11 @@ void main() {
   Widget app() => ProviderScope(
     overrides: [
       dataStoreProvider.overrideWithValue(FakeDataStore()),
-      notificationSettingsProvider.overrideWith(
-        (ref) => NotificationSettingsController(flags),
+      notificationSettingsRepositoryProvider.overrideWithValue(
+        NotificationSettingsRepository(flags),
       ),
     ],
-    child: MaterialApp(
+    child: const MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: SettingsScreen(),
@@ -73,6 +73,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.widget<Switch>(alertsSwitch).value, isFalse);
-    expect(flags.get(NotificationSettingsController.budgetAlertsKey), isFalse);
+    expect(flags.get(NotificationSettingsRepository.budgetAlertsKey), isFalse);
   });
 }

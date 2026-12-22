@@ -1,13 +1,14 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:expense_tracker/core/storage/attachment_storage.dart';
-import 'package:expense_tracker/features/authentication/data/auth_repository.dart';
-import 'package:expense_tracker/features/authentication/domain/app_user.dart';
-import 'package:expense_tracker/features/profile/data/profile_photo.dart';
-import 'package:expense_tracker/features/profile/presentation/profile_screen.dart';
-import 'package:expense_tracker/features/profile/presentation/widgets/user_avatar.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
+import 'package:matumizi/src/features/profile/data/profile_photo_repository.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
+import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
+import 'package:matumizi/src/features/authentication/domain/app_user.dart';
+import 'package:matumizi/src/features/profile/presentation/profile_photo_controller.dart';
+import 'package:matumizi/src/features/profile/presentation/profile_screen.dart';
+import 'package:matumizi/src/features/profile/presentation/widgets/user_avatar.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,7 +75,7 @@ void main() {
   group('ProfilePhotoController', () {
     late Directory dir;
     late Box<String> preferences;
-    late AttachmentStorage storage;
+    late AttachmentRepository storage;
 
     setUp(() async {
       dir = await Directory.systemTemp.createTemp('profile_photo');
@@ -82,7 +83,7 @@ void main() {
         'prefs${DateTime.now().microsecondsSinceEpoch}',
         bytes: Uint8List(0),
       );
-      storage = AttachmentStorage(Directory(p.join(dir.path, 'docs')));
+      storage = AttachmentRepository(Directory(p.join(dir.path, 'docs')));
     });
 
     tearDown(() async {
@@ -93,11 +94,21 @@ void main() {
     File picked(String name) =>
         File(p.join(dir.path, name))..writeAsStringSync(name);
 
-    ProfilePhotoController controller(String uid) => ProfilePhotoController(
-      uid: uid,
-      preferences: preferences,
-      storage: storage,
-    );
+    /// A new container each time, so the photo is read again from storage.
+    ProfilePhotoController controller(String uid) {
+      final container = ProviderContainer(
+        overrides: [
+          profilePhotoRepositoryProvider.overrideWithValue(
+            ProfilePhotoRepository(preferences),
+          ),
+          attachmentRepositoryProvider.overrideWithValue(storage),
+        ],
+      );
+      addTearDown(container.dispose);
+      // Auto-disposed otherwise: nothing else listens to it here.
+      container.listen(profilePhotoProvider(uid), (_, _) {});
+      return container.read(profilePhotoProvider(uid).notifier);
+    }
 
     test('upload, replace and remove', () async {
       final photo = controller('u1');
@@ -189,19 +200,18 @@ void main() {
       overrides: [
         authRepositoryProvider.overrideWithValue(auth),
         currentUserProvider.overrideWith((ref) => Stream.value(providence)),
-        profilePhotoProvider.overrideWith(
-          (ref, uid) => ProfilePhotoController(
-            uid: uid,
-            preferences: preferences,
-            storage: AttachmentStorage(Directory.systemTemp),
-          ),
+        profilePhotoRepositoryProvider.overrideWithValue(
+          ProfilePhotoRepository(preferences),
+        ),
+        attachmentRepositoryProvider.overrideWithValue(
+          AttachmentRepository(Directory.systemTemp),
         ),
       ],
-      child: ToastificationWrapper(
+      child: const ToastificationWrapper(
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const ProfileScreen(),
+          home: ProfileScreen(),
         ),
       ),
     );

@@ -1,14 +1,16 @@
 import 'dart:typed_data';
 
-import 'package:expense_tracker/core/sync/sync_codecs.dart';
-import 'package:expense_tracker/features/budget/presentation/budgets_screen.dart';
-import 'package:expense_tracker/features/goals/data/goals_repository.dart';
-import 'package:expense_tracker/features/goals/domain/savings_goal.dart';
-import 'package:expense_tracker/features/goals/presentation/add_goal_screen.dart';
-import 'package:expense_tracker/features/goals/presentation/goal_details_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
+import 'package:matumizi/src/features/sync/data/planning_codecs.dart';
+import 'package:matumizi/src/features/budget/presentation/budgets_screen.dart';
+import 'package:matumizi/src/features/goals/data/goals_repository.dart';
+import 'package:matumizi/src/features/goals/domain/savings_goal.dart';
+import 'package:matumizi/src/features/goals/presentation/add_goal_screen.dart';
+import 'package:matumizi/src/features/goals/presentation/widgets/goal_deadline_picker.dart';
+import 'package:matumizi/src/features/goals/presentation/goal_details_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -240,6 +242,52 @@ void main() {
       expect(saved.deadline, isNull);
       // Lets the "Goal saved" toast close.
       await tester.pump(const Duration(seconds: 4));
+    });
+
+    testWidgets('sets a deadline from a shortcut, with the monthly effort', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(app(const AddGoalScreen()));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(0), 'New bike');
+      await tester.enterText(find.byType(TextField).at(1), '1200');
+      await tester.tap(find.text(en.yearsCount(2)));
+      await tester.pumpAndSettle();
+
+      final now = DateTime.now();
+      final expected = GoalDeadlinePicker.inMonths(
+        24,
+        DateTime(now.year, now.month, now.day),
+      );
+      expect(
+        find.text(en.deadlineOn(DateFormat.yMMMd().format(expected))),
+        findsOneWidget,
+      );
+      expect(find.textContaining('/month until'), findsOneWidget);
+
+      await tester.tap(find.text(en.createAGoal).last);
+      await settle(tester);
+      expect(goals.values.single.deadline, expected);
+
+      // Lets the "Goal saved" toast close.
+      await tester.pump(const Duration(seconds: 4));
+    });
+
+    testWidgets('a deadline shortcut keeps the day, or the month\'s last', (
+      tester,
+    ) async {
+      expect(
+        GoalDeadlinePicker.inMonths(1, DateTime(2027, 1, 31)),
+        DateTime(2027, 2, 28),
+      );
+      expect(
+        GoalDeadlinePicker.inMonths(12, DateTime(2026, 12, 2)),
+        DateTime(2027, 12, 2),
+      );
     });
 
     testWidgets('adds money, refuses to withdraw more than saved', (

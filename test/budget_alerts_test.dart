@@ -1,8 +1,8 @@
-import 'package:expense_tracker/features/budget/application/budget_alert_service.dart';
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/budget/domain/budget_alerts.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/features/budget/application/budget_alert_service.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/budget/domain/budget_alerts.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/l10n.dart';

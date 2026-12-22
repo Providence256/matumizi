@@ -51,18 +51,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDQsSMCobYzED6mPeXM2xX-JrUAREktdtA',
-    appId: '1:567896834896:android:dcdc66a63243ea6c5ae255',
+    appId: '1:567896834896:android:0084b78e6d1c8d475ae255',
     messagingSenderId: '567896834896',
     projectId: 'expense-tracker-96bbb',
     storageBucket: 'expense-tracker-96bbb.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyD91ctzWSYcjsnuli7xMogCYCK0U0x-gxw',
-    appId: '1:567896834896:ios:08cc7091a347c1615ae255',
+    appId: '1:567896834896:ios:32c17f26598e7c565ae255',
     messagingSenderId: '567896834896',
     projectId: 'expense-tracker-96bbb',
     storageBucket: 'expense-tracker-96bbb.firebasestorage.app',
-    iosBundleId: 'com.example.expenseTracker',
+    iosBundleId: 'app.matumizi',
   );
 }

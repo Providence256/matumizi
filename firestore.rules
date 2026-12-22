@@ -1,11 +1,63 @@
 rules_version = '2';
 
-// Each user reads and writes only their own data, under users/<uid>/.
-// Everything else is refused.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Keep in step with UserSync.allCollections (checked by
+    // test/firestore_rules_test.dart).
+    function isModelCollection(collection) {
+      return collection in [
+        'accounts', 'categories', 'transactions', 'transfers', 'budgets',
+        'reminders', 'recurring', 'goals', 'goalContributions', 'debts',
+        'debtPayments'
+      ];
+    }
+
+    // Common shape of every write: a soft delete, or live data.
+    function isEnvelope() {
+      let doc = request.resource.data;
+      return doc.updatedAt == request.time
+        && doc.deleted is bool
+        && (doc.deleted
+          ? doc.keys().hasOnly(['deleted', 'updatedAt'])
+          : doc.keys().hasOnly(['data', 'deleted', 'updatedAt'])
+            && doc.data is map);
+    }
+
+    // A model: its id is the document id, and no model has many fields.
+    function isModel(docId) {
+      let doc = request.resource.data;
+      return isEnvelope()
+        && (doc.deleted
+          || (doc.data.id == docId && doc.data.size() <= 30));
+    }
+
+    // The single settings document, users/<uid>/settings/profile.
+    function isSettings() {
+      let doc = request.resource.data;
+      return isEnvelope()
+        && (doc.deleted
+          || (doc.data.keys().hasOnly(['defaultCurrency', 'didAddFirstAccount'])
+            && (!('defaultCurrency' in doc.data)
+              || doc.data.defaultCurrency == null
+              || doc.data.defaultCurrency is map)
+            && (!('didAddFirstAccount' in doc.data)
+              || doc.data.didAddFirstAccount is bool)));
+    }
+
     match /users/{uid}/{collection}/{docId} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      // Account deletion (app and web page) reads then deletes everything.
+      allow read, delete: if isOwner(uid)
+        && (isModelCollection(collection) || collection == 'settings');
+
+      allow create, update: if isOwner(uid)
+        && docId.size() <= 128
+        && ((isModelCollection(collection) && isModel(docId))
+          || (collection == 'settings' && docId == 'profile' && isSettings()));
     }
   }
 }

@@ -1,0 +1,32 @@
+{%- assign t = site.data[page.lang] -%}
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+
+	<title>{% if page.title %}{{ page.title }} · {{ site.app_name }}{% else %}{{ t.page_title }}{% endif %}</title>
+	<meta name="description" content="{{ t.app_description }}">
+	<link rel="canonical" href="{{ site.canonical_url }}{{ page.url }}">
+	<link rel="alternate" hreflang="fr" href="{{ site.canonical_url }}{% if page.alternate and page.lang == 'en' %}{{ page.alternate }}{% elsif page.lang == 'fr' %}{{ page.url }}{% else %}/{% endif %}">
+	<link rel="alternate" hreflang="en" href="{{ site.canonical_url }}{% if page.alternate and page.lang == 'fr' %}{{ page.alternate }}{% elsif page.lang == 'en' %}{{ page.url }}{% else %}/en/{% endif %}">
+
+	<link rel="icon" href="{{ site.app_icon | relative_url }}">
+	<link rel="apple-touch-icon" href="{{ site.app_icon | relative_url }}">
+
+	<!-- Preview shown when the link is shared on social networks -->
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="{% if page.title %}{{ page.title }} · {{ site.app_name }}{% else %}{{ t.page_title }}{% endif %}">
+	<meta property="og:site_name" content="{{ site.app_name }}">
+	<meta property="og:description" content="{{ t.app_description }}">
+	<meta property="og:image" content="{{ site.canonical_url }}/assets/social-banner-{{ page.lang }}.png">
+	<meta property="og:url" content="{{ site.canonical_url }}{{ page.url }}">
+	<meta property="og:locale" content="{% if page.lang == 'fr' %}fr_FR{% else %}en_US{% endif %}">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="{{ site.canonical_url }}/assets/social-banner-{{ page.lang }}.png">
+	{% if site.twitter_username %}<meta name="twitter:creator" content="@{{ site.twitter_username }}">{% endif %}
+
+	<!-- Everything is served from this site: the hosting's security rules
+	     (firebase.json) block styles, fonts and scripts from elsewhere. -->
+	<link rel="stylesheet" href="{{ '/assets/fontawesome/css/all.min.css' | relative_url }}">
+	<link rel="stylesheet" href="{{ '/main.css' | relative_url }}">
+</head>

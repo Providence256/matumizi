@@ -4,18 +4,19 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:expense_tracker/core/sync/sync_codecs.dart';
-import 'package:expense_tracker/core/sync/user_sync.dart';
-import 'package:expense_tracker/features/account/data/account_repository.dart';
-import 'package:expense_tracker/features/authentication/domain/app_user.dart';
-import 'package:expense_tracker/features/transfer/domain/transfer.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
-import 'package:expense_tracker/persistence/session.dart';
+import 'package:matumizi/src/features/sync/data/money_codecs.dart';
+import 'package:matumizi/src/features/sync/application/user_sync.dart';
+import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/authentication/domain/app_user.dart';
+import 'package:matumizi/src/features/transfer/domain/transfer.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
@@ -280,16 +281,79 @@ void main() {
       await sync.close();
       await settle();
     });
+    test('restart offline: the data on the phone shows at once', () async {
+      final server = FakeServer();
+      final device = FakeDevice(server)..goOffline();
+      final sync = UserSync(
+        dataStore: store,
+        remoteFor: (_) => device,
+        defaultCategories: () => [food],
+      );
+      await store.openSession('alice');
+      // Synced in an earlier session.
+      await store.box<Category>(HiveDataStore.categoryBoxName).add(food);
+
+      final watch = Stopwatch()..start();
+      await sync.open('alice', existingUser: true);
+
+      expect(watch.elapsed, lessThan(const Duration(seconds: 1)));
+      expect(store.box<Category>(HiveDataStore.categoryBoxName).length, 1);
+      await sync.close();
+      await settle();
+    });
+
+    test('restart: the cloud catches up in the background', () async {
+      final server = FakeServer();
+      server.collection('accounts')['cash'] = {
+        'id': 'cash',
+        'name': 'Cash',
+        'currency': {'code': 'USD', 'name': 'US Dollar', 'symbol': r'$'},
+        'openingBalance': 10,
+        'iconName': 'wallet',
+        'iconColor': 0xFF4CAF50,
+        'isDefault': true,
+      };
+      final device = FakeDevice(server)..goOffline();
+      final sync = UserSync(
+        dataStore: store,
+        remoteFor: (_) => device,
+        defaultCategories: () => [food],
+      );
+      await store.openSession('alice');
+      await store.box<Category>(HiveDataStore.categoryBoxName).add(food);
+      await sync.open('alice', existingUser: true);
+      expect(accounts().isEmpty, isTrue);
+
+      device.goOnline();
+      await settle();
+
+      expect(accounts().values.single.name, 'Cash');
+      expect(
+        store
+            .box<bool>(HiveDataStore.flagBoxName)
+            .get(HiveDataStore.didAddFirstAccountKey),
+        isTrue,
+      );
+      await sync.close();
+      await settle();
+    });
   });
 
   test('SessionController opens the user before switching to them', () async {
     final auth = StreamController<AppUser?>();
     final opened = <String>[];
-    final session = SessionController(
-      dataStore: store,
-      authChanges: auth.stream,
-      onOpen: (uid) async => opened.add(uid),
+    final container = ProviderContainer(
+      overrides: [
+        sessionProvider.overrideWith(
+          () => SessionController(
+            dataStore: store,
+            authChanges: auth.stream,
+            onOpen: (uid) async => opened.add(uid),
+          ),
+        ),
+      ],
     );
+    String? uid() => container.read(sessionProvider);
 
     // Opening boxes is real disk I/O: wait for the switch, not microtasks.
     Future<void> until(bool Function() done) async {
@@ -299,17 +363,17 @@ void main() {
     }
 
     auth.add(const AppUser(uid: 'alice', email: 'a@x.io'));
-    await until(() => session.state == 'alice');
-    expect(session.state, 'alice');
+    await until(() => uid() == 'alice');
+    expect(uid(), 'alice');
     expect(store.uid, 'alice');
     expect(opened, ['alice']);
 
     auth.add(null);
-    await until(() => session.state == null);
-    expect(session.state, isNull);
+    await until(() => uid() == null);
+    expect(uid(), isNull);
     expect(store.uid, isNull);
 
-    session.dispose();
+    container.dispose();
     await auth.close();
   });
 }

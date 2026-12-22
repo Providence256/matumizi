@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+  Page opened by the links in Firebase Authentication emails (confirm the
+  address, choose a new password, undo an address change). Set its URL as
+  the "action URL" of the email templates in the Firebase console.
+  Logic in action.js; texts in French and English.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The link carries a one-time code: never send it to other sites. -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Matumizi</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main>
+    <img class="logo" src="/assets/logo.png" alt="">
+    <div class="brand">Matumizi</div>
+    <section id="content" aria-live="polite">
+      <div class="spinner" role="progressbar"></div>
+      <p id="loading"></p>
+    </section>
+  </main>
+  <noscript>JavaScript est nécessaire pour terminer l'opération. / JavaScript is needed to finish.</noscript>
+  <script type="module" src="/auth/action/action.js"></script>
+</body>
+</html>

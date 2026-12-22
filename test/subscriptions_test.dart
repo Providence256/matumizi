@@ -1,16 +1,16 @@
-import 'package:expense_tracker/core/application/exchange_rate_service.dart';
-import 'package:expense_tracker/features/category/data/category_repository.dart';
-import 'package:expense_tracker/features/debts/domain/debt.dart';
-import 'package:expense_tracker/features/recurring/data/recurring_repository.dart';
-import 'package:expense_tracker/features/recurring/domain/recurring_transaction.dart';
-import 'package:expense_tracker/features/subscriptions/domain/payment_reminders.dart';
-import 'package:expense_tracker/features/subscriptions/domain/subscription_costs.dart';
-import 'package:expense_tracker/features/subscriptions/presentation/subscriptions_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/exchange_rates.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
+import 'package:matumizi/src/features/category/data/category_repository.dart';
+import 'package:matumizi/src/features/debts/domain/debt.dart';
+import 'package:matumizi/src/features/recurring/data/recurring_repository.dart';
+import 'package:matumizi/src/features/recurring/domain/recurring_transaction.dart';
+import 'package:matumizi/src/features/subscriptions/domain/payment_reminders.dart';
+import 'package:matumizi/src/features/subscriptions/domain/subscription_costs.dart';
+import 'package:matumizi/src/features/subscriptions/presentation/subscriptions_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/currency/domain/exchange_rates.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -200,7 +200,7 @@ void main() {
             (ref, base) async => ExchangeRates(
               base: 'EUR',
               rates: {'EUR': 1},
-              nextUpdateUnix: 0,
+              nextUpdateUnix: 4102444800,
             ),
           ),
         ],

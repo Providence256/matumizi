@@ -1,14 +1,15 @@
 import 'dart:typed_data';
 
-import 'package:expense_tracker/core/sync/sync_codecs.dart';
-import 'package:expense_tracker/features/debts/data/debts_repository.dart';
-import 'package:expense_tracker/features/debts/domain/debt.dart';
-import 'package:expense_tracker/features/debts/presentation/add_debt_screen.dart';
-import 'package:expense_tracker/features/debts/presentation/debt_details_screen.dart';
-import 'package:expense_tracker/features/debts/presentation/debts_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
+import 'package:matumizi/src/features/sync/data/planning_codecs.dart';
+import 'package:matumizi/src/features/debts/data/debts_repository.dart';
+import 'package:matumizi/src/features/debts/domain/debt.dart';
+import 'package:matumizi/src/features/debts/presentation/add_debt_screen.dart';
+import 'package:matumizi/src/features/debts/presentation/debt_details_screen.dart';
+import 'package:matumizi/src/features/debts/presentation/debts_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,0 +1,23 @@
+# Launch screen: the background colour alone, no logo. The welcome screen
+# (lib/src/routing/welcome_splash.dart) shows the logo and the texts at once,
+# so the user sees a single launch screen.
+# Regenerate: dart run flutter_native_splash:create
+# Colours: AppColors.splashBackground (light) and darkBackground (dark).
+# After `create`, set NormalTheme's android:windowBackground back to
+# @drawable/launch_background in android/app/src/main/res/values*/styles.xml
+# (4 files): it hides an instant of empty window on Android 12+.
+flutter_native_splash:
+  color: "#F7F4FB"
+  color_dark: "#0E0D12"
+
+  # Android 12+ always draws an icon (the app icon if none is given): an
+  # empty image leaves the background alone.
+  android_12:
+    image: assets/brand/splash_blank.png
+    color: "#F7F4FB"
+    image_dark: assets/brand/splash_blank.png
+    color_dark: "#0E0D12"
+
+  android: true
+  ios: true
+  web: false

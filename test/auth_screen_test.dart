@@ -1,8 +1,8 @@
-import 'package:expense_tracker/features/authentication/data/auth_repository.dart';
-import 'package:expense_tracker/features/authentication/domain/app_user.dart';
-import 'package:expense_tracker/features/authentication/presentation/auth_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/l10n/error_messages.dart';
+import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
+import 'package:matumizi/src/features/authentication/domain/app_user.dart';
+import 'package:matumizi/src/features/authentication/presentation/auth_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/localization/error_messages.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,9 +13,12 @@ import 'helpers/l10n.dart';
 
 /// Records calls instead of talking to Firebase.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({this.error});
+  FakeAuthRepository({this.error, this.googleCancels = false});
 
   final AuthException? error;
+
+  /// The user closes the Google sheet.
+  final bool googleCancels;
   final calls = <String>[];
 
   @override
@@ -28,8 +31,13 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signUp(String email, String password, {String? name}) async {
-    calls.add('signUp $email as $name');
+  Future<void> signUp(
+    String email,
+    String password, {
+    String? name,
+    String? languageCode,
+  }) async {
+    calls.add('signUp $email as $name in $languageCode');
     if (error != null) throw error!;
   }
 
@@ -50,6 +58,29 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> sendEmailVerification({String? languageCode}) async =>
+      calls.add('verify in $languageCode');
+
+  @override
+  Future<bool> reloadUser() async => false;
+
+  @override
+  Future<AccountStatus> checkAccount() async => AccountStatus.active;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    calls.add('google');
+    if (error != null) throw error!;
+    return !googleCancels;
+  }
+
+  @override
+  Future<bool> reauthenticateWithGoogle() async => true;
+
+  @override
+  bool get hasPassword => true;
+
+  @override
   Future<void> reauthenticate(String password) async {}
 
   @override
@@ -67,7 +98,7 @@ class FakeAuthRepository implements AuthRepository {
 
 Widget app(AuthRepository repository) => ProviderScope(
   overrides: [authRepositoryProvider.overrideWithValue(repository)],
-  child: ToastificationWrapper(
+  child: const ToastificationWrapper(
     child: MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -115,7 +146,10 @@ void main() {
     );
     await fillAndSubmit(tester, 'Create account');
 
-    expect(repository.calls, ['signUp me@mail.com as Providence Musaghi']);
+    expect(repository.calls, [
+      // The confirmation email is written in the app's language.
+      'signUp me@mail.com as Providence Musaghi in en',
+    ]);
   });
 
   testWidgets('sign-up requires a name', (tester) async {
@@ -209,5 +243,53 @@ void main() {
     await tester.tap(find.text("Don't have an account? Create one"));
     await tester.pump();
     expect(find.text('Forgot password?'), findsNothing);
+  });
+
+  testWidgets('continue with Google; no Apple button yet', (tester) async {
+    final repository = FakeAuthRepository();
+    await tester.pumpWidget(app(repository));
+
+    expect(find.text('Continue with Apple'), findsNothing);
+    await tester.ensureVisible(find.text('Continue with Google'));
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pump();
+
+    expect(repository.calls, ['google']);
+  });
+
+  testWidgets('closing the Google sheet shows no error', (tester) async {
+    final repository = FakeAuthRepository(googleCancels: true);
+    await tester.pumpWidget(app(repository));
+
+    await tester.ensureVisible(find.text('Continue with Google'));
+    await tester.tap(find.text('Continue with Google'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.byType(Toastification), findsNothing);
+  });
+
+  testWidgets('email that already has a password: says how to sign in', (
+    tester,
+  ) async {
+    final repository = FakeAuthRepository(
+      error: AuthException.fromFirebase(
+        FirebaseAuthException(code: 'account-exists-with-different-credential'),
+      ),
+    );
+    await tester.pumpWidget(app(repository));
+
+    await tester.ensureVisible(find.text('Continue with Google'));
+    await tester.tap(find.text('Continue with Google'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(
+      find.textContaining('already has an account with a password'),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(seconds: 5));
   });
 }

@@ -1,0 +1,5 @@
+{%- comment -%} Sets name, email and updated for the legal pages. {%- endcomment -%}
+{%- if page.lang == 'fr' -%}{%- assign todo = '**[À COMPLÉTER]**' -%}{%- else -%}{%- assign todo = '**[TO BE COMPLETED]**' -%}{%- endif -%}
+{%- assign name = site.legal_name | default: todo -%}
+{%- if site.contact_email -%}{%- capture email -%}[{{ site.contact_email }}](mailto:{{ site.contact_email }}){%- endcapture -%}{%- else -%}{%- assign email = todo -%}{%- endif -%}
+{%- if page.lang == 'fr' -%}{%- assign updated = site.legal_updated | date: '%d/%m/%Y' -%}{%- else -%}{%- assign updated = site.legal_updated | date: '%B %-d, %Y' -%}{%- endif -%}

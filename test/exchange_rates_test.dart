@@ -1,5 +1,5 @@
-import 'package:expense_tracker/core/utils/convert_currency_helper.dart';
-import 'package:expense_tracker/models/exchange_rates.dart';
+import 'package:matumizi/src/utils/convert_currency_helper.dart';
+import 'package:matumizi/src/features/currency/domain/exchange_rates.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

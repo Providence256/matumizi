@@ -1,0 +1,14 @@
+# App icons, generated from assets/brand (see tool/render_brand.py).
+# Regenerate: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/brand/app_icon.png"
+  android: "ic_launcher"
+  # Android 8+: adaptive icon (the launcher picks the shape).
+  adaptive_icon_background: "assets/brand/adaptive_background.png"
+  adaptive_icon_foreground: "assets/brand/adaptive_foreground.png"
+  # Android 13+: themed icon, tinted by the system.
+  adaptive_icon_monochrome: "assets/brand/adaptive_monochrome.png"
+  min_sdk_android: 21
+  ios: true
+  # The App Store refuses icons with transparency.
+  remove_alpha_ios: true

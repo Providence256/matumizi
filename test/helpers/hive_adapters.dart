@@ -1,7 +1,7 @@
-import 'package:expense_tracker/features/debts/domain/debt.dart';
-import 'package:expense_tracker/features/goals/domain/savings_goal.dart';
-import 'package:expense_tracker/models/color_adapter.dart';
-import 'package:expense_tracker/models/currency.dart';
+import 'package:matumizi/src/features/debts/domain/debt.dart';
+import 'package:matumizi/src/features/goals/domain/savings_goal.dart';
+import 'package:matumizi/src/utils/local_storage/adapters/color_adapter.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:hive/hive.dart';
 
 /// The adapters of goals and debts, for tests using in-memory boxes.

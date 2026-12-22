@@ -1,8 +1,8 @@
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/budget/domain/budget_form_data.dart';
-import 'package:expense_tracker/features/budget/domain/budget_progress.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/budget/presentation/budget_form_data.dart';
+import 'package:matumizi/src/features/budget/domain/budget_progress.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final usd = Currency(code: 'USD', name: 'US Dollar', symbol: '\$');

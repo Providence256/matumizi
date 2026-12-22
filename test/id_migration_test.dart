@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:expense_tracker/features/transaction/presentation/widgets/transaction_type_adapter.dart';
-import 'package:expense_tracker/features/transfer/domain/transfer.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/color_adapter.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_type_adapter.dart';
+import 'package:matumizi/src/features/transfer/domain/transfer.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/utils/local_storage/adapters/color_adapter.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';

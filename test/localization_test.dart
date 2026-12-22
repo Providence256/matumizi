@@ -1,17 +1,19 @@
 import 'dart:typed_data';
 
-import 'package:expense_tracker/core/utils/money_format.dart';
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/budget/domain/budget_alerts.dart';
-import 'package:expense_tracker/features/budget/domain/budget_progress.dart';
-import 'package:expense_tracker/features/budget/domain/weekly_summary.dart';
-import 'package:expense_tracker/features/settings/data/app_preferences.dart';
-import 'package:expense_tracker/features/settings/presentation/appearance_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/utils/money_format.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/budget/domain/budget_alerts.dart';
+import 'package:matumizi/src/features/budget/domain/budget_progress.dart';
+import 'package:matumizi/src/features/budget/domain/weekly_summary.dart';
+import 'package:matumizi/src/features/settings/application/app_locale.dart';
+import 'package:matumizi/src/features/settings/application/app_preferences_controller.dart';
+import 'package:matumizi/src/features/settings/presentation/appearance_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matumizi/src/features/settings/data/app_preferences_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
@@ -95,19 +97,36 @@ void main() {
 
     test('theme and language are persisted', () async {
       final box = await Hive.openBox<String>('p1', bytes: Uint8List(0));
-      final controller = AppPreferencesController(box);
-      expect(controller.state.themeMode, ThemeMode.system);
-      expect(controller.state.locale, isNull);
+      // A new container reads the preferences again, like an app restart.
+      ProviderContainer open() {
+        final container = ProviderContainer(
+          overrides: [
+            appPreferencesRepositoryProvider.overrideWithValue(
+              AppPreferencesRepository(box),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+        return container;
+      }
 
+      final container = open();
+      expect(
+        container.read(appPreferencesProvider).themeMode,
+        ThemeMode.system,
+      );
+      expect(container.read(appPreferencesProvider).locale, isNull);
+
+      final controller = container.read(appPreferencesProvider.notifier);
       await controller.setThemeMode(ThemeMode.dark);
       await controller.setLocale(const Locale('fr'));
-      var reloaded = AppPreferencesController(box);
-      expect(reloaded.state.themeMode, ThemeMode.dark);
-      expect(reloaded.state.locale, const Locale('fr'));
+      var reloaded = open().read(appPreferencesProvider);
+      expect(reloaded.themeMode, ThemeMode.dark);
+      expect(reloaded.locale, const Locale('fr'));
 
       await controller.setLocale(null);
-      reloaded = AppPreferencesController(box);
-      expect(reloaded.state.locale, isNull);
+      reloaded = open().read(appPreferencesProvider);
+      expect(reloaded.locale, isNull);
       await box.close();
     });
   });
@@ -121,8 +140,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          appPreferencesProvider.overrideWith(
-            (ref) => AppPreferencesController(box),
+          appPreferencesRepositoryProvider.overrideWithValue(
+            AppPreferencesRepository(box),
           ),
         ],
         // Wired like MyApp: theme and language come from the preferences.

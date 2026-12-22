@@ -1,6 +1,6 @@
-import 'package:expense_tracker/features/transaction/domain/transaction_csv.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction_csv.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/l10n.dart';

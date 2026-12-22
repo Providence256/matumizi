@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  Account deletion page, required by Google Play: anyone can delete their
+  Matumizi account and data here without the app. Its URL goes in the Play
+  Console (Data safety > Account deletion). Logic in delete.js; texts in
+  French and English (the page is rewritten in English if needed).
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Supprimer votre compte Matumizi et vos données.">
+  <title>Supprimer votre compte · Matumizi</title>
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main>
+    <img class="logo" src="/assets/logo.png" alt="">
+    <div class="brand">Matumizi</div>
+    <section id="content" aria-live="polite">
+      <div class="spinner" role="progressbar"></div>
+    </section>
+  </main>
+  <noscript>
+    JavaScript est nécessaire pour supprimer votre compte depuis cette page.
+    Vous pouvez aussi le faire dans l'app : Profil &gt; Paramètres &gt; Supprimer mon compte.
+  </noscript>
+  <script type="module" src="/delete-account/delete.js"></script>
+</body>
+</html>

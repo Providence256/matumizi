@@ -1,7 +1,8 @@
-import 'package:expense_tracker/features/transaction/presentation/widgets/amount_section.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/theme/app_theme.dart';
+import 'package:matumizi/src/features/transaction/presentation/widgets/amount_section.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,9 +29,11 @@ void main() {
     Currency? accountCurrency,
     double? referenceAmount,
     bool autoFillReference = true,
+    DateTime? ratesDate,
   }) => ProviderScope(
     overrides: [dataStoreProvider.overrideWithValue(FakeDataStore())],
     child: MaterialApp(
+      theme: AppTheme.lightTheme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
@@ -42,6 +45,7 @@ void main() {
           needsConversion: true,
           referenceAmount: referenceAmount,
           autoFillReference: autoFillReference,
+          ratesDate: ratesDate,
           onAmountChanged: (_) {},
           onReferenceAmountChanged: (_) {},
         ),
@@ -97,5 +101,21 @@ void main() {
     );
     await tester.pump();
     expect(reference.text, '21.60');
+  });
+
+  testWidgets('old rates (offline): their day is said under the conversion', (
+    tester,
+  ) async {
+    await tester.pumpWidget(section(currency: eur, accountCurrency: usd));
+    expect(find.textContaining('offline'), findsNothing);
+
+    await tester.pumpWidget(
+      section(
+        currency: eur,
+        accountCurrency: usd,
+        ratesDate: DateTime(2026, 12, 12),
+      ),
+    );
+    expect(find.text('Rates from Dec 12, 2026 (offline)'), findsOneWidget);
   });
 }

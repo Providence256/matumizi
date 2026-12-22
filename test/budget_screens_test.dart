@@ -1,17 +1,17 @@
-import 'package:expense_tracker/constants/app_assets.dart';
-import 'package:expense_tracker/core/application/exchange_rate_service.dart';
-import 'package:expense_tracker/features/budget/data/budget_repository.dart';
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/budget/presentation/add_budget_screen.dart';
-import 'package:expense_tracker/features/budget/presentation/budgets_screen.dart';
-import 'package:expense_tracker/features/category/data/category_repository.dart';
-import 'package:expense_tracker/features/transaction/data/transaction_repository.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/exchange_rates.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/constants/app_assets.dart';
+import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
+import 'package:matumizi/src/features/budget/data/budget_repository.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/budget/presentation/add_budget_screen.dart';
+import 'package:matumizi/src/features/budget/presentation/budgets_screen.dart';
+import 'package:matumizi/src/features/category/data/category_repository.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/currency/domain/exchange_rates.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -115,8 +115,11 @@ Widget app({
         (ref) => Stream.value(const [food, coffee]),
       ),
       exchangeRatesProvider.overrideWith(
-        (ref, base) async =>
-            ExchangeRates(base: 'USD', rates: {'USD': 1}, nextUpdateUnix: 0),
+        (ref, base) async => ExchangeRates(
+          base: 'USD',
+          rates: {'USD': 1},
+          nextUpdateUnix: 4102444800,
+        ),
       ),
     ],
     // Same wrapper as main.dart, needed by the screens' toasts.
@@ -186,6 +189,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'Treats');
     await tester.enterText(find.byType(TextFormField), '120');
     await tester.tap(find.text('Weekly'));
+    await tester.ensureVisible(find.text('Coffee'));
     await tester.tap(find.text('Coffee'));
     await tester.pump();
 

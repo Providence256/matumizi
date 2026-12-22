@@ -1,5 +1,5 @@
-import 'package:expense_tracker/common/widgets/animations.dart';
-import 'package:expense_tracker/routing/animated_branch_container.dart';
+import 'package:matumizi/src/common_widgets/animations.dart';
+import 'package:matumizi/src/routing/animated_branch_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

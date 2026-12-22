@@ -1,37 +1,37 @@
 import 'dart:typed_data';
 
-import 'package:expense_tracker/constants/app_assets.dart';
-import 'package:expense_tracker/core/application/exchange_rate_service.dart';
-import 'package:expense_tracker/features/account/data/account_repository.dart';
-import 'package:expense_tracker/features/account/presentation/account_controller.dart';
-import 'package:expense_tracker/features/budget/data/budget_repository.dart';
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/budget/presentation/budgets_screen.dart';
-import 'package:expense_tracker/features/category/data/category_repository.dart';
-import 'package:expense_tracker/features/home/presentation/home_screen.dart';
-import 'package:expense_tracker/features/overview/presentation/overview_screen.dart';
-import 'package:expense_tracker/features/recurring/data/recurring_repository.dart';
-import 'package:expense_tracker/features/recurring/domain/recurring_transaction.dart';
-import 'package:expense_tracker/features/recurring/presentation/edit_recurring_screen.dart';
-import 'package:expense_tracker/features/recurring/presentation/recurring_screen.dart';
-import 'package:expense_tracker/features/reminder/data/daily_reminder_settings.dart';
-import 'package:expense_tracker/features/reminder/data/reminder_repository.dart';
-import 'package:expense_tracker/features/reminder/presentation/reminder_screen.dart';
-import 'package:expense_tracker/features/settings/data/app_preferences.dart';
-import 'package:expense_tracker/features/settings/data/notification_settings.dart';
-import 'package:expense_tracker/features/settings/presentation/appearance_screen.dart';
-import 'package:expense_tracker/features/settings/presentation/settings_screen.dart';
-import 'package:expense_tracker/features/transaction/data/transaction_repository.dart';
-import 'package:expense_tracker/features/transaction/presentation/all_transactions_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/exchange_rates.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
+import 'package:matumizi/src/constants/app_assets.dart';
+import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
+import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/account/application/accounts_service.dart';
+import 'package:matumizi/src/features/budget/data/budget_repository.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/budget/presentation/budgets_screen.dart';
+import 'package:matumizi/src/features/category/data/category_repository.dart';
+import 'package:matumizi/src/features/home/presentation/home_screen.dart';
+import 'package:matumizi/src/features/overview/presentation/overview_screen.dart';
+import 'package:matumizi/src/features/recurring/data/recurring_repository.dart';
+import 'package:matumizi/src/features/recurring/domain/recurring_transaction.dart';
+import 'package:matumizi/src/features/recurring/presentation/edit_recurring_screen.dart';
+import 'package:matumizi/src/features/recurring/presentation/recurring_screen.dart';
+import 'package:matumizi/src/features/reminder/data/reminder_repository.dart';
+import 'package:matumizi/src/features/reminder/presentation/reminder_screen.dart';
+import 'package:matumizi/src/features/settings/presentation/appearance_screen.dart';
+import 'package:matumizi/src/features/settings/presentation/settings_screen.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
+import 'package:matumizi/src/features/transaction/presentation/all_transactions_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/currency/domain/exchange_rates.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matumizi/src/features/settings/data/notification_settings_repository.dart';
+import 'package:matumizi/src/features/settings/data/app_preferences_repository.dart';
+import 'package:matumizi/src/features/reminder/data/daily_reminder_settings_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
@@ -144,17 +144,20 @@ void main() {
       reminderListProvider.overrideWith((ref) => Stream.value(const [])),
       recurringListProvider.overrideWith((ref) => Stream.value([rent])),
       exchangeRatesProvider.overrideWith(
-        (ref, base) async =>
-            ExchangeRates(base: 'EUR', rates: {'EUR': 1}, nextUpdateUnix: 0),
+        (ref, base) async => ExchangeRates(
+          base: 'EUR',
+          rates: {'EUR': 1},
+          nextUpdateUnix: 4102444800,
+        ),
       ),
-      notificationSettingsProvider.overrideWith(
-        (ref) => NotificationSettingsController(flags),
+      notificationSettingsRepositoryProvider.overrideWithValue(
+        NotificationSettingsRepository(flags),
       ),
-      appPreferencesProvider.overrideWith(
-        (ref) => AppPreferencesController(preferences),
+      appPreferencesRepositoryProvider.overrideWithValue(
+        AppPreferencesRepository(preferences),
       ),
-      dailyReminderSettingsProvider.overrideWith(
-        (ref) => DailyReminderSettingsController(preferences),
+      dailyReminderSettingsRepositoryProvider.overrideWithValue(
+        DailyReminderSettingsRepository(preferences),
       ),
     ],
     child: MaterialApp(
