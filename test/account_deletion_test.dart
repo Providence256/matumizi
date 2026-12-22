@@ -4,17 +4,17 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:expense_tracker/core/sync/user_sync.dart';
-import 'package:expense_tracker/features/authentication/application/account_deletion.dart';
-import 'package:expense_tracker/features/authentication/data/auth_repository.dart';
-import 'package:expense_tracker/features/authentication/domain/app_user.dart';
-import 'package:expense_tracker/features/settings/data/notification_settings.dart';
-import 'package:expense_tracker/features/settings/presentation/widgets/delete_account_dialog.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
-import 'package:expense_tracker/persistence/session.dart';
+import 'package:matumizi/src/features/sync/application/user_sync.dart';
+import 'package:matumizi/src/features/authentication/application/account_deletion.dart';
+import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
+import 'package:matumizi/src/features/authentication/domain/app_user.dart';
+import 'package:matumizi/src/features/settings/application/notification_settings_controller.dart';
+import 'package:matumizi/src/features/settings/presentation/widgets/delete_account_dialog.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,11 +26,32 @@ import 'helpers/fake_remote_store.dart';
 
 /// Records the steps; fails on demand.
 class FakeAuth implements AuthRepository {
-  FakeAuth(this.steps, {this.password = 'secret1', this.failDelete = false});
+  FakeAuth(
+    this.steps, {
+    this.password = 'secret1',
+    this.failDelete = false,
+    this.google = false,
+    this.googleCancels = false,
+  });
 
   final List<String> steps;
   final String password;
   final bool failDelete;
+
+  /// Signs in with Google: no password.
+  final bool google;
+
+  /// The user closes the Google sheet.
+  final bool googleCancels;
+
+  @override
+  bool get hasPassword => !google;
+
+  @override
+  Future<bool> reauthenticateWithGoogle() async {
+    steps.add('reauthGoogle');
+    return !googleCancels;
+  }
 
   @override
   AppUser? get currentUser => const AppUser(uid: 'alice', email: 'a@x.io');
@@ -57,8 +78,15 @@ AccountDeletion deletion(
   List<String> steps, {
   bool offline = false,
   bool failDelete = false,
+  bool google = false,
+  bool googleCancels = false,
 }) => AccountDeletion(
-  auth: FakeAuth(steps, failDelete: failDelete),
+  auth: FakeAuth(
+    steps,
+    failDelete: failDelete,
+    google: google,
+    googleCancels: googleCancels,
+  ),
   stopSync: () async => steps.add('stopSync'),
   restartSync: (uid) async => steps.add('restartSync'),
   deleteCloudData: (uid) async {
@@ -80,6 +108,33 @@ void main() {
         'deleteUser',
         'local alice',
       ]);
+    });
+
+    test('Google account: confirms with Google instead', () async {
+      final steps = <String>[];
+      await deletion(steps, google: true).delete();
+      expect(steps, [
+        'reauthGoogle',
+        'stopSync',
+        'cloud',
+        'deleteUser',
+        'local alice',
+      ]);
+    });
+
+    test('Google sheet closed: nothing happens', () async {
+      final steps = <String>[];
+      await expectLater(
+        deletion(steps, google: true, googleCancels: true).delete(),
+        throwsA(
+          isA<AuthException>().having(
+            (e) => e.code,
+            'code',
+            AuthErrorCode.cancelled,
+          ),
+        ),
+      );
+      expect(steps, ['reauthGoogle']);
     });
 
     test('wrong password: nothing happens', () async {
@@ -197,11 +252,18 @@ void main() {
       WidgetTester tester, {
       required List<String> steps,
       void Function(bool?)? onResult,
+      bool google = false,
+      bool googleCancels = false,
     }) async {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            accountDeletionProvider.overrideWithValue(deletion(steps)),
+            accountDeletionProvider.overrideWithValue(
+              deletion(steps, google: google, googleCancels: googleCancels),
+            ),
+            authRepositoryProvider.overrideWithValue(
+              FakeAuth(steps, google: google),
+            ),
           ],
           child: ToastificationWrapper(
             child: MaterialApp(
@@ -252,6 +314,40 @@ void main() {
 
       expect(find.text('Incorrect email or password.'), findsOneWidget);
       expect(steps, ['reauth']);
+    });
+
+    testWidgets('Google account: no password, confirms with Google', (
+      tester,
+    ) async {
+      final steps = <String>[];
+      await open(tester, steps: steps, google: true);
+
+      expect(find.byType(TextField), findsNothing);
+      expect(find.textContaining('Google account'), findsOneWidget);
+      await tester.tap(find.text('Confirm with Google'));
+      await tester.pumpAndSettle();
+
+      expect(steps.first, 'reauthGoogle');
+      expect(steps.last, 'local alice');
+      expect(find.byType(DeleteAccountDialog), findsNothing);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('Google sheet closed: back to the dialog, no error', (
+      tester,
+    ) async {
+      final steps = <String>[];
+      await open(tester, steps: steps, google: true, googleCancels: true);
+
+      await tester.tap(find.text('Confirm with Google'));
+      await tester.pumpAndSettle();
+
+      expect(steps, ['reauthGoogle']);
+      expect(find.byType(DeleteAccountDialog), findsOneWidget);
+      expect(
+        find.text('Something went wrong. Please try again.'),
+        findsNothing,
+      );
     });
 
     testWidgets('deletes and closes', (tester) async {
@@ -330,7 +426,8 @@ void main() {
         ProviderScope(
           overrides: [
             accountDeletionProvider.overrideWithValue(signingOut),
-            sessionProvider.overrideWith((ref) => session),
+            authRepositoryProvider.overrideWithValue(FakeAuth(<String>[])),
+            sessionProvider.overrideWith(() => session),
           ],
           child: ToastificationWrapper(
             child: MaterialApp.router(
@@ -357,7 +454,7 @@ void main() {
   test('notification settings, read after sign-out, fall back to defaults', () {
     final container = ProviderContainer(
       overrides: [
-        sessionProvider.overrideWith((ref) => SessionController.fixed(null)),
+        sessionProvider.overrideWith(() => SessionController.fixed(null)),
       ],
     );
     addTearDown(container.dispose);

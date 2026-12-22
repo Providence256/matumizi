@@ -1,14 +1,16 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:expense_tracker/features/budget/application/budget_alert_service.dart';
-import 'package:expense_tracker/features/budget/application/weekly_summary_scheduler.dart';
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/budget/domain/budget_progress.dart';
-import 'package:expense_tracker/features/budget/domain/weekly_summary.dart';
-import 'package:expense_tracker/features/settings/data/notification_settings.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/features/budget/application/budget_alert_service.dart';
+import 'package:matumizi/src/features/budget/application/weekly_summary_scheduler.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/budget/domain/budget_progress.dart';
+import 'package:matumizi/src/features/budget/domain/weekly_summary.dart';
+import 'package:matumizi/src/features/settings/application/notification_settings_controller.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/features/settings/data/notification_settings_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
@@ -195,16 +197,33 @@ void main() {
     });
 
     test('both on by default, and persisted', () async {
-      final controller = NotificationSettingsController(flags);
-      expect(controller.state.budgetAlerts, isTrue);
-      expect(controller.state.weeklySummary, isTrue);
+      // A new container reads the settings again, like an app restart.
+      ProviderContainer open() {
+        final container = ProviderContainer(
+          overrides: [
+            notificationSettingsRepositoryProvider.overrideWithValue(
+              NotificationSettingsRepository(flags),
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+        return container;
+      }
 
+      final container = open();
+      expect(container.read(notificationSettingsProvider).budgetAlerts, isTrue);
+      expect(
+        container.read(notificationSettingsProvider).weeklySummary,
+        isTrue,
+      );
+
+      final controller = container.read(notificationSettingsProvider.notifier);
       await controller.setBudgetAlerts(false);
       await controller.setWeeklySummary(false);
 
-      final reloaded = NotificationSettingsController(flags);
-      expect(reloaded.state.budgetAlerts, isFalse);
-      expect(reloaded.state.weeklySummary, isFalse);
+      final reloaded = open().read(notificationSettingsProvider);
+      expect(reloaded.budgetAlerts, isFalse);
+      expect(reloaded.weeklySummary, isFalse);
     });
 
     test('turned-off budget alerts notify nothing', () async {

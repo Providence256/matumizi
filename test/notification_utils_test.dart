@@ -1,4 +1,4 @@
-import 'package:expense_tracker/core/utils/notification_utils.dart';
+import 'package:matumizi/src/features/notifications/data/notification_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

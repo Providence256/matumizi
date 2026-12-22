@@ -1,0 +1,98 @@
+# Checks every push and pull request (plan, 7.3).
+#
+# - checks (Linux, every push and pull request): generated code up to date,
+#   formatting, analysis, no print(), unit and widget tests, Android build.
+# - ios (macOS, only on main or when run by hand): macOS minutes cost ten
+#   times Linux ones on a private repository.
+#
+# Not here: test_regression (the captures show today's date), the Firestore
+# rules tests (firestore-tests/, need the emulator), signed release builds
+# (need the upload key and Apple certificates: with Fastlane, plan 7.3 P2).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# A new push to the same branch cancels the run still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.47.1
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      - name: Generated code is up to date (translations, Riverpod)
+        run: |
+          flutter gen-l10n
+          dart run build_runner build -d
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated files differ: run flutter gen-l10n and dart run build_runner build -d, then commit."
+            git status --porcelain
+            exit 1
+          fi
+
+      - name: Formatting
+        run: dart format --output=none --set-exit-if-changed lib test test_regression
+
+      - name: Analysis
+        run: flutter analyze
+
+      - name: No print() or debugPrint() in lib/ (use ErrorLogger or dart:developer)
+        run: |
+          if grep -rnE '(^|[^a-zA-Z_.])(print|debugPrint)\(' lib --include='*.dart'; then
+            echo "::error::print() or debugPrint() found in lib/"
+            exit 1
+          fi
+
+      - name: Tests
+        run: flutter test
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Debug: a release build needs the upload key, which stays off GitHub.
+      # Still compiles all the native code (Gradle plugins, Firebase).
+      - name: Android build
+        run: flutter build apk --debug
+
+  ios:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: checks
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      # Unsigned: checks that the app and its Swift packages compile in
+      # release. The Crashlytics symbol upload is skipped on CI.
+      - name: iOS build
+        run: flutter build ipa --release --no-codesign

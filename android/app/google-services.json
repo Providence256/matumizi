@@ -7,12 +7,25 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:567896834896:android:dcdc66a63243ea6c5ae255",
+        "mobilesdk_app_id": "1:567896834896:android:0084b78e6d1c8d475ae255",
         "android_client_info": {
-          "package_name": "com.example.expense_tracker"
+          "package_name": "app.matumizi"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "567896834896-3cqlurgveoopa212jt686nu6qc17cqkq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.matumizi",
+            "certificate_hash": "f80922cc9248de1daef87e4abcfff60d1c05822f"
+          }
+        },
+        {
+          "client_id": "567896834896-u2vlj66js423ats2kje248jkip1fiv0r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDQsSMCobYzED6mPeXM2xX-JrUAREktdtA"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "567896834896-u2vlj66js423ats2kje248jkip1fiv0r.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "567896834896-a85vlh8gng1llosoknu4nmt1k4lqqb4e.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.matumizi"
+              }
+            }
+          ]
         }
       }
     }

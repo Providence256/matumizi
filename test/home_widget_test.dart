@@ -1,14 +1,14 @@
-import 'package:expense_tracker/features/account/presentation/account_controller.dart';
-import 'package:expense_tracker/features/home_widget/home_widget_updater.dart';
-import 'package:expense_tracker/features/lock/application/app_lock_controller.dart';
-import 'package:expense_tracker/features/lock/data/biometric_auth.dart';
-import 'package:expense_tracker/features/lock/data/secure_store.dart';
-import 'package:expense_tracker/features/overview/domain/month_summary.dart';
-import 'package:expense_tracker/features/overview/presentation/overview_providers.dart';
-import 'package:expense_tracker/features/settings/data/app_preferences.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/persistence/hive_data_store.dart';
-import 'package:expense_tracker/persistence/session.dart';
+import 'package:matumizi/src/features/lock/data/app_lock_repository.dart';
+import 'package:matumizi/src/features/account/application/accounts_service.dart';
+import 'package:matumizi/src/features/home_widget/application/home_widget_updater.dart';
+import 'package:matumizi/src/features/lock/application/app_lock_controller.dart';
+import 'package:matumizi/src/features/lock/data/secure_store.dart';
+import 'package:matumizi/src/features/overview/domain/month_summary.dart';
+import 'package:matumizi/src/features/overview/application/reports_service.dart';
+import 'package:matumizi/src/features/settings/application/app_locale.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,11 +37,11 @@ void main() {
   setUp(() => Intl.defaultLocale = 'fr');
   tearDown(() => Intl.defaultLocale = null);
 
-  ProviderContainer container({String? uid = 'u1', AppLockController? lock}) {
+  ProviderContainer container({String? uid = 'u1'}) {
     final c = ProviderContainer(
       overrides: [
         appLocalizationsProvider.overrideWithValue(fr),
-        sessionProvider.overrideWith((ref) => SessionController.fixed(uid)),
+        sessionProvider.overrideWith(() => SessionController.fixed(uid)),
         dataStoreProvider.overrideWithValue(FakeDataStore()),
         totalBalanceProvider.overrideWithValue(1234.5),
         currentMonthSummaryProvider.overrideWithValue(
@@ -53,7 +53,9 @@ void main() {
             ),
           ),
         ),
-        if (lock != null) appLockProvider.overrideWith((ref) => lock),
+        appLockRepositoryProvider.overrideWithValue(
+          AppLockRepository(MemoryStore()),
+        ),
       ],
     );
     addTearDown(c.dispose);
@@ -74,9 +76,9 @@ void main() {
   });
 
   test('app lock on: amounts hidden on the home screen', () async {
-    final lock = AppLockController(MemoryStore(), BiometricAuth());
-    await lock.setPin('2468');
-    final content = container(lock: lock).read(homeWidgetContentProvider);
+    final c = container();
+    await c.read(appLockProvider.notifier).setPin('2468');
+    final content = c.read(homeWidgetContentProvider);
     expect(content.balance, isNot(contains('1')));
     expect(content.month, fr.widgetHidden);
   });

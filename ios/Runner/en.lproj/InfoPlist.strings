@@ -1,0 +1,4 @@
+/* Permission prompts shown by iOS. Keep in sync with Info.plist. */
+"NSCameraUsageDescription" = "Matumizi uses the camera to photograph your receipts and to take your profile photo.";
+"NSPhotoLibraryUsageDescription" = "Matumizi uses your photo library to attach receipt images to your transactions and to choose your profile photo.";
+"NSFaceIDUsageDescription" = "Face ID unlocks Matumizi when the app lock is on.";

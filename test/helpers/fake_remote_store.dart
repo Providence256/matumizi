@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:expense_tracker/core/sync/remote_store.dart';
+import 'package:matumizi/src/features/sync/data/remote_store.dart';
 
 /// The cloud, in memory: several [FakeDevice]s share one server.
 class FakeServer {

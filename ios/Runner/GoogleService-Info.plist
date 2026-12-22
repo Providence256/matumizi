@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CLIENT_ID</key>
+	<string>567896834896-a85vlh8gng1llosoknu4nmt1k4lqqb4e.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.567896834896-a85vlh8gng1llosoknu4nmt1k4lqqb4e</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>567896834896-3cqlurgveoopa212jt686nu6qc17cqkq.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyD91ctzWSYcjsnuli7xMogCYCK0U0x-gxw</string>
 	<key>GCM_SENDER_ID</key>
@@ -9,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.expenseTracker</string>
+	<string>app.matumizi</string>
 	<key>PROJECT_ID</key>
 	<string>expense-tracker-96bbb</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:567896834896:ios:08cc7091a347c1615ae255</string>
+	<string>1:567896834896:ios:32c17f26598e7c565ae255</string>
 </dict>
 </plist>

@@ -1,16 +1,198 @@
-# expense_tracker
+# Matumizi
 
-A new Flutter project.
+Matumizi is an expense and budget tracker for Android and iOS, in French and
+English. It works offline first: data is stored on the phone (Hive) and synced
+to Firestore when the user is signed in.
 
-## Getting Started
+What the app does:
 
-This project is a starting point for a Flutter application.
+- accounts, transactions (with receipt photos), transfers between accounts;
+- categories, monthly budgets with alerts, savings goals, debts;
+- recurring transactions, subscriptions, reminders and notifications;
+- overview charts by period, CSV export, a home-screen widget;
+- several currencies with exchange rates;
+- PIN or biometric lock, light and dark themes.
 
-A few resources to get you started if this is your first Flutter project:
+## Architecture
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The code follows Andrea Bizzotto's feature-first architecture with Riverpod
+("Flutter App Architecture with Riverpod").
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+  main.dart                     # only starts AppBootstrap
+  src/
+    app.dart                    # MaterialApp.router, light/dark theme, l10n
+    app_bootstrap.dart          # start-up (Hive, time zones, notifications)
+    app_bootstrap_firebase.dart # production variant (Firebase)
+    common_widgets/             # widgets shared by several features
+    constants/                  # keys, asset paths
+    exceptions/                 # AppException, ErrorLogger
+    localization/               # .arb files and generated l10n code
+    routing/                    # go_router, AppRoute, redirects, tab shell
+    theme/                      # ThemeData and ThemeExtensions (see theme/README.md)
+    utils/                      # formatting, Hive, Dio, AsyncValue extensions
+    features/<feature>/
+      presentation/             # screens, widgets, controllers (Notifier, AsyncNotifier)
+      application/              # services that coordinate several repositories
+      domain/                   # immutable models and pure logic
+      data/                     # repositories (interface + Hive/Firestore/fake)
+```
+
+Dependencies go one way: presentation → application → data → domain.
+
+Rules the code follows:
+
+- Widgets only display. They watch providers and call controller methods.
+  Every write goes through a controller.
+- Errors reach the screen through `ref.listen(…, (_, s) => s.showToastOnError(context))`.
+- No legacy Riverpod API (`StateNotifier`, `StateProvider`). Providers are
+  written with `@riverpod` (riverpod_generator).
+- Logs go through `dart:developer` `log()` via `ErrorLogger`, never `print`.
+- Widgets read every colour, text style, radius and spacing from the theme
+  (`context.palette`, `context.textStyles`…). See
+  [lib/src/theme/README.md](lib/src/theme/README.md).
+- Keep widgets small. Every file in `lib/src/features` stays under 300 lines.
+
+## Getting started
+
+Requirements: Flutter 3.47 (stable) or later, Xcode for iOS, Android Studio or
+the Android SDK for Android.
+
+```sh
+flutter pub get
+flutter run
+```
+
+### App Check in development
+
+Firebase App Check refuses requests that don't come from the store app. On
+emulators and simulators, debug builds send a debug token instead. Put it in
+`dart_defines.local.json` (git-ignored, never commit it: it lets anyone pass
+App Check):
+
+```json
+{ "APP_CHECK_DEBUG_TOKEN": "<a UUID registered in the Firebase console>" }
+```
+
+and run with `flutter run --dart-define-from-file=dart_defines.local.json`.
+Register the token in the Firebase console: App Check > Apps > (each app) >
+Manage debug tokens. Without the file, the SDK makes a token per install and
+prints it in the logs on first launch.
+
+The Firebase configuration (`lib/firebase_options.dart`,
+`android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`) is in
+the repository. To point the app at another Firebase project, run
+`flutterfire configure`.
+
+## Commands
+
+| What | Command |
+| --- | --- |
+| Translations: regenerate after editing `lib/src/localization/app_*.arb` | `flutter gen-l10n` |
+| Riverpod providers: regenerate `*.g.dart` after editing a `@riverpod` | `dart run build_runner build -d` |
+| Static analysis (must report no issues) | `flutter analyze` |
+| Formatting | `dart format lib test test_regression` |
+| Tests | `flutter test` |
+| Screen regression check (light and dark captures of every screen) | `flutter test test_regression` |
+| Logo: redraw the brand images after editing `tool/render_brand.py` (needs Chrome) | `python3 tool/render_brand.py` |
+| App icons (Android, iOS) from `assets/brand` | `dart run flutter_launcher_icons` |
+| Launch screen (light and dark) from `assets/brand` | `dart run flutter_native_splash:create` |
+| Version: bump before a store upload (see Release) | `dart run tool/bump_version.dart build` |
+| Website: landing page, privacy policy and terms (`website/`, Jekyll; needs `brew install ruby`) plus the pages of `hosting/` (sign-in email links, account deletion) | `firebase deploy --only hosting` (builds first with `website/build.sh`) |
+| Website: preview locally, with the real security headers | `bash website/build.sh serve`, then http://localhost:4000 |
+| Firestore rules | `firebase deploy --only firestore:rules` |
+| Firestore rules tests | `cd firestore-tests && npm install && npm test` (needs Java 21) |
+
+Continuous integration (`.github/workflows/ci.yml`) runs on every push and
+pull request: generated code up to date, formatting, analysis, no `print()`
+in `lib/`, tests and an Android debug build. The unsigned iOS release build
+runs only on `main` or when started by hand from the Actions tab.
+
+`build_runner` only generates the Riverpod providers (see `build.yaml`). The
+four Hive adapters in `domain/` are kept by hand: do not regenerate them.
+
+The screen regression check compares each screen with reference captures.
+Write the references first with `--update-goldens`. `GOLDENS_DIR` sets where
+the references go. The screens show today's date, so make the references and
+run the check on the same day.
+
+## Release
+
+The app identifier is `app.matumizi` (Android and iOS). It can never change
+once the app is published. The full checklist is in `plan.md` (phases 2 and 9).
+
+**Android signing.** Release builds are signed with the upload key, read from
+`android/key.properties` (not in git):
+
+```properties
+storeFile=/absolute/path/to/matumizi-upload.jks
+storePassword=…
+keyAlias=upload
+keyPassword=…
+```
+
+Without this file, release builds stop with an error (they are never signed
+with the debug key). Google Play re-signs the app with its own key (Play App
+Signing). If the upload key is lost, it can be reset from the Play Console.
+Keep a copy of the `.jks` file and its password in a password manager.
+
+Release builds are shrunk by R8 (`isMinifyEnabled`, `isShrinkResources`).
+Rules: `android/app/proguard-rules.pro`; resources only used by name are kept
+by `android/app/src/main/res/raw/keep.xml`.
+
+```sh
+flutter build appbundle --release   # Google Play
+flutter build ipa --release         # App Store
+```
+
+### Crash reports (Crashlytics)
+
+Serious errors and crashes go to Firebase Crashlytics, through `ErrorLogger`
+(`lib/src/exceptions/`). Collection is off in debug builds. Reports carry the
+account's uid, never its email, and email addresses are removed from error
+texts before sending. They also say which screen was open (key `screen`)
+and which ones came before (logs), as route patterns such as
+`/home/transaction/:id`, never the ids (`lib/src/routing/screen_tracker.dart`).
+
+Release builds upload what Crashlytics needs to show readable stack traces:
+
+- Android: R8's mapping file, by the Crashlytics Gradle plugin;
+- iOS: the dSYM, by the "Upload Crashlytics Symbols" build phase of Runner
+  (Release only).
+
+To check that reports arrive, build with the crash test on (collection is
+then on even in debug, so the iOS simulator works), long-press the version
+in Profile > About, stop the app and start it again (the report is sent at
+the next launch, not after a hot restart), then look in Firebase console >
+Crashlytics, with the right app chosen at the top (`app.matumizi`, Android
+or iOS). Until a first report arrives, the console only shows "Add SDK".
+
+```sh
+flutter run --dart-define=CRASH_TEST=true --dart-define-from-file=dart_defines.local.json
+```
+
+Never ship a build made with `CRASH_TEST=true`.
+
+### Version
+
+`version:` in `pubspec.yaml` is `x.y.z+build`. Android (`versionName`,
+`versionCode`) and iOS (`CFBundleShortVersionString`, `CFBundleVersion`) read
+it from there: never set them by hand. The first release is `1.0.0+1`.
+
+- `x.y.z` is the version users see:
+  - `major` (x): a big change, such as a redesign or data that older versions
+    can no longer read;
+  - `minor` (y): new features;
+  - `patch` (z): fixes only.
+- `build` is one counter shared by Android and iOS. It goes up by one for
+  every build sent to a store, test tracks and TestFlight included, and is
+  never reused, even when an upload is rejected.
+
+Before each upload, bump it, then tag the commit that was built:
+
+```sh
+dart run tool/bump_version.dart build   # same version, new build: 1.0.0+1 -> 1.0.0+2
+dart run tool/bump_version.dart patch   # or minor, or major: 1.0.0+2 -> 1.0.1+3
+git tag v1.0.1+3
+```

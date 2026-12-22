@@ -3,21 +3,22 @@
 
 import 'dart:io';
 
-import 'package:expense_tracker/core/storage/attachment_storage.dart';
-import 'package:expense_tracker/features/account/data/account_repository.dart';
-import 'package:expense_tracker/features/budget/application/budget_alert_service.dart';
-import 'package:expense_tracker/features/budget/domain/budget.dart';
-import 'package:expense_tracker/features/transaction/data/transaction_repository.dart';
-import 'package:expense_tracker/features/transaction/presentation/transaction_save_notifier.dart';
-import 'package:expense_tracker/features/transaction/presentation/widgets/transaction_type_adapter.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/color_adapter.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/models/transaction_state.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
+import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/budget/application/budget_alert_service.dart';
+import 'package:matumizi/src/features/budget/domain/budget.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
+import 'package:matumizi/src/features/transaction/presentation/transaction_save_notifier.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_type_adapter.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/utils/local_storage/adapters/color_adapter.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/features/transaction/presentation/transaction_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matumizi/src/utils/id_generator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:path/path.dart' as p;
@@ -57,9 +58,33 @@ void main() {
   late Box<Transaction> transactionBox;
   late AccountRepository accountRepo;
   late TransactionRepository transactionRepo;
-  late AttachmentStorage attachments;
-  late TransactionSaveNotifier notifier;
+  late AttachmentRepository attachments;
+  late TransactionSaveController notifier;
   var nextId = 0;
+
+  /// [budgetAlerts]: none by default.
+  TransactionSaveController saveController({BudgetAlertService? budgetAlerts}) {
+    final container = ProviderContainer(
+      overrides: [
+        transactionRepositoryProvider.overrideWithValue(transactionRepo),
+        accountsRepositoryProvider.overrideWithValue(accountRepo),
+        attachmentRepositoryProvider.overrideWithValue(attachments),
+        idGeneratorProvider.overrideWithValue(() => 'tx${nextId++}'),
+        budgetAlertServiceProvider.overrideWithValue(
+          budgetAlerts ??
+              BudgetAlertService(
+                budgets: () => const [],
+                rates: () => const {},
+                notify: (_) async {},
+              ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    // Auto-disposed otherwise: nothing else listens to it here.
+    container.listen(transactionSaveProvider, (_, _) {});
+    return container.read(transactionSaveProvider.notifier);
+  }
 
   setUpAll(() {
     Hive.registerAdapter(AccountAdapter());
@@ -77,13 +102,8 @@ void main() {
     transactionBox = await Hive.openBox<Transaction>('transactions');
     accountRepo = AccountRepository(accountBox);
     transactionRepo = TransactionRepository(transactionBox);
-    attachments = AttachmentStorage(Directory(p.join(dir.path, 'docs')));
-    notifier = TransactionSaveNotifier(
-      repository: transactionRepo,
-      accountRepo: accountRepo,
-      attachments: attachments,
-      generatedId: () => 'tx${nextId++}',
-    );
+    attachments = AttachmentRepository(Directory(p.join(dir.path, 'docs')));
+    notifier = saveController();
 
     await accountBox.add(account('main', 1000, usd));
     await accountBox.add(account('savings', 500, usd));
@@ -260,11 +280,7 @@ void main() {
 
   test('saving an expense triggers budget alerts once per threshold', () async {
     final alerts = <String>[];
-    final withAlerts = TransactionSaveNotifier(
-      repository: transactionRepo,
-      accountRepo: accountRepo,
-      attachments: attachments,
-      generatedId: () => 'tx${nextId++}',
+    final withAlerts = saveController(
       budgetAlerts: BudgetAlertService(
         budgets: () => [
           Budget(

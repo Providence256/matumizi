@@ -1,0 +1,92 @@
+# Matumizi's public website: landing page and legal pages.
+# Built with Jekyll into _site/, then deployed with the pages of ../hosting/
+# by build.sh (run automatically by `firebase deploy --only hosting`).
+#
+# Texts shown on the pages are in _data/fr.yml and _data/en.yml.
+
+# App Info
+app_name                                  : Matumizi
+app_icon                                  : assets/appicon.png
+screenshot                                : assets/screenshot/home.png
+
+# Leave empty until the app is published: the buttons appear once filled.
+appstore_link                             :
+playstore_link                            :
+
+# Public address of the site, used in links shared on social networks.
+# Change it to https://matumizi.app once the domain points to Firebase Hosting.
+canonical_url                             : https://expense-tracker-96bbb.web.app
+
+# Who publishes the app, used in the privacy policy and the terms of use.
+# Until filled, the pages show "[À COMPLÉTER]" / "[TO BE COMPLETED]".
+legal_name                                : Rafiki Software (Providence Musaghi)       # Shown in the privacy policy and the terms
+contact_email                             : softrafiki@gmail.com                      # e.g. support@matumizi.app
+legal_updated                             : 2026-12-22                                # Date of the last change to the legal pages
+
+# Information shown in the footer. Leave a line empty to hide it.
+your_name                                 : Rafiki Software                           
+your_link                                 :
+your_city                                 :
+email_address                             : softrafiki@gmail.com                      
+linkedin_username                         :
+linkedin_company                          :
+facebook_username                         :
+instagram_username                        :
+twitter_username                          :
+github_username                           :
+youtube_username                          :
+mastodon_link                             :
+
+# Theme Settings: the app's colours (lib/src/theme/app_colors.dart).
+topbar_color                              : "#000000"
+topbar_transparency                       : 0
+topbar_title_color                        : "#ffffff"
+
+cover_start                               : "#8635F2"
+cover_end                                 : "#5B1FB0"
+
+device_color                              : black
+
+body_background_color                     : "#F7F4FB"
+
+link_color                                : "#8635F2"
+
+app_title_color                           : "#ffffff"
+app_price_color                           : "#ffffff"
+app_description_color                     : "#ffffff"
+
+feature_title_color                       : "#17161D"
+feature_text_color                        : "#5B5568"
+
+feature_icons_foreground_color            : "#8635F2"
+feature_icons_background_color            : "#EDE3FD"
+
+social_icons_foreground_color             : "#5B5568"
+social_icons_background_color             : "#E0DFE5"
+
+footer_text_color                         : "#5B5568"
+
+
+####################################################
+### Jekyll Configuration.                        ###
+####################################################
+
+sass:
+  style: compressed
+  # The template's stylesheets still use @import (works until Dart Sass 3).
+  silence_deprecations:
+    - import
+
+exclude:
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - build.sh
+  - vendor
+  - README.md
+
+collections:
+  pages:
+    output: true
+
+markdown: kramdown

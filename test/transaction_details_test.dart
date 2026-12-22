@@ -1,19 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:expense_tracker/common/widgets/skeleton.dart';
-import 'package:expense_tracker/constants/app_assets.dart';
-import 'package:expense_tracker/core/storage/attachment_storage.dart';
-import 'package:expense_tracker/features/account/presentation/account_controller.dart';
-import 'package:expense_tracker/features/category/data/category_repository.dart';
-import 'package:expense_tracker/features/transaction/data/transaction_repository.dart';
-import 'package:expense_tracker/features/transaction/presentation/transaction_details_screen.dart';
-import 'package:expense_tracker/features/transaction/presentation/widgets/photo_viewer.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/common_widgets/skeleton.dart';
+import 'package:matumizi/src/constants/app_assets.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
+import 'package:matumizi/src/features/account/application/accounts_service.dart';
+import 'package:matumizi/src/features/category/data/category_repository.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
+import 'package:matumizi/src/features/transaction/presentation/transaction_details_screen.dart';
+import 'package:matumizi/src/features/transaction/presentation/widgets/photo_viewer.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,7 +92,9 @@ void main() {
             iconColor: Colors.blue,
           ),
         ),
-        attachmentStorageProvider.overrideWithValue(AttachmentStorage(dir)),
+        attachmentRepositoryProvider.overrideWithValue(
+          AttachmentRepository(dir),
+        ),
       ],
       child: MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

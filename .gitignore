@@ -45,3 +45,21 @@ app.*.map.json
 /android/app/release
 
 .env
+
+# Theme regression check: diff images of a failed run
+test_regression/failures/
+
+# Golden test diff images of a failed run
+test/failures/
+
+# Android signing: upload key and its passwords (keep them out of git)
+key.properties
+*.jks
+*.keystore
+
+# Firestore rules tests (firestore-tests/)
+node_modules/
+firestore-debug.log
+
+# Private build values (App Check debug token): see README, App Check
+dart_defines.local.json

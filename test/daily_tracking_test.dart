@@ -1,11 +1,14 @@
 import 'dart:typed_data';
 
-import 'package:expense_tracker/features/reminder/application/daily_tracking_scheduler.dart';
-import 'package:expense_tracker/features/reminder/data/daily_reminder_settings.dart';
-import 'package:expense_tracker/features/reminder/domain/daily_tracking.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/features/reminder/application/daily_tracking_scheduler.dart';
+import 'package:matumizi/src/features/reminder/application/daily_reminder_settings_controller.dart';
+import 'package:matumizi/src/features/reminder/domain/daily_reminder_settings.dart';
+import 'package:matumizi/src/features/reminder/domain/daily_tracking.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter/material.dart';
+import 'package:matumizi/src/features/reminder/data/daily_reminder_settings_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
@@ -115,16 +118,30 @@ void main() {
 
   test('settings: on at 20:00 by default, and persisted', () async {
     final box = await Hive.openBox<String>('prefs', bytes: Uint8List(0));
-    final controller = DailyReminderSettingsController(box);
-    expect(controller.state.enabled, isTrue);
-    expect(controller.state.time, eight);
+    // A new container reads the settings again, like an app restart.
+    ProviderContainer open() {
+      final container = ProviderContainer(
+        overrides: [
+          dailyReminderSettingsRepositoryProvider.overrideWithValue(
+            DailyReminderSettingsRepository(box),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container;
+    }
 
+    final container = open();
+    expect(container.read(dailyReminderSettingsProvider).enabled, isTrue);
+    expect(container.read(dailyReminderSettingsProvider).time, eight);
+
+    final controller = container.read(dailyReminderSettingsProvider.notifier);
     await controller.setEnabled(false);
     await controller.setTime(const TimeOfDay(hour: 7, minute: 45));
 
-    final reloaded = DailyReminderSettingsController(box);
-    expect(reloaded.state.enabled, isFalse);
-    expect(reloaded.state.time, const TimeOfDay(hour: 7, minute: 45));
+    final reloaded = open().read(dailyReminderSettingsProvider);
+    expect(reloaded.enabled, isFalse);
+    expect(reloaded.time, const TimeOfDay(hour: 7, minute: 45));
     await box.close();
   });
 }

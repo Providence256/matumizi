@@ -1,0 +1,131 @@
+// Dark mode, following the visitor's system setting (no script: the CSP
+// allows none inline, and a toggle isn't needed for a few static pages).
+// Colours from the app's dark theme (lib/src/theme/app_colors.dart).
+
+$dark-background: #0E0D12;
+$dark-surface: #17161D;
+$dark-surface-high: #1F1D27;
+$dark-outline: #34303E;
+$dark-outline-subtle: #26232E;
+$dark-text: #ECEAF1;
+$dark-text-muted: #A9A4B3;
+$dark-primary: #9E66FF;
+$dark-primary-surface: rgba(#BA89F8, 0.1);
+
+@media (prefers-color-scheme: dark) {
+
+	body,
+	.subPageBody,
+	.subPageHeaderBackground,
+	.subPageContainer {
+		background-color: $dark-background;
+	}
+
+	a:link,
+	a:hover,
+	a:visited,
+	a:active,
+	.markdown-body a {
+		color: $dark-primary;
+	}
+
+	// The app name in the header keeps its parent's colour, as in light mode
+	.headerName a,
+	.headerName a:visited {
+		color: inherit;
+	}
+
+	// Sub-page header (the home header sits on the purple gradient: unchanged)
+	.subPageHeaderBackground .logo > p {
+		color: $dark-text;
+	}
+
+	.subPageHeaderBackground nav > ul li a:link,
+	.subPageHeaderBackground nav > ul li a:visited {
+		color: rgba($dark-text, 0.6);
+	}
+
+	.subPageHeaderBackground nav > ul li a:hover,
+	.subPageHeaderBackground nav > ul li a:active {
+		color: $dark-text;
+	}
+
+	// Features
+	.featureText > h3 {
+		color: $dark-text;
+	}
+
+	.featureText > p,
+	.footerText,
+	.page h1 + p,
+	.page .lastUpdated {
+		color: $dark-text-muted;
+	}
+
+	.iconBack {
+		color: $dark-primary-surface;
+	}
+
+	.iconTop {
+		color: $dark-primary;
+	}
+
+	.socialIconBack {
+		color: $dark-surface-high;
+	}
+
+	.socialIconTop {
+		color: $dark-text-muted;
+	}
+
+	// Legal pages
+	.markdown-body {
+		color: rgba($dark-text, 0.85);
+	}
+
+	.markdown-body h1,
+	.markdown-body h2,
+	.markdown-body h3,
+	.markdown-body h4,
+	.markdown-body h5,
+	.markdown-body h6,
+	.markdown-body strong {
+		color: $dark-text;
+	}
+
+	.markdown-body h1,
+	.markdown-body h2 {
+		border-bottom-color: $dark-outline-subtle;
+	}
+
+	.markdown-body hr {
+		background-color: $dark-outline;
+	}
+
+	.markdown-body blockquote {
+		border-left-color: $dark-outline;
+		color: $dark-text-muted;
+	}
+
+	.markdown-body table td,
+	.markdown-body table th {
+		border-color: $dark-outline;
+	}
+
+	.markdown-body table tr {
+		background-color: $dark-surface;
+		border-top-color: $dark-outline;
+	}
+
+	.markdown-body table tr:nth-child(2n) {
+		background-color: $dark-surface-high;
+	}
+
+	.markdown-body img {
+		background-color: transparent;
+	}
+
+	.markdown-body code {
+		background-color: $dark-surface-high;
+	}
+}

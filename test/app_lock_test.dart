@@ -1,10 +1,12 @@
-import 'package:expense_tracker/features/lock/application/app_lock_controller.dart';
-import 'package:expense_tracker/features/lock/data/biometric_auth.dart';
-import 'package:expense_tracker/features/lock/data/secure_store.dart';
-import 'package:expense_tracker/features/lock/domain/pin.dart';
-import 'package:expense_tracker/features/lock/presentation/app_lock_gate.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/persistence/session.dart';
+import 'package:matumizi/src/features/lock/data/app_lock_repository.dart';
+import 'package:matumizi/src/features/lock/domain/app_lock_state.dart';
+import 'package:matumizi/src/features/lock/application/app_lock_controller.dart';
+import 'package:matumizi/src/features/lock/data/biometric_auth.dart';
+import 'package:matumizi/src/features/lock/data/secure_store.dart';
+import 'package:matumizi/src/features/lock/domain/pin.dart';
+import 'package:matumizi/src/features/lock/presentation/app_lock_gate.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,8 +64,21 @@ void main() {
     late FakeBiometrics biometrics;
     late DateTime now;
 
-    AppLockController controller() =>
-        AppLockController(store, biometrics, clock: () => now);
+    /// A new container each time: like an app restart, it reads the store
+    /// again.
+    AppLockController controller() {
+      final container = ProviderContainer(
+        overrides: [
+          appLockRepositoryProvider.overrideWithValue(AppLockRepository(store)),
+          biometricAuthProvider.overrideWithValue(biometrics),
+          appLockProvider.overrideWith(
+            () => AppLockController(clock: () => now),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container.read(appLockProvider.notifier);
+    }
 
     setUp(() {
       store = MemoryStore();
@@ -174,20 +189,30 @@ void main() {
   });
 
   group('AppLockGate', () {
-    late AppLockController lock;
+    late MemoryStore store;
 
     setUp(() async {
-      lock = AppLockController(MemoryStore(), FakeBiometrics());
-      await lock.load();
-      await lock.setPin('2468');
-      await lock.load(); // Restarted: locked.
+      store = MemoryStore();
+      await AppLockRepository(store).savePin('2468');
     });
 
-    Widget app({String? uid = 'u1'}) => ProviderScope(
-      overrides: [
-        appLockProvider.overrideWith((ref) => lock),
-        sessionProvider.overrideWith((ref) => SessionController.fixed(uid)),
-      ],
+    /// The app restarted with the PIN on: locked, loaded before the first
+    /// frame as at start-up.
+    Future<ProviderContainer> restarted({String? uid = 'u1'}) async {
+      final container = ProviderContainer(
+        overrides: [
+          appLockRepositoryProvider.overrideWithValue(AppLockRepository(store)),
+          biometricAuthProvider.overrideWithValue(FakeBiometrics()),
+          sessionProvider.overrideWith(() => SessionController.fixed(uid)),
+        ],
+      );
+      addTearDown(container.dispose);
+      await container.read(appLockProvider.notifier).load();
+      return container;
+    }
+
+    Future<Widget> app({String? uid = 'u1'}) async => UncontrolledProviderScope(
+      container: await restarted(uid: uid),
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -207,7 +232,7 @@ void main() {
     testWidgets('the PIN opens the app; a wrong one is refused', (
       tester,
     ) async {
-      await tester.pumpWidget(app());
+      await tester.pumpWidget(await app());
       await tester.pump();
 
       expect(find.text(en.enterPin), findsOneWidget);
@@ -222,7 +247,7 @@ void main() {
     });
 
     testWidgets('no lock screen while signed out', (tester) async {
-      await tester.pumpWidget(app(uid: null));
+      await tester.pumpWidget(await app(uid: null));
       await tester.pump();
       expect(find.text(en.enterPin), findsNothing);
     });
@@ -233,13 +258,8 @@ void main() {
       addTearDown(tester.view.reset);
 
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            appLockProvider.overrideWith((ref) => lock),
-            sessionProvider.overrideWith(
-              (ref) => SessionController.fixed('u1'),
-            ),
-          ],
+        UncontrolledProviderScope(
+          container: await restarted(),
           child: MaterialApp(
             locale: const Locale('fr'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,

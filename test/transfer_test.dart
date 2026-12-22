@@ -2,16 +2,17 @@
 // ignore_for_file: invalid_use_of_protected_member
 import 'dart:io';
 
-import 'package:expense_tracker/features/account/data/account_repository.dart';
-import 'package:expense_tracker/features/transfer/data/transfer_repository.dart';
-import 'package:expense_tracker/features/transfer/domain/transfer.dart';
-import 'package:expense_tracker/features/transfer/domain/transfer_form_data.dart';
-import 'package:expense_tracker/features/transfer/presentation/transfer_save_notifier.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/color_adapter.dart';
-import 'package:expense_tracker/models/currency.dart';
+import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/transfer/data/transfer_repository.dart';
+import 'package:matumizi/src/features/transfer/domain/transfer.dart';
+import 'package:matumizi/src/features/transfer/presentation/transfer_form_data.dart';
+import 'package:matumizi/src/features/transfer/presentation/transfer_save_notifier.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/utils/local_storage/adapters/color_adapter.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matumizi/src/utils/id_generator.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
@@ -33,7 +34,7 @@ void main() {
   late Box<Transfer> transferBox;
   late AccountRepository accountRepo;
   late TransferRepository transferRepo;
-  late TransferSaveNotifier notifier;
+  late TransferSaveController notifier;
   var nextId = 0;
 
   setUpAll(() {
@@ -50,11 +51,17 @@ void main() {
     transferBox = await Hive.openBox<Transfer>('transfers');
     accountRepo = AccountRepository(accountBox);
     transferRepo = TransferRepository(transferBox);
-    notifier = TransferSaveNotifier(
-      repository: transferRepo,
-      accountRepo: accountRepo,
-      generatedId: () => 'id${nextId++}',
+    final container = ProviderContainer(
+      overrides: [
+        transferRepositoryProvider.overrideWithValue(transferRepo),
+        accountsRepositoryProvider.overrideWithValue(accountRepo),
+        idGeneratorProvider.overrideWithValue(() => 'id${nextId++}'),
+      ],
     );
+    addTearDown(container.dispose);
+    // Auto-disposed otherwise: nothing else listens to it here.
+    container.listen(transferSaveProvider, (_, _) {});
+    notifier = container.read(transferSaveProvider.notifier);
 
     await accountBox.add(account('a', 100, usd));
     await accountBox.add(account('b', 50, usd));

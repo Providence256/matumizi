@@ -1,0 +1,4 @@
+/* Messages d'autorisation affichés par iOS. À garder alignés avec Info.plist. */
+"NSCameraUsageDescription" = "Matumizi utilise l'appareil photo pour photographier vos reçus et prendre votre photo de profil.";
+"NSPhotoLibraryUsageDescription" = "Matumizi accède à vos photos pour joindre des reçus à vos transactions et choisir votre photo de profil.";
+"NSFaceIDUsageDescription" = "Face ID déverrouille Matumizi quand le verrouillage de l'app est activé.";

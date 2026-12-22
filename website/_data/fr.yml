@@ -1,0 +1,53 @@
+# Textes du site en français. Les clés doivent rester les mêmes que dans en.yml.
+lang: fr
+html_lang: fr
+home_url: /
+other_lang_url: /en/
+other_lang_label: English
+page_title: Matumizi — Dépenses & Budget
+app_description: Suivez vos dépenses, tenez votre budget et atteignez vos objectifs d'épargne, dans toutes vos devises.
+coming_soon: Bientôt sur l'App Store et Google Play.
+appstore_alt: Télécharger dans l'App Store
+playstore_alt: Disponible sur Google Play
+screenshot_alt: L'écran d'accueil de Matumizi
+privacy_url: /confidentialite/
+privacy_label: Confidentialité
+terms_url: /conditions/
+terms_label: Conditions d'utilisation
+delete_url: /delete-account/
+delete_label: Supprimer mon compte
+made_by: Fait par
+made_in: à
+
+features:
+  - title: Dépenses et revenus
+    description: Notez une dépense en quelques secondes, avec sa catégorie, son compte, une note et la photo du reçu.
+    fontawesome_icon_name: receipt
+
+  - title: Budgets
+    description: Fixez un budget par jour, par semaine ou par mois, pour tout ou pour quelques catégories, et voyez ce qu'il vous reste.
+    fontawesome_icon_name: chart-pie
+
+  - title: Objectifs d'épargne
+    description: Mettez de côté pour un projet et suivez vos progrès jusqu'au but.
+    fontawesome_icon_name: bullseye
+
+  - title: Dettes et prêts
+    description: Gardez la trace de ce que vous devez et de ce qu'on vous doit, remboursement par remboursement.
+    fontawesome_icon_name: hand-holding-usd
+
+  - title: Plusieurs comptes et devises
+    description: Espèces, banque, mobile money… dans la devise de chaque compte, avec la conversion automatique.
+    fontawesome_icon_name: wallet
+
+  - title: Rappels et abonnements
+    description: Ne ratez plus un paiement. Les dépenses qui reviennent chaque mois s'ajoutent toutes seules.
+    fontawesome_icon_name: bell
+
+  - title: Statistiques
+    description: Voyez où part votre argent, mois après mois, catégorie par catégorie.
+    fontawesome_icon_name: chart-bar
+
+  - title: Synchronisé et protégé
+    description: Vos données vous suivent d'un téléphone à l'autre. Code PIN et empreinte pour verrouiller l'app.
+    fontawesome_icon_name: lock

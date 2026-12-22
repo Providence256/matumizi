@@ -1,6 +1,6 @@
-import 'package:expense_tracker/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/routing/app_router.dart';
+import 'package:matumizi/src/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

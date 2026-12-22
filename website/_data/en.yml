@@ -1,0 +1,53 @@
+# The site's texts in English. Keys must stay the same as in fr.yml.
+lang: en
+html_lang: en
+home_url: /en/
+other_lang_url: /
+other_lang_label: Français
+page_title: Matumizi — Expenses & Budget
+app_description: Track your spending, stick to your budget and reach your savings goals, in every currency you use.
+coming_soon: Coming soon to the App Store and Google Play.
+appstore_alt: Download on the App Store
+playstore_alt: Get it on Google Play
+screenshot_alt: The Matumizi home screen
+privacy_url: /en/privacy/
+privacy_label: Privacy
+terms_url: /en/terms/
+terms_label: Terms of Use
+delete_url: /delete-account/
+delete_label: Delete my account
+made_by: Made by
+made_in: in
+
+features:
+  - title: Expenses and income
+    description: Log an expense in seconds, with its category, account, a note and a photo of the receipt.
+    fontawesome_icon_name: receipt
+
+  - title: Budgets
+    description: Set a daily, weekly or monthly budget, for everything or a few categories, and see what you have left.
+    fontawesome_icon_name: chart-pie
+
+  - title: Savings goals
+    description: Put money aside for a plan and follow your progress all the way.
+    fontawesome_icon_name: bullseye
+
+  - title: Debts and loans
+    description: Keep track of what you owe and what you are owed, payment by payment.
+    fontawesome_icon_name: hand-holding-usd
+
+  - title: Several accounts and currencies
+    description: Cash, bank, mobile money… each in its own currency, with automatic conversion.
+    fontawesome_icon_name: wallet
+
+  - title: Reminders and subscriptions
+    description: Never miss a payment again. Expenses that come back every month are added for you.
+    fontawesome_icon_name: bell
+
+  - title: Statistics
+    description: See where your money goes, month after month, category by category.
+    fontawesome_icon_name: chart-bar
+
+  - title: Synced and protected
+    description: Your data follows you from one phone to the next. Lock the app with a PIN or your fingerprint.
+    fontawesome_icon_name: lock

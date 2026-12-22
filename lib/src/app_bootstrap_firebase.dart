@@ -1,0 +1,202 @@
+import 'package:matumizi/src/features/lock/data/secure_store.dart';
+import 'package:matumizi/src/exceptions/async_error_logger.dart';
+import 'package:matumizi/src/exceptions/crash_handlers.dart';
+import 'package:matumizi/src/exceptions/error_logger.dart';
+import 'package:matumizi/src/exceptions/firebase_crash_reporter.dart';
+import 'package:matumizi/src/routing/app_router.dart';
+import 'package:matumizi/src/routing/screen_tracker.dart';
+import 'package:go_router/go_router.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:matumizi/firebase_options.dart';
+import 'package:matumizi/src/app_bootstrap.dart';
+import 'package:matumizi/src/app_check.dart';
+import 'package:matumizi/src/features/authentication/application/account_deletion.dart';
+import 'package:matumizi/src/features/authentication/application/account_watcher.dart';
+import 'package:matumizi/src/features/authentication/presentation/signed_out_notice.dart';
+import 'package:matumizi/src/features/authentication/data/session.dart';
+import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
+import 'package:matumizi/src/features/category/data/category_repository.dart';
+import 'package:matumizi/src/features/category/domain/default_categories.dart';
+import 'package:matumizi/src/features/lock/application/app_lock_controller.dart';
+import 'package:matumizi/src/features/notifications/data/notification_service.dart';
+import 'package:matumizi/src/features/profile/data/profile_photo_repository.dart';
+import 'package:matumizi/src/features/reminder/data/reminder_repository.dart';
+import 'package:matumizi/src/features/reminder/domain/reminder.dart';
+import 'package:matumizi/src/features/sync/application/user_sync.dart';
+import 'package:matumizi/src/features/sync/data/firestore_remote_store.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
+import 'package:matumizi/src/features/settings/application/app_locale.dart';
+import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+/// The production set-up: Firebase (sign-in, Firestore sync), Hive on the
+/// phone, local notifications and the app lock.
+extension AppBootstrapFirebase on AppBootstrap {
+  Future<ProviderContainer> createFirebaseProviderContainer() async {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+
+    // Crashlytics, off in debug builds. Set up first: the steps below can
+    // fail too.
+    final crashReporter = FirebaseCrashReporter(FirebaseCrashlytics.instance);
+    await crashReporter.enable();
+    // The one logger of the app.
+    final errorLogger = ErrorLogger(crashReporter);
+    installCrashHandlers(logger: errorLogger, reporter: crashReporter);
+    // Before Auth and Firestore are used.
+    await activateAppCheck(errorLogger);
+
+    // Users' data encrypted, the key in the Keychain / Keystore.
+    final dataStore = HiveDataStore(
+      keys: FlutterSecureStore(),
+      logger: errorLogger,
+    );
+    await dataStore.init();
+
+    final notificationService = NotificationService(
+      FlutterLocalNotificationsPlugin(),
+    );
+    await notificationService.init();
+    final attachmentRepository = await AttachmentRepository.create();
+    final authRepository = AuthRepository(FirebaseAuth.instance);
+    late final ProviderContainer container;
+    Box<Reminder> reminders() =>
+        dataStore.box<Reminder>(HiveDataStore.reminderBoxName);
+
+    final userSync = UserSync(
+      dataStore: dataStore,
+      remoteFor: (uid) => FirestoreRemoteStore(FirebaseFirestore.instance, uid),
+      // In the language chosen in the app.
+      defaultCategories: () =>
+          defaultCategories(container.read(appLocalizationsProvider)),
+      onRemindersChanged: () => AppBootstrap.rescheduleReminders(container),
+      onRecurringChanged: () => AppBootstrap.runRecurring(container),
+      logger: errorLogger,
+    );
+
+    final session = SessionController(
+      dataStore: dataStore,
+      authChanges: authRepository.authStateChanges(),
+      onOpen: (uid) async {
+        await userSync.open(uid, existingUser: authRepository.isExistingUser);
+        await ReminderRepository(reminders()).syncRemindersStates();
+        // Asked once, before anything is scheduled, while the loading
+        // screen shows (several schedulers asking at once would clash).
+        await notificationService.requestPermission();
+      },
+      onClose: () async {
+        await userSync.close();
+        // The next user must not get the previous one's reminders.
+        await notificationService.cancelAll();
+        // Nor the previous one's PIN; also how "Forgot PIN?" gets out.
+        await container.read(appLockProvider.notifier).disable();
+      },
+    );
+
+    // Resolves once the session has closed after sign-out, so no screen is
+    // still reading the boxes about to be erased.
+    Future<void> untilSignedOut() async {
+      if (container.read(sessionProvider) == null) return;
+      final closed = Completer<void>();
+      final subscription = container.listen<String?>(sessionProvider, (_, uid) {
+        if (uid == null && !closed.isCompleted) closed.complete();
+      });
+      await closed.future.timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {},
+      );
+      subscription.close();
+    }
+
+    // After the account is deleted (here or on the web): its boxes, receipt
+    // photos and profile photo on this phone.
+    Future<void> eraseLocalData(String uid) async {
+      await untilSignedOut();
+      final attachments = await dataStore.deleteUserData(uid);
+      for (final path in attachments) {
+        await attachmentRepository.delete(path);
+      }
+      final photoKey = ProfilePhotoRepository.keyFor(uid);
+      final photo = dataStore.preferences.get(photoKey);
+      if (photo != null) {
+        await attachmentRepository.delete(photo);
+        await dataStore.preferences.delete(photoKey);
+      }
+    }
+
+    final accountDeletion = AccountDeletion(
+      auth: authRepository,
+      stopSync: userSync.close,
+      restartSync: userSync.open,
+      deleteCloudData: (uid) async {
+        try {
+          await userSync.deleteCloudData(uid);
+        } on FirebaseException catch (e) {
+          // Offline: nothing was deleted; say so in a way the user can act
+          // on.
+          if (e.code == 'unavailable') {
+            throw AuthException(AuthErrorCode.network);
+          }
+          rethrow;
+        }
+      },
+      deleteLocalData: eraseLocalData,
+    );
+
+    container = ProviderContainer(
+      observers: [AsyncErrorLogger(errorLogger)],
+      overrides: [
+        errorLoggerProvider.overrideWithValue(errorLogger),
+        accountDeletionProvider.overrideWithValue(accountDeletion),
+        dataStoreProvider.overrideWithValue(dataStore),
+        sessionProvider.overrideWith(() => session),
+        categoriesListProvider,
+        notificationServiceProvider.overrideWithValue(notificationService),
+        attachmentRepositoryProvider.overrideWithValue(attachmentRepository),
+      ],
+    );
+
+    // Reports carry the account's uid (never its e-mail), to see whether a
+    // crash hits one user or many.
+    container.listen<String?>(
+      sessionProvider,
+      (_, uid) => crashReporter.setUserId(uid).ignore(),
+      fireImmediately: true,
+    );
+
+    // Reports say which screen was open (and the ones before, in the logs).
+    final screens = ScreenTracker(crashReporter);
+    container.listen<GoRouter>(
+      goRouterProvider,
+      (_, router) => screens.attach(router),
+      fireImmediately: true,
+    );
+
+    // Loaded before the first frame: a locked app never shows its content.
+    await container.read(appLockProvider.notifier).load();
+
+    // Notifications use the language chosen in the app, not the device's.
+    notificationService.l10n = () => container.read(appLocalizationsProvider);
+    notificationService.reminderBox = () =>
+        dataStore.uid == null ? null : reminders();
+
+    // Signs out when the account is deleted or disabled outside the app.
+    AccountWatcher(
+      auth: authRepository,
+      stopSync: userSync.close,
+      deleteLocalData: eraseLocalData,
+      onSignedOut: (reason) =>
+          showSignedOutNotice(reason, container.read(appLocalizationsProvider)),
+    ).start();
+
+    return container;
+  }
+}

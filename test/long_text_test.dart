@@ -1,16 +1,21 @@
-import 'package:expense_tracker/common/widgets/custom_dialog.dart';
-import 'package:expense_tracker/constants/app_assets.dart';
-import 'package:expense_tracker/features/account/presentation/widgets/account_container.dart';
-import 'package:expense_tracker/features/category/domain/category_title.dart';
-import 'package:expense_tracker/features/category/domain/default_categories.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/themes/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive/hive.dart';
+import 'dart:typed_data';
+import 'package:matumizi/src/common_widgets/custom_dialog.dart';
+import 'package:matumizi/src/constants/app_assets.dart';
+import 'package:matumizi/src/features/account/presentation/widgets/account_card_carousel.dart';
+import 'package:matumizi/src/features/account/presentation/widgets/account_bank_card.dart';
+import 'package:matumizi/src/features/category/domain/category_title.dart';
+import 'package:matumizi/src/features/category/domain/default_categories.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:matumizi/src/features/home/data/amounts_visibility_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -105,26 +110,43 @@ void main() {
   });
 
   testWidgets('an account name is not cut by a large balance', (tester) async {
+    final preferences = await tester.runAsync(
+      () => Hive.openBox<String>(
+        'p${DateTime.now().microsecondsSinceEpoch}',
+        bytes: Uint8List(0),
+      ),
+    );
     await pumpFrench(
       tester,
-      AccountContainer(
-        account: Account(
-          id: 'main',
-          name: 'Compte principal',
-          currency: Currency(code: 'EUR', name: 'Euro', symbol: '€'),
-          balance: 1234567.89,
-          iconName: AppAssets.moneyBag,
-          iconColor: Colors.blue,
+      ProviderScope(
+        overrides: [
+          amountsVisibilityRepositoryProvider.overrideWithValue(
+            AmountsVisibilityRepository(preferences!),
+          ),
+        ],
+        child: SizedBox(
+          height: AccountCardCarousel.height,
+          child: AccountBankCard(
+            account: Account(
+              id: 'main',
+              name: 'Compte principal',
+              currency: Currency(code: 'EUR', name: 'Euro', symbol: '€'),
+              balance: 1234567.89,
+              iconName: AppAssets.moneyBag,
+              iconColor: Colors.blue,
+              isDefault: true,
+            ),
+          ),
         ),
       ),
     );
 
     expect(tester.takeException(), isNull);
-    // The name gets the card's width (it used to get a few pixels next to
-    // the balance and read "Compt / e princ / ipal").
+    // The name has its own line (it used to get a few pixels next to the
+    // balance and read "Compt / e princ / ipal").
     final name = tester.getSize(find.text('Compte principal'));
     expect(name.width, greaterThan(200));
-    expect(lines(tester, 'Compte principal'), lessThanOrEqualTo(2));
+    expect(lines(tester, 'Compte principal'), 1);
   });
 
   group('starting categories follow the app language', () {

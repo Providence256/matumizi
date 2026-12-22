@@ -4,14 +4,14 @@
       "android": {
         "default": {
           "projectId": "expense-tracker-96bbb",
-          "appId": "1:567896834896:android:dcdc66a63243ea6c5ae255",
+          "appId": "1:567896834896:android:0084b78e6d1c8d475ae255",
           "fileOutput": "android/app/google-services.json"
         }
       },
       "ios": {
         "default": {
           "projectId": "expense-tracker-96bbb",
-          "appId": "1:567896834896:ios:08cc7091a347c1615ae255",
+          "appId": "1:567896834896:ios:32c17f26598e7c565ae255",
           "uploadDebugSymbols": false,
           "fileOutput": "ios/Runner/GoogleService-Info.plist"
         }
@@ -20,8 +20,8 @@
         "lib/firebase_options.dart": {
           "projectId": "expense-tracker-96bbb",
           "configurations": {
-            "android": "1:567896834896:android:dcdc66a63243ea6c5ae255",
-            "ios": "1:567896834896:ios:08cc7091a347c1615ae255"
+            "android": "1:567896834896:android:0084b78e6d1c8d475ae255",
+            "ios": "1:567896834896:ios:32c17f26598e7c565ae255"
           }
         }
       }
@@ -29,5 +29,49 @@
   },
   "firestore": {
     "rules": "firestore.rules"
+  },
+  "hosting": {
+    "predeploy": ["bash website/build.sh"],
+    "public": "website/_site",
+    "cleanUrls": true,
+    "ignore": [
+      "**/.*"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' https://www.gstatic.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self'; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
   }
 }

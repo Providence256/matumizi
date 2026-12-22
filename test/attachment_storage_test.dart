@@ -1,18 +1,18 @@
 import 'dart:io';
 
-import 'package:expense_tracker/core/storage/attachment_storage.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
   late Directory root;
   late Directory picker;
-  late AttachmentStorage storage;
+  late AttachmentRepository storage;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('documents');
     picker = await Directory.systemTemp.createTemp('picker_cache');
-    storage = AttachmentStorage(root);
+    storage = AttachmentRepository(root);
   });
 
   tearDown(() async {

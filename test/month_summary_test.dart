@@ -1,7 +1,7 @@
-import 'package:expense_tracker/core/utils/money_format.dart';
-import 'package:expense_tracker/features/overview/domain/month_summary.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
+import 'package:matumizi/src/utils/money_format.dart';
+import 'package:matumizi/src/features/overview/domain/month_summary.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final usd = Currency(code: 'USD', name: 'US Dollar', symbol: '\$');

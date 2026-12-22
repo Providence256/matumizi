@@ -1,14 +1,16 @@
-import 'package:expense_tracker/routing/app_router.dart';
+import 'package:matumizi/src/routing/app_startup_redirect.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String? go(
   String path, {
   String? user,
+  bool verified = true,
   String? session,
   bool onboarded = false,
   bool setUp = false,
 }) => appRedirect(
   signedInUid: user,
+  emailVerified: verified,
   sessionUid: session,
   wasOnboarded: onboarded,
   didAddFirstAccount: setUp,
@@ -43,5 +45,25 @@ void main() {
     expect(go('/loading', user: 'a', session: 'a', setUp: true), '/home');
     expect(go('/auth', user: 'a', session: 'a', setUp: true), '/home');
     expect(go('/wallet/budget', user: 'a', session: 'a', setUp: true), isNull);
+  });
+
+  test('signed up, email not verified: verification screen only', () {
+    expect(go('/home', user: 'a', verified: false), '/verify-email');
+    expect(go('/auth', user: 'a', verified: false), '/verify-email');
+    // Even before the data is open, and with the app already set up.
+    expect(
+      go('/loading', user: 'a', verified: false, session: 'a', setUp: true),
+      '/verify-email',
+    );
+    expect(go('/verify-email', user: 'a', verified: false), isNull);
+  });
+
+  test('email verified: leaves the verification screen', () {
+    expect(go('/verify-email', user: 'a', session: 'a', setUp: true), '/home');
+    expect(go('/verify-email', user: 'a', session: null), '/loading');
+  });
+
+  test('signed out on the verification screen: back to sign-in', () {
+    expect(go('/verify-email', onboarded: true), '/auth');
   });
 }

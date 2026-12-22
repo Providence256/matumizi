@@ -4,29 +4,33 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:expense_tracker/constants/app_assets.dart';
-import 'package:expense_tracker/core/storage/attachment_storage.dart';
-import 'package:expense_tracker/core/sync/sync_codecs.dart';
-import 'package:expense_tracker/features/account/data/account_repository.dart';
-import 'package:expense_tracker/features/category/data/category_repository.dart';
-import 'package:expense_tracker/features/recurring/application/recurring_engine.dart';
-import 'package:expense_tracker/features/recurring/data/recurring_repository.dart';
-import 'package:expense_tracker/features/recurring/domain/recurring_transaction.dart';
-import 'package:expense_tracker/features/recurring/presentation/recurring_screen.dart';
-import 'package:expense_tracker/features/recurring/presentation/widgets/repeat_section.dart';
-import 'package:expense_tracker/features/transaction/data/transaction_repository.dart';
-import 'package:expense_tracker/features/transaction/presentation/transaction_save_notifier.dart';
-import 'package:expense_tracker/features/transaction/presentation/widgets/transaction_type_adapter.dart';
-import 'package:expense_tracker/l10n/app_localizations.dart';
-import 'package:expense_tracker/models/account.dart';
-import 'package:expense_tracker/models/category.dart';
-import 'package:expense_tracker/models/color_adapter.dart';
-import 'package:expense_tracker/models/currency.dart';
-import 'package:expense_tracker/models/transaction.dart';
-import 'package:expense_tracker/models/transaction_state.dart';
+import 'package:matumizi/src/constants/app_assets.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
+import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
+import 'package:matumizi/src/features/sync/data/planning_codecs.dart';
+import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/category/data/category_repository.dart';
+import 'package:matumizi/src/features/recurring/application/recurring_engine.dart';
+import 'package:matumizi/src/features/recurring/data/recurring_repository.dart';
+import 'package:matumizi/src/features/recurring/domain/recurring_transaction.dart';
+import 'package:matumizi/src/features/recurring/presentation/recurring_screen.dart';
+import 'package:matumizi/src/features/recurring/presentation/widgets/repeat_section.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
+import 'package:matumizi/src/features/transaction/presentation/transaction_save_notifier.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_type_adapter.dart';
+import 'package:matumizi/src/localization/app_localizations.dart';
+import 'package:matumizi/src/features/account/domain/account.dart';
+import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/utils/local_storage/adapters/color_adapter.dart';
+import 'package:matumizi/src/features/currency/domain/currency.dart';
+import 'package:matumizi/src/features/transaction/domain/transaction.dart';
+import 'package:matumizi/src/features/transaction/presentation/transaction_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matumizi/src/features/recurring/presentation/recurring_controller.dart';
+import 'package:matumizi/src/features/budget/application/budget_alert_service.dart';
+import 'package:matumizi/src/utils/id_generator.dart';
 import 'package:hive/hive.dart';
 
 final eur = Currency(code: 'EUR', name: 'Euro', symbol: '€');
@@ -233,15 +237,34 @@ void main() {
     test('"Repeat monthly" on a new transaction starts a series', () async {
       final dir = await Directory.systemTemp.createTemp('recurring_save');
       addTearDown(() => dir.delete(recursive: true));
-      var engineRuns = 0;
-      final notifier = TransactionSaveNotifier(
-        repository: transactions,
-        accountRepo: accounts,
-        attachments: AttachmentStorage(dir),
-        generatedId: () => 'salary',
+      final engine = _CountingEngine(
         recurring: recurring,
-        onSeriesCreated: () async => engineRuns++,
+        transactions: transactions,
+        accounts: accounts,
       );
+      final container = ProviderContainer(
+        overrides: [
+          transactionRepositoryProvider.overrideWithValue(transactions),
+          accountsRepositoryProvider.overrideWithValue(accounts),
+          attachmentRepositoryProvider.overrideWithValue(
+            AttachmentRepository(dir),
+          ),
+          idGeneratorProvider.overrideWithValue(() => 'salary'),
+          recurringRepositoryProvider.overrideWithValue(recurring),
+          recurringEngineProvider.overrideWithValue(engine),
+          budgetAlertServiceProvider.overrideWithValue(
+            BudgetAlertService(
+              budgets: () => const [],
+              rates: () => const {},
+              notify: (_) async {},
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      // Auto-disposed otherwise: nothing else listens to it here.
+      container.listen(transactionSaveProvider, (_, _) {});
+      final notifier = container.read(transactionSaveProvider.notifier);
 
       await notifier.saveTransaction(
         TransactionFormData(
@@ -270,7 +293,39 @@ void main() {
       expect(created.frequency, RecurrenceFrequency.monthly);
       // The first occurrence is the transaction itself.
       expect(created.nextDue, DateTime(2026, 11, 25, 8));
-      expect(engineRuns, 1);
+      expect(engine.runs, 1);
+    });
+
+    test('editing the rule restarts it from the next occurrence', () async {
+      await recurring.save(series(next: DateTime(2026, 5, 31, 9)));
+      final container = ProviderContainer(
+        overrides: [
+          recurringRepositoryProvider.overrideWithValue(recurring),
+          recurringEngineProvider.overrideWithValue(null),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(recurringControllerProvider, (_, _) {});
+
+      final saved = await container
+          .read(recurringControllerProvider.notifier)
+          .updateSeries(
+            recurring.getById('rent')!,
+            amount: 900,
+            endDate: null,
+            isActive: true,
+            frequency: RecurrenceFrequency.weekly,
+            interval: 2,
+          );
+
+      expect(saved, isTrue);
+      final updated = recurring.getById('rent')!;
+      expect(updated.amountInAccountCurr, 900);
+      expect(updated.frequency, RecurrenceFrequency.weekly);
+      expect(updated.interval, 2);
+      // Occurrences already created keep their dates.
+      expect(updated.startDate, DateTime(2026, 5, 31, 9));
+      expect(updated.nextDue, DateTime(2026, 5, 31, 9));
     });
   });
 
@@ -309,31 +364,43 @@ void main() {
           ),
         );
 
-    testWidgets('repeat chips: never by default, a hint once chosen', (
-      tester,
-    ) async {
-      RecurrenceFrequency? chosen;
-      await tester.pumpWidget(
-        app(
-          StatefulBuilder(
-            builder: (context, setState) => RepeatSection(
-              selected: chosen,
-              onChanged: (f) => setState(() => chosen = f),
+    testWidgets(
+      'repeat: off by default, opens on a frequency and the next date',
+      (tester) async {
+        RecurrenceFrequency? chosen;
+        await tester.pumpWidget(
+          app(
+            StatefulBuilder(
+              builder: (context, setState) => RepeatSection(
+                selected: chosen,
+                date: DateTime(2027, 1, 31),
+                onChanged: (f) => setState(() => chosen = f),
+              ),
             ),
           ),
-        ),
-      );
-      expect(find.textContaining('automatically'), findsNothing);
+        );
+        expect(find.text('Just this once'), findsOneWidget);
+        expect(find.textContaining('automatically'), findsNothing);
 
-      await tester.tap(find.text('Monthly'));
-      await tester.pump();
-      expect(chosen, RecurrenceFrequency.monthly);
-      expect(find.textContaining('automatically'), findsOneWidget);
+        // Switched on: monthly, the next one a month later (end of February).
+        await tester.tap(find.byType(Switch));
+        await tester.pumpAndSettle();
+        expect(chosen, RecurrenceFrequency.monthly);
+        expect(find.text('Next: Feb 28, 2027'), findsOneWidget);
+        expect(find.textContaining('automatically'), findsOneWidget);
 
-      await tester.tap(find.text('Never'));
-      await tester.pump();
-      expect(chosen, isNull);
-    });
+        await tester.tap(find.text('Weekly').last);
+        await tester.pumpAndSettle();
+        expect(chosen, RecurrenceFrequency.weekly);
+        expect(find.text('Next: Feb 7, 2027'), findsOneWidget);
+
+        // Off again from anywhere on the title row.
+        await tester.tap(find.text('Repeat'));
+        await tester.pumpAndSettle();
+        expect(chosen, isNull);
+        expect(find.text('Just this once'), findsOneWidget);
+      },
+    );
 
     testWidgets('the list shows the rule, the next date and the state', (
       tester,
@@ -353,8 +420,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Every month · Next: Nov 5, 2026'), findsOneWidget);
-      expect(find.text('Every 2 weeks · Paused'), findsOneWidget);
+      // The rule, then its state on a line of its own.
+      expect(find.text('Every month'), findsOneWidget);
+      expect(find.text('Next: Nov 5, 2026'), findsOneWidget);
+      expect(find.text('Every 2 weeks'), findsOneWidget);
+      expect(find.text('Paused'), findsOneWidget);
       expect(find.text('- € 800.00'), findsNWidgets(2));
     });
 
@@ -364,4 +434,21 @@ void main() {
       expect(find.text('No recurring transactions'), findsOneWidget);
     });
   });
+}
+
+/// Counts the runs triggered by saving a new series.
+class _CountingEngine extends RecurringEngine {
+  _CountingEngine({
+    required super.recurring,
+    required super.transactions,
+    required super.accounts,
+  });
+
+  var runs = 0;
+
+  @override
+  Future<int> run() async {
+    runs++;
+    return 0;
+  }
 }
