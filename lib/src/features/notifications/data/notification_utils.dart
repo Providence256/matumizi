@@ -131,6 +131,8 @@ class NotificationUtils {
         channelDescription: l10n.channelRemindersDescription,
         importance: Importance.high,
         priority: Priority.high,
+        // Let through by Do Not Disturb when the user allows reminders.
+        category: AndroidNotificationCategory.reminder,
       ),
       iOS: const DarwinNotificationDetails(),
     );

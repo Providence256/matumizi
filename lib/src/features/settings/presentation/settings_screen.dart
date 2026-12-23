@@ -16,6 +16,7 @@ import 'package:matumizi/src/theme/theme_x.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:matumizi/src/features/notifications/presentation/notifications_off_banner.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -62,52 +63,63 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            MenuGroup(
-              title: l10n.notifications,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                MenuTile(
-                  icon: Iconsax.warning_2,
-                  iconColor: context.menuIcons.budgetAlerts,
-                  title: l10n.budgetAlerts,
-                  onTap: () => ref
-                      .read(notificationSettingsProvider.notifier)
-                      .setBudgetAlerts(!notificationSettings.budgetAlerts),
-                  trailing: Switch(
-                    value: notificationSettings.budgetAlerts,
-                    onChanged: ref
-                        .read(notificationSettingsProvider.notifier)
-                        .setBudgetAlerts,
-                  ),
+                // Notifications refused: these settings would do nothing.
+                const NotificationsOffBanner(
+                  padding: EdgeInsets.only(bottom: 16),
                 ),
-                MenuTile(
-                  icon: Iconsax.calendar_1,
-                  iconColor: context.menuIcons.weeklyRecap,
-                  title: l10n.weeklyRecap,
-                  onTap: () => ref
-                      .read(notificationSettingsProvider.notifier)
-                      .setWeeklySummary(!notificationSettings.weeklySummary),
-                  trailing: Switch(
-                    value: notificationSettings.weeklySummary,
-                    onChanged: ref
-                        .read(notificationSettingsProvider.notifier)
-                        .setWeeklySummary,
-                  ),
-                ),
-                MenuTile(
-                  icon: Iconsax.receipt_2,
-                  iconColor: context.menuIcons.paymentReminders,
-                  title: l10n.paymentReminders,
-                  onTap: () => ref
-                      .read(notificationSettingsProvider.notifier)
-                      .setPaymentReminders(
-                        !notificationSettings.paymentReminders,
+                MenuGroup(
+                  title: l10n.notifications,
+                  children: [
+                    MenuTile(
+                      icon: Iconsax.warning_2,
+                      iconColor: context.menuIcons.budgetAlerts,
+                      title: l10n.budgetAlerts,
+                      onTap: () => ref
+                          .read(notificationSettingsProvider.notifier)
+                          .setBudgetAlerts(!notificationSettings.budgetAlerts),
+                      trailing: Switch(
+                        value: notificationSettings.budgetAlerts,
+                        onChanged: ref
+                            .read(notificationSettingsProvider.notifier)
+                            .setBudgetAlerts,
                       ),
-                  trailing: Switch(
-                    value: notificationSettings.paymentReminders,
-                    onChanged: ref
-                        .read(notificationSettingsProvider.notifier)
-                        .setPaymentReminders,
-                  ),
+                    ),
+                    MenuTile(
+                      icon: Iconsax.calendar_1,
+                      iconColor: context.menuIcons.weeklyRecap,
+                      title: l10n.weeklyRecap,
+                      onTap: () => ref
+                          .read(notificationSettingsProvider.notifier)
+                          .setWeeklySummary(
+                            !notificationSettings.weeklySummary,
+                          ),
+                      trailing: Switch(
+                        value: notificationSettings.weeklySummary,
+                        onChanged: ref
+                            .read(notificationSettingsProvider.notifier)
+                            .setWeeklySummary,
+                      ),
+                    ),
+                    MenuTile(
+                      icon: Iconsax.receipt_2,
+                      iconColor: context.menuIcons.paymentReminders,
+                      title: l10n.paymentReminders,
+                      onTap: () => ref
+                          .read(notificationSettingsProvider.notifier)
+                          .setPaymentReminders(
+                            !notificationSettings.paymentReminders,
+                          ),
+                      trailing: Switch(
+                        value: notificationSettings.paymentReminders,
+                        onChanged: ref
+                            .read(notificationSettingsProvider.notifier)
+                            .setPaymentReminders,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

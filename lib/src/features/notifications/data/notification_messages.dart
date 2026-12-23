@@ -107,6 +107,9 @@ extension NotificationMessages on NotificationService {
             'payment_reminders',
             texts.channelPaymentReminders,
             channelDescription: texts.channelPaymentRemindersDescription,
+            // A payment due: let through by Do Not Disturb when the user
+            // allows reminders. (Not the daily tracking nudge.)
+            category: AndroidNotificationCategory.reminder,
           ),
           iOS: const DarwinNotificationDetails(),
         ),

@@ -1155,6 +1155,14 @@
   "@licenses": {
     "description": "Opens the list of open-source licences of the libraries the app uses."
   },
+  "notificationsOff": "Notifications are off for Matumizi: reminders and alerts won't show.",
+  "@notificationsOff": {
+    "description": "Banner on the reminders and settings screens when the phone doesn't let the app show notifications (refused, or turned off in the phone's settings)."
+  },
+  "notificationsTurnOn": "Turn on",
+  "@notificationsTurnOn": {
+    "description": "Button of the notificationsOff banner: opens the app's notification settings in the phone's settings."
+  },
   "rateApp": "Rate the app",
   "@rateApp": {
     "description": "About screen: opens the app's page in the store (Google Play, App Store) to write a review."

@@ -2,6 +2,7 @@ import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/custom_dialog.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
 import 'package:matumizi/src/common_widgets/skeleton.dart';
+import 'package:matumizi/src/features/notifications/presentation/notifications_off_banner.dart';
 import 'package:matumizi/src/features/reminder/data/reminder_repository.dart';
 import 'package:matumizi/src/features/reminder/domain/reminder.dart';
 import 'package:matumizi/src/features/reminder/presentation/reminder_save_provider.dart';
@@ -37,6 +38,8 @@ class ReminderScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
         children: [
+          // Notifications refused: no reminder would show.
+          const NotificationsOffBanner(padding: EdgeInsets.only(bottom: 16)),
           const DailyTrackingCard(),
           ...remindersList.when(
             data: (reminders) => reminders.isEmpty

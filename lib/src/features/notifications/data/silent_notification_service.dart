@@ -13,6 +13,10 @@ class SilentNotificationService extends NotificationService {
   @override
   Future<bool> requestPermission() async => false;
 
+  /// No "notifications are off" banner over the captures.
+  @override
+  Future<bool> areEnabled() async => true;
+
   @override
   Future<void> scheduleReminder(Reminder reminder) async {}
 

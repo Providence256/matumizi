@@ -1995,6 +1995,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licenses => 'Licenses';
 
   @override
+  String get notificationsOff =>
+      'Notifications are off for Matumizi: reminders and alerts won\'t show.';
+
+  @override
+  String get notificationsTurnOn => 'Turn on';
+
+  @override
   String get rateApp => 'Rate the app';
 
   @override

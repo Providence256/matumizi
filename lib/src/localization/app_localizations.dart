@@ -3452,6 +3452,18 @@ abstract class AppLocalizations {
   /// **'Licenses'**
   String get licenses;
 
+  /// Banner on the reminders and settings screens when the phone doesn't let the app show notifications (refused, or turned off in the phone's settings).
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Matumizi: reminders and alerts won\'t show.'**
+  String get notificationsOff;
+
+  /// Button of the notificationsOff banner: opens the app's notification settings in the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get notificationsTurnOn;
+
   /// About screen: opens the app's page in the store (Google Play, App Store) to write a review.
   ///
   /// In en, this message translates to:
