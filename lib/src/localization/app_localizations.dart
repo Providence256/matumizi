@@ -3470,6 +3470,72 @@ abstract class AppLocalizations {
   /// **'Export my data'**
   String get exportMyData;
 
+  /// Settings > Account: picks a file made by 'Export my data' and adds back what is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from an export'**
+  String get restoreFromExport;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this data?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missing item will be added back.} other{{count} missing items will be added back.}}'**
+  String restoreSummary(int count);
+
+  /// No description provided for @restoreKeepsExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'What is already in the app stays as it is: nothing is replaced or deleted.'**
+  String get restoreKeepsExisting;
+
+  /// No description provided for @restoreUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item of the file can\'t be read and will be left out.} other{{count} items of the file can\'t be read and will be left out.}}'**
+  String restoreUnreadable(int count);
+
+  /// No description provided for @restoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreConfirm;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Your settings were restored.} =1{1 item restored.} other{{count} items restored.}}'**
+  String restoreDone(int count);
+
+  /// No description provided for @restoreNothingMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to restore: everything in this file is already in the app.'**
+  String get restoreNothingMissing;
+
+  /// No description provided for @restoreNotAnExport.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t a Matumizi export.'**
+  String get restoreNotAnExport;
+
+  /// No description provided for @restoreNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This export comes from a newer version of Matumizi. Update the app, then try again.'**
+  String get restoreNewerVersion;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The restore failed. Try again.'**
+  String get restoreFailed;
+
   /// About screen: opens the app's page in the store (Google Play, App Store) to write a review.
   ///
   /// In en, this message translates to:

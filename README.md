@@ -184,7 +184,7 @@ to the log under `Startup` (`lib/src/utils/startup_timer.dart`). What can wait
 (home screen widget, reminders, recurring transactions) already starts after
 `runApp`, in `AppBootstrap.startServices`.
 
-### Full export (JSON)
+### Full export and restore (JSON)
 
 Settings > Account > "Export my data" writes all the user's data to
 `matumizi_<date>.json` and opens the share sheet. The records are the ones
@@ -192,6 +192,11 @@ the cloud sync stores (same codecs, `lib/src/features/backup/`, format
 described in `BackupFormat`); balances are rebuilt from the transactions and
 photos are not included. The list of data kinds, `userCollections`, is shared
 by the sync and the export: add a new kind there.
+
+"Restore from an export" (same section) reads such a file back
+(`BackupImporter`) and only adds what is missing: a record whose id is already
+in the app keeps its current version, so a restore never overwrites or
+deletes anything. Files from a newer format version are refused.
 
 ### Store reviews
 

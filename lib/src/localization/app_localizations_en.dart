@@ -2005,6 +2005,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportMyData => 'Export my data';
 
   @override
+  String get restoreFromExport => 'Restore from an export';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this data?';
+
+  @override
+  String restoreSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing items will be added back.',
+      one: '1 missing item will be added back.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreKeepsExisting =>
+      'What is already in the app stays as it is: nothing is replaced or deleted.';
+
+  @override
+  String restoreUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items of the file can\'t be read and will be left out.',
+      one: '1 item of the file can\'t be read and will be left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreConfirm => 'Restore';
+
+  @override
+  String restoreDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items restored.',
+      one: '1 item restored.',
+      zero: 'Your settings were restored.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreNothingMissing =>
+      'Nothing to restore: everything in this file is already in the app.';
+
+  @override
+  String get restoreNotAnExport => 'This file isn\'t a Matumizi export.';
+
+  @override
+  String get restoreNewerVersion =>
+      'This export comes from a newer version of Matumizi. Update the app, then try again.';
+
+  @override
+  String get restoreFailed => 'The restore failed. Try again.';
+
+  @override
   String get rateApp => 'Rate the app';
 
   @override

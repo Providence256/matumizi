@@ -1167,6 +1167,29 @@
   "@exportMyData": {
     "description": "Settings > Account: saves all the user's data (accounts, transactions, budgets...) in one JSON file and opens the share sheet."
   },
+  "restoreFromExport": "Restore from an export",
+  "@restoreFromExport": {
+    "description": "Settings > Account: picks a file made by 'Export my data' and adds back what is missing."
+  },
+  "restoreConfirmTitle": "Restore this data?",
+  "restoreSummary": "{count, plural, =1{1 missing item will be added back.} other{{count} missing items will be added back.}}",
+  "@restoreSummary": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "restoreKeepsExisting": "What is already in the app stays as it is: nothing is replaced or deleted.",
+  "restoreUnreadable": "{count, plural, =1{1 item of the file can't be read and will be left out.} other{{count} items of the file can't be read and will be left out.}}",
+  "@restoreUnreadable": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "restoreConfirm": "Restore",
+  "restoreDone": "{count, plural, =0{Your settings were restored.} =1{1 item restored.} other{{count} items restored.}}",
+  "@restoreDone": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "restoreNothingMissing": "Nothing to restore: everything in this file is already in the app.",
+  "restoreNotAnExport": "This file isn't a Matumizi export.",
+  "restoreNewerVersion": "This export comes from a newer version of Matumizi. Update the app, then try again.",
+  "restoreFailed": "The restore failed. Try again.",
   "rateApp": "Rate the app",
   "@rateApp": {
     "description": "About screen: opens the app's page in the store (Google Play, App Store) to write a review."

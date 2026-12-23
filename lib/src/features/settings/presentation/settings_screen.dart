@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:matumizi/src/features/backup/presentation/export_data_tile.dart';
+import 'package:matumizi/src/features/backup/presentation/restore_data_tile.dart';
 import 'package:matumizi/src/features/notifications/presentation/notifications_off_banner.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -129,6 +130,7 @@ class SettingsScreen extends ConsumerWidget {
               title: l10n.accountSection,
               children: [
                 const ExportDataTile(),
+                const RestoreDataTile(),
                 MenuTile(
                   icon: Iconsax.profile_delete,
                   iconColor: context.menuIcons.deleteAccount,

@@ -2039,6 +2039,67 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportMyData => 'Exporter mes données';
 
   @override
+  String get restoreFromExport => 'Restaurer depuis un export';
+
+  @override
+  String get restoreConfirmTitle => 'Restaurer ces données ?';
+
+  @override
+  String restoreSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments manquants seront rajoutés.',
+      one: '1 élément manquant sera rajouté.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreKeepsExisting =>
+      'Ce qui est déjà dans l\'app reste tel quel : rien n\'est remplacé ni supprimé.';
+
+  @override
+  String restoreUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments du fichier sont illisibles et seront ignorés.',
+      one: '1 élément du fichier est illisible et sera ignoré.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreConfirm => 'Restaurer';
+
+  @override
+  String restoreDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments restaurés.',
+      one: '1 élément restauré.',
+      zero: 'Vos réglages ont été restaurés.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreNothingMissing =>
+      'Rien à restaurer : tout ce que contient ce fichier est déjà dans l\'app.';
+
+  @override
+  String get restoreNotAnExport => 'Ce fichier n\'est pas un export Matumizi.';
+
+  @override
+  String get restoreNewerVersion =>
+      'Cet export vient d\'une version plus récente de Matumizi. Mettez l\'app à jour, puis réessayez.';
+
+  @override
+  String get restoreFailed => 'La restauration a échoué. Réessayez.';
+
+  @override
   String get rateApp => 'Noter l\'app';
 
   @override

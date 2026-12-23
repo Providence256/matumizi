@@ -47,7 +47,66 @@ abstract final class BackupFormat {
   static String encode(Json backup) =>
       const JsonEncoder.withIndent('  ').convert(backup);
 
+  /// Reads an export file. Throws [BackupFileException] if it is not one,
+  /// or comes from a newer app version whose format this one can't read.
+  static BackupContent read(String text) {
+    final Object? json;
+    try {
+      json = jsonDecode(text);
+    } on FormatException {
+      throw const BackupFileException(BackupFileProblem.notAnExport);
+    }
+    if (json is! Map || json['app'] != app || json['data'] is! Map) {
+      throw const BackupFileException(BackupFileProblem.notAnExport);
+    }
+    final format = json['format'];
+    if (format is! int) {
+      throw const BackupFileException(BackupFileProblem.notAnExport);
+    }
+    if (format > version) {
+      throw const BackupFileException(BackupFileProblem.newerVersion);
+    }
+    final settings = json['settings'];
+    final currency = settings is Map ? settings['defaultCurrency'] : null;
+    return BackupContent(
+      defaultCurrency: currency is Map
+          ? Map<String, Object?>.from(currency)
+          : null,
+      data: {
+        for (final MapEntry(:key, :value) in (json['data'] as Map).entries)
+          if (value is List) '$key': value,
+      },
+    );
+  }
+
   /// "matumizi_2026-12-23.json".
   static String fileName(DateTime day) =>
       'matumizi_${DateFormat('yyyy-MM-dd').format(day)}.json';
+}
+
+/// What an export file holds, before it is checked record by record.
+class BackupContent {
+  const BackupContent({required this.defaultCurrency, required this.data});
+
+  final Json? defaultCurrency;
+
+  /// Records by collection name ("accounts", "transactions"...).
+  final Map<String, List<Object?>> data;
+}
+
+enum BackupFileProblem {
+  /// Not JSON, or not a Matumizi export.
+  notAnExport,
+
+  /// Made by a newer version of the app: update the app first.
+  newerVersion,
+}
+
+class BackupFileException implements Exception {
+  const BackupFileException(this.problem);
+
+  final BackupFileProblem problem;
+
+  @override
+  String toString() => 'BackupFileException(${problem.name})';
 }
