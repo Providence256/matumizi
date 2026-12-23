@@ -6,6 +6,7 @@ import 'package:matumizi/src/features/account/data/account_repository.dart';
 import 'package:matumizi/src/features/budget/application/budget_alert_service.dart';
 import 'package:matumizi/src/features/recurring/application/recurring_engine.dart';
 import 'package:matumizi/src/features/recurring/data/recurring_repository.dart';
+import 'package:matumizi/src/features/review/application/review_service.dart';
 import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
 import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:matumizi/src/features/transaction/presentation/transaction_state.dart';
@@ -36,6 +37,7 @@ class TransactionSaveController extends _$TransactionSaveController {
         ? null
         : ref.read(recurringRepositoryProvider);
     final engine = recurring == null ? null : ref.read(recurringEngineProvider);
+    final review = ref.read(reviewServiceProvider);
 
     state = const AsyncLoading();
     final result = await AsyncValue.guard(() async {
@@ -66,6 +68,10 @@ class TransactionSaveController extends _$TransactionSaveController {
       await budgetAlerts.check(before: before, after: repository.getAll());
     });
     if (ref.mounted) state = result;
+    // A new transaction saved: a good moment to (maybe) ask for a review.
+    if (!result.hasError && !formData.isEditing) {
+      unawaited(review?.onPositiveMoment());
+    }
   }
 
   static Future<void> _update(

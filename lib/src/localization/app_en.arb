@@ -1155,6 +1155,10 @@
   "@licenses": {
     "description": "Opens the list of open-source licences of the libraries the app uses."
   },
+  "rateApp": "Rate the app",
+  "@rateApp": {
+    "description": "About screen: opens the app's page in the store (Google Play, App Store) to write a review."
+  },
   "appVersion": "Version {version}",
   "@appVersion": {
     "description": "Under the app name in the About screen, e.g. Version 1.0.0 (1).",

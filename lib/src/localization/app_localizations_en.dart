@@ -1995,6 +1995,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licenses => 'Licenses';
 
   @override
+  String get rateApp => 'Rate the app';
+
+  @override
   String appVersion(String version) {
     return 'Version $version';
   }

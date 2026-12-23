@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:matumizi/src/features/goals/data/goals_repository.dart';
 import 'package:matumizi/src/features/goals/domain/savings_goal.dart';
+import 'package:matumizi/src/features/review/application/review_service.dart';
 import 'package:matumizi/src/utils/id_generator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -56,8 +57,10 @@ class GoalController extends _$GoalController {
     required String goalId,
     required double amount,
     String? note,
-  }) {
+  }) async {
     final repository = ref.read(goalsRepositoryProvider);
+    final review = ref.read(reviewServiceProvider);
+    final wasReached = repository.getById(goalId)?.isReached ?? true;
     final contribution = GoalContribution(
       id: ref.read(idGeneratorProvider)(),
       goalId: goalId,
@@ -65,7 +68,14 @@ class GoalController extends _$GoalController {
       date: DateTime.now(),
       note: (note?.isEmpty ?? true) ? null : note,
     );
-    return _run(() => repository.addContribution(contribution));
+    final saved = await _run(() => repository.addContribution(contribution));
+    // The goal just reached: a good moment to (maybe) ask for a review.
+    if (saved &&
+        !wasReached &&
+        (repository.getById(goalId)?.isReached ?? false)) {
+      unawaited(review?.onPositiveMoment());
+    }
+    return saved;
   }
 
   Future<bool> deleteContribution(String id) {

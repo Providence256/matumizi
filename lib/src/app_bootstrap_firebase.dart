@@ -37,6 +37,12 @@ import 'package:matumizi/src/features/transaction/data/attachment_repository.dar
 import 'package:matumizi/src/features/settings/application/app_locale.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:matumizi/src/utils/startup_timer.dart';
+import 'package:matumizi/src/features/about/domain/app_links.dart';
+import 'package:matumizi/src/features/review/application/review_service.dart';
+import 'package:matumizi/src/features/review/data/review_repository.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -189,6 +195,19 @@ extension AppBootstrapFirebase on AppBootstrap {
         notificationServiceProvider.overrideWithValue(notificationService),
         attachmentRepositoryProvider.overrideWithValue(attachmentRepository),
         attachmentSyncProvider.overrideWithValue(attachmentSync),
+        // Store review requests: only in the real app.
+        reviewServiceProvider.overrideWithValue(
+          ReviewService(
+            repository: ReviewRepository(
+              inAppReview: InAppReview.instance,
+              preferences: dataStore.preferences,
+              appStoreId: AppLinks.appStoreId,
+            ),
+            transactionCount: () =>
+                container.read(transactionRepositoryProvider).getAll().length,
+            version: () async => (await PackageInfo.fromPlatform()).version,
+          ),
+        ),
         cloudReachabilityProvider.overrideWithValue(
           (uid) =>
               FirestoreRemoteStore(FirebaseFirestore.instance, uid).reachable(),

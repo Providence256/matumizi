@@ -184,6 +184,18 @@ to the log under `Startup` (`lib/src/utils/startup_timer.dart`). What can wait
 (home screen widget, reminders, recurring transactions) already starts after
 `runApp`, in `AppBootstrap.startServices`.
 
+### Store reviews
+
+`lib/src/features/review/`: after a positive moment (a new transaction, a
+goal just reached), the app may ask the store for a review (`in_app_review`):
+not before 7 days of use and 10 transactions, once per version, 120 days
+between two requests (`ReviewPolicy`). The stores may still show nothing.
+Off in tests and the demo mode. Profile > About has "Rate the app", hidden on
+iOS until `AppLinks.appStoreId` is set (the Apple ID of the App Store Connect
+record). Testing it for real: on Android only for an app installed from Google
+Play (internal testing track); iOS shows the window in development but
+never sends the review, and shows nothing on TestFlight.
+
 ### Demo mode
 
 `--dart-define=DEMO=true` starts the app with made-up data and nothing real

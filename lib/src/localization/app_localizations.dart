@@ -3452,6 +3452,12 @@ abstract class AppLocalizations {
   /// **'Licenses'**
   String get licenses;
 
+  /// About screen: opens the app's page in the store (Google Play, App Store) to write a review.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app'**
+  String get rateApp;
+
   /// Under the app name in the About screen, e.g. Version 1.0.0 (1).
   ///
   /// In en, this message translates to:
