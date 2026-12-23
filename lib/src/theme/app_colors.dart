@@ -11,6 +11,7 @@ class AppColors {
   static const Color darkOutline = Color(0xFF34303E);
   static const Color darkOutlineSubtle = Color(0xFF26232E);
   static const Color darkTextMuted = Color(0xFFA9A4B3);
+  static const Color darkOnSurface = Color(0xFFF3F1F7);
 
   static const Color primaryColor = Color(0xFF8635F2);
 

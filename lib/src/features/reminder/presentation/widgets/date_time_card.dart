@@ -40,6 +40,9 @@ class DateTimeCard extends StatelessWidget {
       // it (an empty selection made OK do nothing).
       value: [dateLabel ?? DateTime.now()],
       dialogSize: const Size(325, 400),
+      // The package's own dialog: the corners and colour of the others.
+      borderRadius: BorderRadius.circular(context.shapes.card),
+      dialogBackgroundColor: DialogTheme.of(context).backgroundColor,
     );
     if (results != null && results.isNotEmpty && results.first != null) {
       onDateTap(results.first);
@@ -51,20 +54,6 @@ class DateTimeCard extends StatelessWidget {
       context: context,
       initialTime: timeLabel ?? TimeOfDay.now(),
       initialEntryMode: TimePickerEntryMode.inputOnly,
-      builder: (context, child) => Theme(
-        data: Theme.of(context).copyWith(
-          // The app's scheme (light or dark), the accent in orange.
-          colorScheme: Theme.of(
-            context,
-          ).colorScheme.copyWith(primary: context.palette.accent),
-          timePickerTheme: TimePickerThemeData(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-          ),
-        ),
-        child: child!,
-      ),
     );
     if (picked != null) {
       onTimeTap(picked);

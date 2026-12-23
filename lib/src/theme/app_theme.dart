@@ -1,6 +1,7 @@
 import 'package:matumizi/src/theme/app_colors.dart';
 import 'package:matumizi/src/theme/app_elevated_button.dart';
 import 'package:matumizi/src/theme/app_text_theme.dart';
+import 'package:matumizi/src/theme/picker_theme.dart';
 import 'package:matumizi/src/theme/text_field_theme.dart';
 import 'package:matumizi/src/theme/theme_x.dart';
 import 'package:flutter/cupertino.dart';
@@ -97,6 +98,14 @@ class AppTheme {
       selectedItemColor: AppColors.primaryColor,
       unselectedItemColor: Colors.grey,
     ),
+    dialogTheme: PickerTheme.dialog(AppShapes.light),
+    datePickerTheme: PickerTheme.date(AppPalette.light, AppShapes.light),
+    timePickerTheme: PickerTheme.time(
+      AppPalette.light,
+      AppShapes.light,
+      idle: PickerTheme.lightIdle,
+      onSurface: Colors.black,
+    ),
     pageTransitionsTheme: _pageTransitions,
     textTheme: AppTextTheme.lightTextTheme,
     elevatedButtonTheme: AppElevatedButton.lightElevatedButton,
@@ -142,7 +151,7 @@ class AppTheme {
       error: Color(0xFFFF5C5C),
       onError: Colors.white,
       surface: AppColors.darkSurface,
-      onSurface: Color(0xFFF3F1F7),
+      onSurface: AppColors.darkOnSurface,
       onSurfaceVariant: AppColors.darkTextMuted,
       surfaceContainerLowest: AppColors.darkBackground,
       surfaceContainerLow: Color(0xFF131218),
@@ -173,9 +182,9 @@ class AppTheme {
     bottomAppBarTheme: const BottomAppBarThemeData(
       color: AppColors.darkSurface,
     ),
-    dialogTheme: const DialogThemeData(
-      backgroundColor: AppColors.darkSurfaceHigh,
-      surfaceTintColor: Colors.transparent,
+    dialogTheme: PickerTheme.dialog(
+      AppShapes.dark,
+      background: AppColors.darkSurfaceHigh,
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.darkSurfaceHigh,
@@ -183,12 +192,17 @@ class AppTheme {
       modalBackgroundColor: AppColors.darkSurfaceHigh,
       dragHandleColor: AppColors.darkGrey,
     ),
-    datePickerTheme: const DatePickerThemeData(
-      backgroundColor: AppColors.darkSurfaceHigh,
-      surfaceTintColor: Colors.transparent,
+    datePickerTheme: PickerTheme.date(
+      AppPalette.dark,
+      AppShapes.dark,
+      background: AppColors.darkSurfaceHigh,
     ),
-    timePickerTheme: const TimePickerThemeData(
-      backgroundColor: AppColors.darkSurfaceHigh,
+    timePickerTheme: PickerTheme.time(
+      AppPalette.dark,
+      AppShapes.dark,
+      idle: PickerTheme.darkIdle,
+      onSurface: AppColors.darkOnSurface,
+      background: AppColors.darkSurfaceHigh,
     ),
     // Soft borders instead of white outlines on chips.
     chipTheme: const ChipThemeData(
@@ -196,7 +210,7 @@ class AppTheme {
       side: BorderSide(color: AppColors.darkOutline),
       selectedColor: AppColors.secondaryColor,
       checkmarkColor: Colors.white,
-      labelStyle: TextStyle(color: Color(0xFFF3F1F7)),
+      labelStyle: TextStyle(color: AppColors.darkOnSurface),
       secondaryLabelStyle: TextStyle(color: Colors.white),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(

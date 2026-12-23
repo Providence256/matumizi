@@ -22,9 +22,6 @@ class CustomAlertDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(context.shapes.card),
-      ),
       // Scrolls rather than overflowing with a large text setting.
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
