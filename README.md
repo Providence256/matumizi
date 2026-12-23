@@ -146,6 +146,20 @@ flutter build appbundle --release   # Google Play
 flutter build ipa --release         # App Store
 ```
 
+### Demo mode
+
+`--dart-define=DEMO=true` starts the app with made-up data and nothing real
+behind it, for the store captures: no Firebase (a demo user is already
+signed in), its own Hive folder emptied at each start, fixed exchange rates,
+no notifications. Changing the language in the app rebuilds the data in that
+language. Code: `lib/src/app_bootstrap_fakes.dart`, `lib/src/features/demo/`.
+
+```sh
+flutter run --dart-define=DEMO=true
+```
+
+Never ship a build made with `DEMO=true`.
+
 ### Crash reports (Crashlytics)
 
 Serious errors and crashes go to Firebase Crashlytics, through `ErrorLogger`

@@ -22,3 +22,18 @@ class FlutterSecureStore implements SecureStore {
   @override
   Future<void> delete(String key) => _storage.delete(key: key);
 }
+
+/// [SecureStore] in memory, forgotten when the app stops: for the demo
+/// mode (no PIN or key left in the real Keychain / Keystore) and tests.
+class InMemorySecureStore implements SecureStore {
+  final _values = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => _values[key];
+
+  @override
+  Future<void> write(String key, String value) async => _values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => _values.remove(key);
+}
