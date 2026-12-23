@@ -2029,6 +2029,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get licenses => 'Licences';
 
   @override
+  String get notificationsOff =>
+      'Les notifications de Matumizi sont désactivées : les rappels et les alertes ne s\'afficheront pas.';
+
+  @override
+  String get notificationsTurnOn => 'Activer';
+
+  @override
   String get rateApp => 'Noter l\'app';
 
   @override

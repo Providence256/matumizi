@@ -6,6 +6,7 @@ import 'package:matumizi/src/constants/app_assets.dart';
 import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:matumizi/src/features/budget/application/weekly_summary_scheduler.dart';
 import 'package:matumizi/src/features/home_widget/application/home_widget_updater.dart';
+import 'package:matumizi/src/features/notifications/application/notification_permission.dart';
 import 'package:matumizi/src/features/notifications/data/notification_service.dart';
 import 'package:matumizi/src/features/recurring/application/recurring_engine.dart';
 import 'package:matumizi/src/features/reminder/application/daily_tracking_scheduler.dart';
@@ -74,8 +75,30 @@ class AppBootstrap {
       });
     }, fireImmediately: true);
 
+    // Notifications allowed again in the phone's settings: the recaps and
+    // payment reminders skipped meanwhile are scheduled now.
+    final notificationPermission = NotificationPermissionMonitor(
+      areEnabled: container.read(notificationServiceProvider).areEnabled,
+      onTurnedOn: () {
+        container
+          ..invalidate(weeklySummarySchedulerProvider)
+          ..invalidate(dailyTrackingSchedulerProvider)
+          ..invalidate(paymentReminderSchedulerProvider);
+        if (container.read(sessionProvider) != null) {
+          unawaited(rescheduleReminders(container));
+        }
+      },
+      onChecked: () => container.invalidate(notificationsEnabledProvider),
+    );
+    unawaited(notificationPermission.check());
+
     // Coming back to the app (e.g. the next morning): today's rent is due.
-    AppLifecycleListener(onResume: () => unawaited(runRecurring(container)));
+    AppLifecycleListener(
+      onResume: () {
+        unawaited(runRecurring(container));
+        unawaited(notificationPermission.check());
+      },
+    );
 
     // Kept alive for the whole run; they rebuild for each signed-in user.
     container.listen(weeklySummarySchedulerProvider, (_, _) {});

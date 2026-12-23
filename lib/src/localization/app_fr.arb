@@ -559,6 +559,8 @@
   "termsOfUse": "Conditions d'utilisation",
   "contactSupport": "Contacter le support",
   "licenses": "Licences",
+  "notificationsOff": "Les notifications de Matumizi sont désactivées : les rappels et les alertes ne s'afficheront pas.",
+  "notificationsTurnOn": "Activer",
   "rateApp": "Noter l'app",
   "appVersion": "Version {version}",
   "supportEmailSubject": "Matumizi {version}",

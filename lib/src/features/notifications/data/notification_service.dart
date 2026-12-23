@@ -143,6 +143,28 @@ class NotificationService {
     return true;
   }
 
+  /// Whether the phone lets Matumizi show notifications, without asking:
+  /// false once refused, or turned off in the phone's settings.
+  Future<bool> areEnabled() async {
+    if (Platform.isAndroid) {
+      final android = plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      return await android?.areNotificationsEnabled() ?? true;
+    }
+    if (Platform.isIOS) {
+      final ios = plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      return (await ios?.checkPermissions())?.isEnabled ?? true;
+    }
+    return true;
+  }
+
+  // Scheduled even without the permission: once it is given, in the phone's
+  // settings, the reminder shows without being saved again.
   Future<void> scheduleReminder(Reminder reminder) async {
     await cancelReminder(reminder.id);
     await requestPermission();
