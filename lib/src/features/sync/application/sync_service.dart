@@ -19,6 +19,11 @@ class SyncCollection<T> {
   /// codec's functions would fail at runtime.
   CollectionSync<T> _sync(RemoteStore remote, SyncFailures failures) =>
       CollectionSync<T>(this, remote, failures);
+
+  /// Every record of [box] as JSON, as the cloud gets it (the full export).
+  List<Json> encodeAll() => [
+    for (final value in box.values) codec.encode(value),
+  ];
 }
 
 /// Two-way sync between the user's Hive boxes and the cloud.

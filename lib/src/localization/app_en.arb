@@ -1163,6 +1163,10 @@
   "@notificationsTurnOn": {
     "description": "Button of the notificationsOff banner: opens the app's notification settings in the phone's settings."
   },
+  "exportMyData": "Export my data",
+  "@exportMyData": {
+    "description": "Settings > Account: saves all the user's data (accounts, transactions, budgets...) in one JSON file and opens the share sheet."
+  },
   "rateApp": "Rate the app",
   "@rateApp": {
     "description": "About screen: opens the app's page in the store (Google Play, App Store) to write a review."

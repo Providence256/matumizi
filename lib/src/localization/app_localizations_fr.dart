@@ -2036,6 +2036,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notificationsTurnOn => 'Activer';
 
   @override
+  String get exportMyData => 'Exporter mes données';
+
+  @override
   String get rateApp => 'Noter l\'app';
 
   @override
