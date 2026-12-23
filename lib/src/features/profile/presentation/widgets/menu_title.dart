@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:flutter/material.dart';
 import 'package:matumizi/src/theme/theme_x.dart';
 import 'package:iconsax/iconsax.dart';
@@ -50,7 +51,7 @@ class MenuTile extends StatelessWidget {
             // A long title wraps instead of overflowing, e.g. next to a
             // Switch.
             Expanded(
-              child: Text(
+              child: WordSafeText(
                 title,
                 style: context.textStyles.menuLabel.copyWith(
                   color: destructive ? context.palette.expense : null,

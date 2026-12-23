@@ -3,6 +3,7 @@ import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/features/settings/application/app_preferences_controller.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:matumizi/src/utils/large_text.dart';
 import 'package:matumizi/src/theme/theme_x.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
@@ -43,27 +44,35 @@ class AppearanceScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           FadeSlideIn(
             index: 1,
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 12,
-                children: [
+            child: Builder(
+              builder: (context) {
+                final cards = [
                   for (final (mode, label, icon) in [
                     (ThemeMode.system, l10n.themeSystem, Iconsax.mobile),
                     (ThemeMode.light, l10n.themeLight, Iconsax.sun_1),
                     (ThemeMode.dark, l10n.themeDark, Iconsax.moon),
                   ])
-                    Expanded(
-                      child: ThemeCard(
-                        mode: mode,
-                        label: label,
-                        icon: icon,
-                        selected: preferences.themeMode == mode,
-                        onTap: () => controller.setThemeMode(mode),
-                      ),
+                    ThemeCard(
+                      mode: mode,
+                      label: label,
+                      icon: icon,
+                      selected: preferences.themeMode == mode,
+                      onTap: () => controller.setThemeMode(mode),
                     ),
-                ],
-              ),
+                ];
+                // Large text: one under the other, or the words would be
+                // cut in the narrow cards.
+                if (context.hasLargeText) {
+                  return Column(spacing: 12, children: cards);
+                }
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 12,
+                    children: [for (final card in cards) Expanded(child: card)],
+                  ),
+                );
+              },
             ),
           ),
           const SizedBox(height: 32),

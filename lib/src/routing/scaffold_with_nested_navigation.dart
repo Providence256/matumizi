@@ -1,3 +1,4 @@
+import 'package:matumizi/src/features/sync/presentation/offline_badge.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/routing/app_route.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,19 @@ class ScaffoldWithNestedNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          navigationShell,
+          // Just above the docked "+" button.
+          const Positioned(
+            left: 16,
+            right: 16,
+            bottom: 44,
+            child: Center(child: OfflineBadge()),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         shape: const CircleBorder(),
         elevation: 2,

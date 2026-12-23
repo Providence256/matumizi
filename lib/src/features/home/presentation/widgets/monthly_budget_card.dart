@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/utils/money_format.dart';
 import 'package:matumizi/src/features/budget/presentation/budget_providers.dart';
@@ -42,10 +43,11 @@ class MonthlyBudgetCard extends ConsumerWidget {
           Row(
             spacing: 12,
             children: [
+              // Two lines with large text, rather than "Budget du …".
               Expanded(
-                child: Text(
+                child: WordSafeText(
                   l10n.homeMonthlyBudget,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: dashboardTitleStyle(theme),
                 ),

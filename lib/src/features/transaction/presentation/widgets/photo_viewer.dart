@@ -1,12 +1,11 @@
-import 'dart:io';
-
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:matumizi/src/theme/theme_x.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:matumizi/src/features/transaction/presentation/widgets/attachment_image.dart';
 
-/// Placeholder for a photo whose file is not on this phone (attachments
-/// stay on the phone that added them).
+/// Placeholder for a photo that can't be shown: taken on another phone and
+/// not downloadable now (offline, not sent yet), or deleted.
 class MissingPhoto extends StatelessWidget {
   const MissingPhoto({super.key, this.dark = false});
 
@@ -43,6 +42,7 @@ class MissingPhoto extends StatelessWidget {
 class PhotoViewer extends StatefulWidget {
   const PhotoViewer({super.key, required this.photos, this.initialIndex = 0});
 
+  /// As stored in the transaction (see [AttachmentImage]).
   final List<String> photos;
   final int initialIndex;
 
@@ -170,13 +170,11 @@ class _ZoomablePhotoState extends State<_ZoomablePhoto> {
         child: Center(
           child: Hero(
             tag: widget.path,
-            child: File(widget.path).existsSync()
-                ? Image.file(
-                    File(widget.path),
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => const MissingPhoto(dark: true),
-                  )
-                : const MissingPhoto(dark: true),
+            child: AttachmentImage(
+              path: widget.path,
+              fit: BoxFit.contain,
+              dark: true,
+            ),
           ),
         ),
       ),

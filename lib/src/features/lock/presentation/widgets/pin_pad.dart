@@ -91,7 +91,7 @@ class _PinPadState extends State<PinPad> {
         ),
         const SizedBox(height: 24),
         Semantics(
-          label: '${_pin.length} / $pinLength',
+          label: context.l10n.pinProgress(_pin.length, pinLength),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             spacing: 18,
@@ -121,14 +121,18 @@ class _PinPadState extends State<PinPad> {
         const SizedBox(height: 16),
         SizedBox(
           height: 40,
-          child: Text(
-            widget.message ?? '',
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            style: theme.textTheme.titleSmall!.copyWith(
-              color: widget.isError
-                  ? context.palette.error
-                  : context.palette.neutral,
+          // A wrong PIN or the wait before a new try: read out as it shows.
+          child: Semantics(
+            liveRegion: widget.message != null,
+            child: Text(
+              widget.message ?? '',
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: theme.textTheme.titleSmall!.copyWith(
+                color: widget.isError
+                    ? context.palette.error
+                    : context.palette.neutral,
+              ),
             ),
           ),
         ),

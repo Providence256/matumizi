@@ -56,6 +56,10 @@ class HiveDataStore {
   static const debtBoxName = 'debts';
   static const debtPaymentBoxName = 'debtPayments';
 
+  /// Receipt photos waiting to go to the cloud (or to be deleted there),
+  /// by file name: see AttachmentSync.
+  static const attachmentSyncBoxName = 'attachmentSync';
+
   // Device-wide boxes.
   static const preferencesBoxName = 'preferences';
   static const exchangeRateBoxName = 'exchangeRates';
@@ -170,6 +174,7 @@ class HiveDataStore {
     goalContributionBoxName,
     debtBoxName,
     debtPaymentBoxName,
+    attachmentSyncBoxName,
   ];
 
   /// Erases every box of [uid] from this device (account deletion).
@@ -213,6 +218,7 @@ class HiveDataStore {
     await _open<GoalContribution>(name(goalContributionBoxName));
     await _open<Debt>(name(debtBoxName));
     await _open<DebtPayment>(name(debtPaymentBoxName));
+    await _open<String>(name(attachmentSyncBoxName));
   }
 
   static final _usd = Currency(

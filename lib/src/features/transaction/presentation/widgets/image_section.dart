@@ -1,10 +1,18 @@
-import 'dart:io';
-
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:matumizi/src/theme/theme_x.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:matumizi/src/features/transaction/presentation/widgets/attachment_image.dart';
+
+/// A receipt photo, made smaller first: plenty to read a receipt, and
+/// light to send to the cloud (well under 1 MB).
+Future<XFile?> pickReceiptPhoto(ImageSource source) => ImagePicker().pickImage(
+  source: source,
+  maxWidth: 1600,
+  maxHeight: 1600,
+  imageQuality: 80,
+);
 
 class ImagesSection extends StatelessWidget {
   const ImagesSection({
@@ -14,6 +22,7 @@ class ImagesSection extends StatelessWidget {
     required this.onImageRemoved,
   });
 
+  /// As stored in the transaction (see [AttachmentImage]).
   final List<String> images;
   final ValueChanged<String> onImageAdded;
   final ValueChanged<int> onImageRemoved;
@@ -47,8 +56,7 @@ class AddImageButtons extends StatelessWidget {
   final ValueChanged<String> onImageAdded;
 
   Future<void> _pickImage(ImageSource source) async {
-    final picker = ImagePicker();
-    final image = await picker.pickImage(source: source);
+    final image = await pickReceiptPhoto(source);
 
     if (image != null) {
       onImageAdded(image.path);
@@ -128,8 +136,7 @@ class ImageGrid extends StatelessWidget {
 
           return AddImageTile(
             onTap: () async {
-              final picker = ImagePicker();
-              final image = await picker.pickImage(source: ImageSource.gallery);
+              final image = await pickReceiptPhoto(ImageSource.gallery);
               if (image != null) {
                 onImageAdded!(image.path);
               }
@@ -158,11 +165,9 @@ class ImageThumbnail extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.file(
-              File(imagePath),
-              fit: BoxFit.cover,
-              width: 100,
-              height: 100,
+            child: SizedBox.square(
+              dimension: 100,
+              child: AttachmentImage(path: imagePath, cacheWidth: 300),
             ),
           ),
           Positioned(

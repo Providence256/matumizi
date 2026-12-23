@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/hero_card.dart';
 import 'package:matumizi/src/utils/money_format.dart';
@@ -141,7 +142,8 @@ class _MonthPill extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                // Large text: smaller than asked rather than "Reven…".
+                WordSafeText(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

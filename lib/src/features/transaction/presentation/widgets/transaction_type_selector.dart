@@ -58,8 +58,10 @@ class TransactionTypeSelector extends ConsumerWidget {
             children: [
               for (final type in TransactionType.values)
                 Expanded(
+                  // Read as "Expense, selected, 1 of 2" style choices.
                   child: Semantics(
                     button: true,
+                    inMutuallyExclusiveGroup: true,
                     selected: type == value,
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,

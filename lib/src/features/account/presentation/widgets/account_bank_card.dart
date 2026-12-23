@@ -54,105 +54,111 @@ class AccountBankCard extends ConsumerWidget {
                     right: 40,
                     child: _Circle(size: 150, alpha: 0.08),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 40,
-                              height: 40,
-                              padding: const EdgeInsets.all(9),
-                              decoration: BoxDecoration(
-                                color: white.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: SvgPicture.asset(
-                                account.iconName,
-                                colorFilter: ColorFilter.mode(
-                                  white,
-                                  BlendMode.srcIn,
-                                ),
-                              ),
-                            ),
-                            const Spacer(),
-                            if (account.isDefault)
+                  // A card of fixed proportions, like a bank card: its text
+                  // grows up to 130 % only, or it would spill out. The
+                  // name and balance show at full size in the lists.
+                  MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.3,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
+                                width: 40,
+                                height: 40,
+                                padding: const EdgeInsets.all(9),
                                 decoration: BoxDecoration(
-                                  color: white.withValues(alpha: 0.22),
-                                  borderRadius: BorderRadius.circular(20),
+                                  color: white.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  spacing: 4,
-                                  children: [
-                                    Icon(
-                                      Icons.star_rounded,
-                                      size: 14,
-                                      color: white,
-                                    ),
-                                    Text(
-                                      l10n.defaultBadge,
-                                      style: context.textStyles.walletBadge
-                                          .copyWith(color: white),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                        const Spacer(),
-                        Text(
-                          account.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.textStyles.walletName.copyWith(
-                            color: soft,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            hidden
-                                ? hiddenAmount
-                                : MoneyFormat.format(
-                                    account.balance,
-                                    account.currency,
+                                child: SvgPicture.asset(
+                                  account.iconName,
+                                  colorFilter: ColorFilter.mode(
+                                    white,
+                                    BlendMode.srcIn,
                                   ),
-                            style: context.textStyles.walletBalance.copyWith(
-                              color: white,
+                                ),
+                              ),
+                              const Spacer(),
+                              if (account.isDefault)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: white.withValues(alpha: 0.22),
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    spacing: 4,
+                                    children: [
+                                      Icon(
+                                        Icons.star_rounded,
+                                        size: 14,
+                                        color: white,
+                                      ),
+                                      Text(
+                                        l10n.defaultBadge,
+                                        style: context.textStyles.walletBadge
+                                            .copyWith(color: white),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const Spacer(),
+                          Text(
+                            account.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.textStyles.walletName.copyWith(
+                              color: soft,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                account.currency.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: context.textStyles.walletCaption
-                                    .copyWith(color: soft),
-                              ),
-                            ),
-                            Text(
-                              account.currency.code,
-                              style: context.textStyles.walletCode.copyWith(
+                          const SizedBox(height: 2),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              hidden
+                                  ? hiddenAmount
+                                  : MoneyFormat.format(
+                                      account.balance,
+                                      account.currency,
+                                    ),
+                              style: context.textStyles.walletBalance.copyWith(
                                 color: white,
                               ),
                             ),
-                          ],
-                        ),
-                      ],
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  account.currency.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.textStyles.walletCaption
+                                      .copyWith(color: soft),
+                                ),
+                              ),
+                              Text(
+                                account.currency.code,
+                                style: context.textStyles.walletCode.copyWith(
+                                  color: white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

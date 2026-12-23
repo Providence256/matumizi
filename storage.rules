@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Receipt photos: users/<uid>/attachments/<id>.<ext>, sent by the app
+// (AttachmentSync). Only their owner reads, writes or deletes them; nothing
+// else is allowed anywhere in the bucket.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Same shape as the app's paths (AttachmentRepository.isSyncable).
+    function isPhotoName(name) {
+      return name.matches('[A-Za-z0-9_-]{1,64}[.][A-Za-z0-9]{1,5}');
+    }
+
+    // One level only: no sub-folders. Listing the folder (account
+    // deletion) is a read of this match too.
+    match /users/{uid}/attachments/{name} {
+      allow read, delete: if isOwner(uid);
+
+      allow create, update: if isOwner(uid)
+        && isPhotoName(name)
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

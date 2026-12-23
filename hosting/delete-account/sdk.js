@@ -13,3 +13,9 @@ export {
   getDocsFromServer,
   writeBatch,
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+export {
+  getStorage,
+  ref as storageRef,
+  listAll,
+  deleteObject,
+} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js';

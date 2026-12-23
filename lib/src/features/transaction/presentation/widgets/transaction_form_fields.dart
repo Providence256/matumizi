@@ -131,7 +131,7 @@ class TransactionFormFields extends ConsumerWidget {
               ref.read(transactionsFormProvider.notifier).updateComment(value),
         ),
         ImagesSection(
-          images: formData.imagePaths.map(attachmentStorage.resolve).toList(),
+          images: formData.imagePaths,
           // Copy out of the picker's temporary folder before keeping
           // the path, otherwise the OS may delete the file later.
           onImageAdded: (path) async {

@@ -12,6 +12,7 @@ import 'package:matumizi/src/features/transfer/presentation/transfer_form_contro
 import 'package:matumizi/src/features/transfer/presentation/transfer_save_notifier.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
@@ -139,6 +140,12 @@ class _NewTransferScreenState extends ConsumerState<NewTransferScreen> {
                     _formNotifier
                       ..updateTransferFrom(formData.transferTo)
                       ..updateTransferTo(from);
+                    // The change is only visible: say it to screen readers.
+                    SemanticsService.sendAnnouncement(
+                      View.of(context),
+                      context.l10n.accountsSwapped,
+                      Directionality.of(context),
+                    );
                   },
                   icon: const Icon(Iconsax.arrow_swap),
                 ),

@@ -571,7 +571,7 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [x] Effacement des photos de reçus et de la photo de profil.
 - [x] Données conservées si on est hors ligne ou si Firebase refuse (`account_deletion_test.dart`).
 - [x] Ré-authentification par Google (15 décembre 2026). Apple : avec 3.1.
-- [ ] Effacement des photos de reçus dans Firebase Storage (après 4.3).
+- [x] Effacement des photos de reçus dans Firebase Storage (fait avec 4.3, le 23 décembre 2026 : dans l'app et sur la page web).
 - [x] Page web de suppression de compte (exigence de Google Play), 15 décembre 2026 : `hosting/delete-account/`, future adresse `https://expense-tracker-96bbb.web.app/delete-account/`.
   - Elle explique comment supprimer le compte dans l'app, ce qui est supprimé et que rien n'est conservé, et permet de le supprimer sans l'app : connexion par e-mail et mot de passe, case à cocher, puis effacement de toutes les collections `users/<uid>/…` et du compte Firebase, dans le même ordre que l'app. Si l'effacement échoue, le compte reste et on peut réessayer. « Mot de passe oublié ? » envoie le lien habituel.
   - Français et anglais, clair et sombre ; la session n'est pas gardée dans le navigateur.
@@ -581,7 +581,7 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [x] Compte supprimé sur la page alors que l'app est connectée (15 décembre 2026) : `AccountWatcher` (`authentication/application/account_watcher.dart`) demande à Firebase si le compte existe encore, au démarrage, au retour dans l'app et chaque minute à l'écran. Supprimé : arrêt de la synchronisation (rien n'est renvoyé dans Firestore), déconnexion, effacement des données du téléphone (la même fonction que la suppression dans l'app), et message « Ce compte a été supprimé ». Désactivé ou session révoquée : déconnexion seulement. Hors ligne : rien. Tests : `account_watcher_test.dart`.
 - [x] Essai réel fait par vous (15 décembre 2026) : compte supprimé sur la page pendant que l'app était ouverte sur le simulateur ; l'app s'est déconnectée.
 - [ ] Mettre l'adresse dans la Play Console (Contenu de l'application > Sécurité des données > Suppression des données) : attend l'inscription à la Play Console (25 $) et la création de la fiche (phase 9).
-- [ ] À reprendre plus tard sur cette page : connexion Google et Apple (3.1) ; effacement des photos dans Storage et texte sur les photos (4.3) ; App Check pour le web (reCAPTCHA) avant d'imposer App Check sur Firestore (4.2), sinon la page ne pourra plus effacer les données ; e-mail de support quand `support@matumizi.app` existera.
+- [ ] À reprendre plus tard sur cette page : connexion Google et Apple (3.1) ; App Check pour le web (reCAPTCHA) avant d'imposer App Check sur Firestore et Storage (4.2), sinon la page ne pourra plus effacer les données ; e-mail de support quand `support@matumizi.app` existera.
 
 ---
 
@@ -611,17 +611,21 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [ ] Surveiller les métriques (App Check > API) quelques jours après la sortie : imposer sur Firestore et Authentication seulement quand presque toutes les requêtes sont vérifiées (les anciennes versions de l'app n'ont pas App Check).
 - [ ] Imposer sur Storage, une fois 4.3 faite et les métriques propres.
 
-### 4.3 Synchronisation des photos de reçus (aujourd'hui, `sync_codecs.dart:173` n'envoie que des chemins locaux)
+### 4.3 Synchronisation des photos de reçus — ✅ code fait le 23 décembre 2026 (branche `receipt-photos-storage`), console Firebase à faire par vous
 
-- [ ] Ajouter `firebase_storage`.
-- [ ] Créer l'interface `AttachmentRemoteRepository` et son implémentation `FirebaseStorageAttachmentRepository` dans `features/transaction/data/` (téléversement, téléchargement, suppression) sous `users/<uid>/attachments/<id>.jpg`, plus une `FakeAttachmentRemoteRepository` pour les tests.
-- [ ] Compresser l'image avant l'envoi (largeur maximale 1600 px, JPEG 80).
-- [ ] Enregistrer la clé distante dans le codec de transaction.
-- [ ] À la réception, télécharger à la demande et mettre en cache via `attachment_storage`.
-- [ ] Règles Storage : propriétaire uniquement, 5 Mo au plus, `image/*`.
-- [ ] Supprimer le fichier distant quand on supprime la photo ou la transaction.
-- [ ] Supprimer tous les fichiers distants quand on supprime le compte.
-- [ ] Tests avec un faux store distant (dans le même esprit que `sync_test.dart`).
+- [x] Ajouter `firebase_storage` (13.6.1, même SDK iOS 12.19.3 que les autres modules Firebase).
+- [x] Interface `AttachmentRemoteRepository` et `FirebaseStorageAttachmentRepository` dans `features/transaction/data/` (envoi, téléchargement, suppression, tout effacer), sous `users/<uid>/attachments/<nom du fichier>`. Faux Storage en mémoire pour les tests : `test/helpers/fake_attachment_remote.dart`.
+- [x] `AttachmentSync` (`features/sync/application/`), démarré et arrêté avec la session par `UserSync` : envoie les photos ajoutées sur ce téléphone, supprime en ligne et sur le téléphone celles qu'on retire (ici ou ailleurs), télécharge à l'affichage celles d'un autre téléphone (widget `AttachmentImage`). Storage n'a pas de file d'attente hors ligne comme Firestore : ce qui reste à faire est gardé dans une boîte Hive (`attachmentSync`) et réessayé toutes les minutes et à chaque démarrage.
+- [x] Compresser l'image avant l'envoi : `image_picker` avec largeur et hauteur maximales de 1600 px, JPEG 80 (`pickReceiptPhoto`).
+- [x] Les chemins des photos voyagent avec la transaction (codec). À l'arrivée, seuls les chemins de la forme `attachments/<id>.<ext>` sont gardés : un chemin fabriqué (`../…`) ne peut toucher aucun autre fichier. Les chemins absolus des anciennes versions restent sur leur téléphone. Une transaction enregistrée par une ancienne version (sans `images`) garde ses photos locales.
+- [x] Règles Storage (`storage.rules`) : propriétaire uniquement, images uniquement, moins de 5 Mo, pas de sous-dossier. Vérifiées dans l'émulateur par `tool/check_storage_rules.sh` (13 cas). La première version des règles bloquait tous les envois (joker récursif) : corrigé grâce à ce script.
+- [x] Supprimer le fichier distant quand on supprime la photo ou la transaction.
+- [x] Supprimer tous les fichiers distants quand on supprime le compte : dans l'app (après Firestore, qui échoue tout de suite hors ligne ; si Storage échoue, la suppression est annulée et les photos seront renvoyées) et sur la page web de suppression (CSP mise à jour).
+- [x] Tests : `test/attachment_sync_test.dart` (13), `sync_test.dart` (3 nouveaux, remplacent « attachments stay on their phone »), `transaction_details_test.dart` (2 : photo téléchargée puis affichée, photo indisponible).
+- [x] Politique de confidentialité (FR et EN : section « Les photos de reçus », Cloud Storage dans le tableau des services), `docs/fiches_stores.md` (Photos cochées sur Play et App Store), README.
+- [ ] **À faire par vous** : passer le projet Firebase sur le forfait **Blaze** et créer une alerte de budget ; puis Storage > Commencer, emplacement **us-central1** (pour le volume gratuit), mode production.
+- [ ] Ensuite (avec votre accord) : `firebase deploy --only storage` pour les règles, et `firebase deploy --only hosting` pour la politique de confidentialité et la page de suppression.
+- [ ] Essai réel sur deux appareils (simulateur et téléphone) : photo prise sur l'un, visible sur l'autre ; retirée sur l'un, effacée sur l'autre et dans la console Storage.
 
 ### 4.4 Données locales — ✅ code fait le 18 décembre 2026, essai sur téléphone à faire
 
@@ -692,7 +696,7 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] App Store : étiquettes de confidentialité (« App Privacy ») préparées.
 - [x] App Store : `ITSAppUsesNonExemptEncryption = NO` ajouté dans `Info.plist`.
 - [ ] **À faire par vous** : saisir ces réponses dans la Play Console et dans App Store Connect quand les fiches existeront (phase 9), en vérifiant d'abord la page de Firebase sur ses propres déclarations.
-- [ ] Mettre `docs/fiches_stores.md` à jour après Crashlytics (phase 6) et les photos dans Storage (4.3).
+- [x] Mettre `docs/fiches_stores.md` à jour après Crashlytics (phase 6) et les photos dans Storage (4.3) : fait les 22 et 23 décembre 2026.
 
 ---
 
@@ -710,7 +714,7 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] Politique de confidentialité (FR et EN, mise à jour le 22 décembre 2026) et `docs/fiches_stores.md` mises à jour : rapports de plantage, 90 jours de conservation.
 - [x] Politique mise à jour publiée sur le site (déployé le 22 décembre 2026).
 - [x] Vérifié le 22 décembre 2026 (le rapport est arrivé dans la console) : vérifier qu'un plantage de test arrive dans la console (voir README, « Crash reports ») : `flutter run --dart-define=CRASH_TEST=true …` (la collecte est alors active même en debug, donc le simulateur iOS marche), appui long sur la version dans À propos, arrêter et relancer l'app, puis Firebase > Crashlytics. Le premier envoi active aussi le tableau de bord Crashlytics.
-- [ ] Avec `--obfuscate` (7.4) : envoyer aussi les symboles Dart à chaque build publiée (`firebase crashlytics:symbols:upload --app=<id de l'app> <dossier de --split-debug-info>`), sinon les traces Dart sont illisibles.
+- [x] Avec `--obfuscate` (7.4) : les symboles Dart de chaque build publiée sont envoyés par `tool/build_release.sh` (23 décembre 2026).
 - [ ] (P2) Firebase Analytics, limité à l'inscription, la première transaction et la création de budget.
 - [ ] (P2) Interrupteur pour désactiver Analytics dans les réglages.
 - [ ] (P2) Firebase Performance pour le démarrage et la synchronisation.
@@ -724,7 +728,7 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] 410 tests unitaires et de widgets passent (65 fichiers dans `test/`, au 22 décembre 2026).
 - [x] Tests de la connexion sociale (`auth_screen_test.dart` : connexion Google, fenêtre Google fermée sans erreur, e-mail qui a déjà un mot de passe ; `account_deletion_test.dart` : nouvelle authentification Google). Apple quand il existera (3.1).
 - [x] Tests de la vérification de l'e-mail (`verify_email_screen_test.dart`, 8 tests).
-- [ ] Tests des photos de reçus distantes (attend 4.3).
+- [x] Tests des photos de reçus distantes (faits avec 4.3, le 23 décembre 2026).
 - [x] Tests du chiffrement de Hive (`hive_encryption_test.dart`, 7 tests : nouvelle installation, migration, copie à moitié faite, clé perdue, boîte illisible, suppression du compte).
 
 **Captures de référence officielles** (aujourd'hui seulement en brouillon, dans le scratchpad)
@@ -759,11 +763,11 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 
 ### 7.2 Accessibilité
 
-- [ ] `Semantics` sur le sélecteur de type de transaction.
-- [ ] `Semantics` sur le bouton d'échange de comptes.
-- [ ] `Semantics` sur les touches du PIN.
-- [ ] `Semantics` sur les pastilles de filtre.
-- [ ] Taille de texte à 200 % sans débordement (étendre `long_text_test`). Aujourd'hui, le texte suit le réglage du téléphone mais est plafonné à 130 % (`maxScaleFactor` dans `app.dart`). Étapes : monter le plafond à 2.0, faire les captures de tous les écrans à 200 % (comme `GOLDENS_DEVICE=ipad`), corriger écran par écran (PIN et rangées de chiffres d'abord). Nécessaire pour cocher « Texte plus grand » dans les étiquettes d'accessibilité de l'App Store.
+- [x] `Semantics` sur le sélecteur de type de transaction : bouton et état « sélectionné » existaient ; ajouté « choix exclusif » (23 décembre 2026).
+- [x] `Semantics` sur le bouton d'échange de comptes : le libellé venait déjà de l'info-bulle ; l'échange est maintenant annoncé (« Comptes inversés ») (23 décembre 2026).
+- [x] `Semantics` sur les touches du PIN : les points disent « 2 chiffres sur 4 saisis » (traduit) au lieu de « 2 / 4 », et le message d'erreur est annoncé dès qu'il apparaît (23 décembre 2026).
+- [x] `Semantics` sur les pastilles de filtre : bouton, « sélectionné » quand le filtre est actif (23 décembre 2026). Les 4 points sont vérifiés par `test/accessibility_semantics_test.dart`.
+- [x] Taille de texte à 200 % sans débordement : fait le 23 décembre 2026. Plafond monté de 130 % à 200 % (`app.dart`). Les 32 écrans capturés à 200 % (`GOLDENS_TEXT_SCALE=2`) : 2 débordaient (carte de compte, à hauteur fixe : son texte est limité à 130 % dans la carte seulement) et 6 coupaient des mots en plein milieu (« Sombr/e », « Dépense/s totales », « d'a/bonnements »…). Nouveau widget `WordSafeText` (un mot trop long pour sa place est réduit juste assez au lieu d'être coupé), utilisé dans `ItemCard`, `MenuTile`, les raccourcis de l'accueil et des comptes, la carte du solde, l'échéance d'un objectif ; les cartes de thème (Apparence) et les totaux (Aperçu) passent l'une sous l'autre à partir de 150 %. Tests dans `long_text_test.dart`. Reste possible ensuite : déclarer « Texte plus grand » dans les étiquettes d'accessibilité de l'App Store.
 - [x] Contrastes vérifiés en clair et en sombre (`test/theme/contrast_test.dart`, au moins 4,5:1).
 
 ### 7.3 Intégration continue (GitHub Actions, `.github/workflows/ci.yml`) — écrite le 22 décembre 2026, active au premier push
@@ -782,11 +786,11 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 
 ### 7.4 Performances
 
-- [ ] Mesurer le démarrage à froid en profil (cible : moins de 2 s sur un appareil Android moyen).
-- [ ] Reporter après le premier écran ce qui n'est pas indispensable (widget d'accueil, planificateurs).
-- [ ] Vérifier que toutes les longues listes utilisent `ListView.builder` ou des slivers.
-- [ ] Paginer « Toutes les transactions » au-delà d'environ 1000 éléments.
-- [ ] Builds avec `--obfuscate --split-debug-info`. Envoyer ensuite les symboles Dart à Crashlytics (voir phase 6).
+- [ ] **À faire par vous, sur un vrai téléphone Android** : mesurer le démarrage à froid en profil (cible : moins de 2 s sur un appareil Android moyen) avec `flutter run --profile --trace-startup -d <téléphone>`, puis lire `timeToFirstFrameMicros` dans `build/start_up_info.json` (README, « Start-up time »). Préparé le 23 décembre 2026 : chaque étape avant la première image (Firebase, Crashlytics, App Check, Hive, notifications, verrouillage, images, formats de date) écrit sa durée dans le journal `Startup` et dans la timeline de DevTools (`lib/src/utils/startup_timer.dart`, rien en release). Un émulateur ou le mode debug ne disent rien de fiable.
+- [x] Reporter après le premier écran ce qui n'est pas indispensable : vérifié le 23 décembre 2026, c'est déjà le cas. Le widget d'accueil, les rappels, les transactions récurrentes, les planificateurs et l'ouverture depuis une notification partent tous après `runApp` (`AppBootstrap.startServices`). Avant la première image ne reste que l'indispensable (Firebase, App Check avant tout accès, données chiffrées, verrouillage, qui doit cacher l'app dès la première image). À revoir seulement si la mesure ci-dessus dépasse la cible.
+- [x] Longues listes : vérifié le 23 décembre 2026. Celles qui grandissent avec l'usage sont construites au fur et à mesure (`ListView.builder` ou slivers) : toutes les transactions (par jour), transferts, objectifs, récurrentes, devises, comptes à choisir. L'accueil n'affiche que les dernières transactions. Les autres écrans (budgets, dettes, abonnements, catégories) restent en `ListView`/colonne : quelques dizaines d'éléments au plus.
+- [x] « Toutes les transactions » avec beaucoup de données : pas de pagination nécessaire (23 décembre 2026). La liste n'est construite que pour les jours visibles, et toutes les données sont déjà sur le téléphone (Hive). Le seul coût est le filtre, recalculé à chaque lettre tapée : mesuré à 20-45 ms pour 20 000 transactions (sur Mac). Le nom de catégorie n'est plus recalculé pour chaque transaction, mais une fois par catégorie (deux fois plus rapide avec une recherche).
+- [x] Builds avec `--obfuscate --split-debug-info` (23 décembre 2026) : `tool/build_release.sh android|ios` compile, garde les symboles dans `symbols/<version>/<plateforme>/` (hors git, à sauvegarder) et les envoie à Crashlytics (`firebase crashlytics:symbols:upload`), plus les dSYM sur iOS. Il refuse une version déjà compilée. `--no-upload` pour compiler seulement. README, « Release builds ».
 
 ---
 
@@ -794,12 +798,12 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 
 - [x] Aucun texte en dur détecté dans les `Text(...)` (tout passe par l10n).
 - [x] Export CSV des transactions (`transaction_csv_test.dart`).
-- [ ] (P1) Vérifier que les clés françaises et anglaises sont les mêmes (525 lignes contre 596 : différence de `@descriptions` ou clés manquantes).
+- [x] (P1) Vérifier que les clés françaises et anglaises sont les mêmes : vérifié le 23 décembre 2026, 562 clés des deux côtés, mêmes variables ; l'écart de lignes vient des `@descriptions`, seulement dans l'anglais (fichier modèle). Les 14 textes identiques sont aussi corrects en français (« Date », « Note », « Photos »…).
 - [ ] (P1) Relire les traductions françaises et anglaises.
 - [x] (P1) Tablettes (iPad, tablettes Android, pliables ouverts), fait le 21 décembre 2026 : `TabletFrame` (`common_widgets/tablet_frame.dart`) affiche les écrans dans une colonne centrée de 560 points au plus, agrandie jusqu'à 25 % sur les grands iPad (×1,24 sur l'iPad Pro 13 pouces). Rien ne change sur téléphone. Captures au format iPad : `GOLDENS_DEVICE=ipad`.
 - [ ] (P2) Vraie mise en page tablette (deux colonnes, rail de navigation), si l'usage sur tablette le justifie. Les captures iPad restent obligatoires sur l'App Store (phase 9) tant que l'app est déclarée compatible iPad : elles montreront cette colonne.
-- [ ] (P1) Bannière « hors ligne ».
-- [ ] (P1) Message clair quand la synchronisation échoue.
+- [x] (P1) Bannière « hors ligne » : faite le 23 décembre 2026. Pastille « Hors ligne » au-dessus du bouton « + » (`OfflineBadge`), d'après Firestore lui-même (cache ou serveur, `isOnlineProvider`) plutôt qu'un paquet de connectivité (le Wi-Fi peut être allumé sans Internet). Elle n'apparaît qu'après 3 s hors ligne (pas de clignotement au démarrage, quand Firestore lit d'abord son cache) ; un toucher affiche l'explication, et les lecteurs d'écran l'annoncent. 5 tests.
+- [x] (P1) Message clair quand la synchronisation échoue : fait le 23 décembre 2026. Toutes les erreurs de synchronisation (données, réglages, photos) passent par `SyncFailures`, qui les trie (`isTransientSyncError`) : hors ligne ou serveur lent, simple journal (la pastille « Hors ligne » suffit) ; refus du serveur (règles, App Check, quota…), envoi à Crashlytics et message à l'utilisateur (« Problème de synchronisation… écrivez-nous depuis Profil > À propos »), au plus une fois toutes les 5 minutes. 6 tests.
 - [ ] (P2) Export complet en JSON ou PDF.
 - [ ] (P2) Restauration depuis cet export.
 - [ ] (P2) Notifications : comportement après redémarrage du téléphone.

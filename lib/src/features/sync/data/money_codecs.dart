@@ -2,6 +2,7 @@ import 'package:matumizi/src/features/budget/domain/budget.dart';
 import 'package:matumizi/src/features/transfer/domain/transfer.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/category/domain/category.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
 import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
@@ -53,11 +54,21 @@ final categoryCodec = SyncCodec<Category>(
   ),
 );
 
+/// Photos of a transaction saved by an older version (no `images` field):
+/// the ones on this phone are kept.
+final List<String> _imagesNotInCloud = List.unmodifiable(<String>[]);
+
+/// Receipt photos: their paths go with the transaction, the files through
+/// Storage (AttachmentSync). Paths from older versions (absolute) stay on
+/// their phone; paths from the cloud are checked before any use.
+List<String> _syncedImages(List<String> images) =>
+    images.where(AttachmentRepository.isSyncable).toList();
+
 final transactionCodec = SyncCodec<Transaction>(
   idOf: (t) => t.id,
-  // Attachments are files on this device only: their paths aren't synced.
   encode: (t) => {
     'id': t.id,
+    'images': _syncedImages(t.images),
     'comment': t.comment,
     'categoryId': t.categoryId,
     'type': t.type.name,
@@ -83,12 +94,20 @@ final transactionCodec = SyncCodec<Transaction>(
     amountInAccountCurr: jsonDouble(json['amountInAccountCurr']),
     amountInTransactionCurr: jsonDoubleOrNull(json['amountInTransactionCurr']),
     recurringId: json['recurringId'] as String?,
+    images: json['images'] is List
+        ? _syncedImages((json['images'] as List).whereType<String>().toList())
+        : _imagesNotInCloud,
   ),
   keepLocal: (remote, local) => Transaction(
     id: remote.id,
     comment: remote.comment,
     categoryId: remote.categoryId,
-    images: local.images,
+    images: identical(remote.images, _imagesNotInCloud)
+        ? local.images
+        : [
+            ...remote.images,
+            ...local.images.where((i) => !AttachmentRepository.isSyncable(i)),
+          ],
     type: remote.type,
     date: remote.date,
     accountId: remote.accountId,

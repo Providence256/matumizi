@@ -27,8 +27,11 @@ Everything you enter in the app: accounts and balances, categories, transactions
 
 This data is kept on your phone, encrypted, and **synced with your account** so you can find it again on another phone.
 
+### Receipt photos
+Photos you attach to a transaction are made smaller (1600 pixels at most), then **stored with your account** so you can find them again on another phone. Only you can see them. When you remove a photo or delete the transaction, the photo is deleted online too.
+
 ### What stays on your phone
-- **Receipt photos** and **your profile photo** stay on your phone. They are not sent anywhere.
+- **Your profile photo** stays on your phone. It is not sent anywhere.
 - **Your PIN** is kept in the phone's secure storage, in a form it cannot be recovered from. Fingerprint and face recognition are checked by the phone itself: the app never receives them.
 - **Reminder notifications** are scheduled on the phone.
 
@@ -55,6 +58,7 @@ We do this because it is necessary to provide the service you ask for by using t
 | :--- | :--- | :--- |
 | **Firebase Authentication** (Google) | Sign-in and account emails | Email, name, Google identifier |
 | **Cloud Firestore** (Google) | Syncing your data | Your financial data |
+| **Cloud Storage for Firebase** (Google) | Storing receipt photos | The photos you attach to your transactions |
 | **Firebase Crashlytics** (Google) | Crash and serious error reports | Technical trace of the error, phone model and system, app version, installation identifier, account identifier |
 | **Firebase App Check** (Google) | Checking that requests come from the official app | An attestation provided by the phone (Play Integrity or App Attest), with no personal data you entered |
 | **Firebase Hosting** (Google) | This website and the pages opened from emails | The technical information of any website visit (IP address) |

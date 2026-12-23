@@ -48,9 +48,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     ref.invalidate(appLocaleProvider);
   }
 
-  /// Text stops growing past this: beyond it, screens built for phones can
-  /// no longer hold French labels.
-  static const _maxTextScale = 1.3;
+  /// Text follows the phone's size up to 200 % (every screen is checked
+  /// there: GOLDENS_TEXT_SCALE=2). Beyond, only the largest accessibility
+  /// sizes, a phone screen can't hold the labels any more.
+  static const _maxTextScale = 2.0;
 
   @override
   Widget build(BuildContext context) {

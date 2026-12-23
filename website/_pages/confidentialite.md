@@ -27,8 +27,11 @@ Tout ce que vous saisissez dans l'application : comptes et soldes, catégories, 
 
 Ces données sont gardées sur votre téléphone, chiffrées, et **synchronisées avec votre compte** pour que vous les retrouviez sur un autre téléphone.
 
+### Les photos de reçus
+Les photos que vous joignez à une transaction sont réduites (1600 pixels au plus) puis **enregistrées avec votre compte**, pour que vous les retrouviez sur un autre téléphone. Vous seul pouvez les voir. Quand vous retirez une photo ou supprimez la transaction, la photo est aussi effacée en ligne.
+
 ### Ce qui reste sur votre téléphone
-- **Les photos de reçus** et **votre photo de profil** restent sur votre téléphone. Elles ne sont envoyées nulle part.
+- **Votre photo de profil** reste sur votre téléphone. Elle n'est envoyée nulle part.
 - **Votre code PIN** est gardé dans le stockage sécurisé du téléphone, sous une forme qui ne permet pas de le retrouver. L'empreinte et la reconnaissance faciale sont vérifiées par le téléphone lui-même : l'application ne les reçoit jamais.
 - **Les notifications de rappel** sont programmées sur le téléphone.
 
@@ -55,6 +58,7 @@ Nous le faisons parce que c'est nécessaire au service que vous demandez en util
 | :--- | :--- | :--- |
 | **Firebase Authentication** (Google) | Connexion et e-mails du compte | E-mail, nom, identifiant Google |
 | **Cloud Firestore** (Google) | Synchronisation de vos données | Vos données financières |
+| **Cloud Storage for Firebase** (Google) | Enregistrement des photos de reçus | Les photos que vous joignez à vos transactions |
 | **Firebase Crashlytics** (Google) | Rapports de plantage et d'erreurs graves | Trace technique de l'erreur, modèle et système du téléphone, version de l'application, identifiant d'installation, identifiant du compte |
 | **Firebase App Check** (Google) | Vérifier que les demandes viennent bien de l'application officielle | Une attestation fournie par le téléphone (Play Integrity ou App Attest), sans donnée personnelle saisie par vous |
 | **Firebase Hosting** (Google) | Ce site et les pages ouvertes depuis les e-mails | Les informations techniques de toute visite d'un site (adresse IP) |

@@ -1,4 +1,4 @@
-import 'package:matumizi/src/exceptions/error_logger.dart';
+import 'package:matumizi/src/features/sync/application/sync_failures.dart';
 import 'dart:async';
 import 'package:matumizi/src/features/sync/data/remote_store.dart';
 import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
@@ -17,8 +17,8 @@ class SyncCollection<T> {
   /// Created here, where [T] is the real type: from a
   /// `List<SyncCollection<dynamic>>` it would be lost, and calling the
   /// codec's functions would fail at runtime.
-  CollectionSync<T> _sync(RemoteStore remote, ErrorLogger logger) =>
-      CollectionSync<T>(this, remote, logger);
+  CollectionSync<T> _sync(RemoteStore remote, SyncFailures failures) =>
+      CollectionSync<T>(this, remote, failures);
 }
 
 /// Two-way sync between the user's Hive boxes and the cloud.
@@ -33,9 +33,10 @@ class SyncService {
     required List<SyncCollection<dynamic>> collections,
     SettingsSync? settings,
     this.onRemoteChanges,
-    ErrorLogger logger = const ErrorLogger(),
+    SyncFailures? failures,
   }) : _syncs = [
-         for (final collection in collections) collection._sync(remote, logger),
+         for (final collection in collections)
+           collection._sync(remote, failures ?? SyncFailures()),
          ?settings,
        ];
 

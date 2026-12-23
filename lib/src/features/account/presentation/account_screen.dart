@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/features/account/presentation/widgets/account_card_carousel.dart';
@@ -168,7 +169,7 @@ class _RoundAction extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(16),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
             child: Column(
               spacing: 8,
               children: [
@@ -181,7 +182,8 @@ class _RoundAction extends StatelessWidget {
                   ),
                   child: Icon(icon, color: color),
                 ),
-                Text(
+                // Large text: smaller than asked rather than "Historiq…".
+                WordSafeText(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -32,6 +32,14 @@ class FirestoreRemoteStore implements RemoteStore {
         ], fromServer: !snapshot.metadata.isFromCache),
       );
 
+  /// Whether Firestore reaches its server: false while it only has its
+  /// cache (offline). Watches the settings document, which the sync
+  /// already listens to (no extra read).
+  Stream<bool> reachable() => _collection('settings')
+      .doc('profile')
+      .snapshots(includeMetadataChanges: true)
+      .map((snapshot) => !snapshot.metadata.isFromCache);
+
   @override
   Future<void> put(String collection, String id, Map<String, Object?> data) =>
       _collection(collection).doc(id).set({
