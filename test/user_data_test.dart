@@ -57,6 +57,15 @@ Future<void> settle() async {
   }
 }
 
+/// Waits, in real time, until [done] is true (at most 2 s). Use it when the
+/// work behind it writes to disk: a slow machine (CI) needs more than a few
+/// event-loop turns.
+Future<void> eventually(bool Function() done) async {
+  for (var i = 0; i < 200 && !done(); i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
 void main() {
   late Directory dir;
   late HiveDataStore store;
@@ -325,7 +334,13 @@ void main() {
       expect(accounts().isEmpty, isTrue);
 
       device.goOnline();
-      await settle();
+      bool caughtUp() =>
+          accounts().isNotEmpty &&
+          store
+                  .box<bool>(HiveDataStore.flagBoxName)
+                  .get(HiveDataStore.didAddFirstAccountKey) ==
+              true;
+      await eventually(caughtUp);
 
       expect(accounts().values.single.name, 'Cash');
       expect(

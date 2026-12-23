@@ -709,7 +709,7 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] Écran ouvert dans chaque rapport (clé `screen`) et écrans précédents dans les logs, fait le 22 décembre 2026 : `ScreenTracker` (`routing/screen_tracker.dart`) suit go_router, y compris les écrans ouverts avec `push`, et n'envoie que le modèle de l'adresse (`/home/transaction/:id`), jamais les identifiants. Remplace les traces de navigation d'Analytics.
 - [x] Politique de confidentialité (FR et EN, mise à jour le 22 décembre 2026) et `docs/fiches_stores.md` mises à jour : rapports de plantage, 90 jours de conservation.
 - [x] Politique mise à jour publiée sur le site (déployé le 22 décembre 2026).
-- [ ] **À faire par vous** : vérifier qu'un plantage de test arrive dans la console (voir README, « Crash reports ») : `flutter run --dart-define=CRASH_TEST=true …` (la collecte est alors active même en debug, donc le simulateur iOS marche), appui long sur la version dans À propos, arrêter et relancer l'app, puis Firebase > Crashlytics. Le premier envoi active aussi le tableau de bord Crashlytics.
+- [x] Vérifié le 22 décembre 2026 (le rapport est arrivé dans la console) : vérifier qu'un plantage de test arrive dans la console (voir README, « Crash reports ») : `flutter run --dart-define=CRASH_TEST=true …` (la collecte est alors active même en debug, donc le simulateur iOS marche), appui long sur la version dans À propos, arrêter et relancer l'app, puis Firebase > Crashlytics. Le premier envoi active aussi le tableau de bord Crashlytics.
 - [ ] Avec `--obfuscate` (7.4) : envoyer aussi les symboles Dart à chaque build publiée (`firebase crashlytics:symbols:upload --app=<id de l'app> <dossier de --split-debug-info>`), sinon les traces Dart sont illisibles.
 - [ ] (P2) Firebase Analytics, limité à l'inscription, la première transaction et la création de budget.
 - [ ] (P2) Interrupteur pour désactiver Analytics dans les réglages.
@@ -733,12 +733,18 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [ ] Fausses données communes pour les providers (Hive, stockage des pièces jointes, rappels).
 - [ ] Captures des écrans principaux en clair et en sombre, dans `test/goldens/`.
 - [ ] Les mêmes captures en français et en anglais.
-- [ ] Une implémentation factice (`FakeXRepository`, en mémoire) pour chaque dépôt, utilisée par `app_bootstrap_fakes.dart` et par les tests.
-- [ ] Créer `lib/src/app_bootstrap_fakes.dart` (extension `createFakesProviderContainer()`), reporté depuis 1.1.
-- [ ] Mode démo (`--dart-define=DEMO=true`, jamais dans la version publiée), pour les captures des stores (phase 9) :
-  - aucun accès à Firebase : fausse connexion et faux stockage distant (sinon la synchronisation enverrait les fausses données en production) ;
-  - données réalistes chargées au démarrage : comptes, transactions, budget, objectif, dette, rappels ; dates calculées depuis le jour de la capture ; montants en francs congolais et en dollars ;
-  - coupés : écran de bienvenue, onboarding, « vérifiez votre e-mail », verrouillage PIN et biométrie, demande de note, toasts.
+- [ ] Une implémentation factice (`FakeXRepository`, en mémoire) pour chaque dépôt, utilisée par `app_bootstrap_fakes.dart` et par les tests. Fait pour ce qui touche l'extérieur (connexion, taux de change, stockage sécurisé, notifications) ; les dépôts Hive restent réels (dossier à part), ce qui suffit au mode démo.
+- [x] Créer `lib/src/app_bootstrap_fakes.dart` (extension `createFakesProviderContainer()`), reporté depuis 1.1 : fait le 22 décembre 2026.
+- [x] Mode démo (`--dart-define=DEMO=true`), fait le 22 décembre 2026 et vérifié sur un simulateur iPhone 17 Pro Max :
+  - choisi dans `main.dart` par une constante : dans une build normale, le code du mode démo n'est pas inclus ;
+  - aucun accès à Firebase : `FakeAuthRepository` (compte « Amani » déjà connecté, e-mail vérifié), pas de synchronisation ;
+  - son propre dossier Hive (`documents/demo`), vidé à chaque lancement : les vraies données ne sont jamais touchées, et chaque lancement montre les mêmes données ;
+  - données réalistes (`features/demo/data/`) : 4 comptes (banque et épargne en dollars, espèces et mobile money en francs congolais), environ 25 transactions sur deux mois, un virement, un budget, un objectif, deux dettes, deux rappels, un loyer et un abonnement récurrents ; dates calculées depuis le jour du lancement ;
+  - dans la langue de l'app, et reconstruites si on change de langue dans les réglages (pour les captures en français et en anglais) ;
+  - taux de change fixes sans réseau (`FakeExchangeRateRemoteRepository`), code PIN en mémoire (`InMemorySecureStore`), notifications jamais demandées ni programmées (`SilentNotificationService`) ;
+  - restent actifs : l'écran de bienvenue (il s'efface seul en une seconde) et les toasts (n'apparaissent qu'après une action).
+  - Tests : `test/demo_mode_test.dart` (7 tests).
+- [ ] Rassembler les fausses authentifications des tests (5 versions différentes) sur `FakeAuthRepository`, quand on retouchera ces tests.
 - [ ] Faire passer l'enregistrement d'« ajouter un compte », « nouveau virement » et « premier compte » par ces dépôts factices.
 - [ ] Ajouter les captures de ces trois écrans.
 
@@ -771,7 +777,7 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] Build `ipa --release --no-codesign`, sur macOS, seulement sur `main` ou lancé à la main (minutes macOS dix fois plus chères sur un dépôt privé). L'envoi des symboles à Crashlytics est sauté sur la CI, sauf avec `UPLOAD_CRASHLYTICS_SYMBOLS=true`. Essayé en local : l'archive se construit.
 - [ ] Quand les builds publiées passeront par la CI avec `--split-debug-info` (7.4) : y envoyer les symboles Dart à Crashlytics (`firebase crashlytics:symbols:upload`), avec un compte de service Firebase gardé dans les secrets de GitHub (plutôt que `firebase login:ci`, dont le jeton est déprécié).
 - [ ] (P2) Envoi automatique vers les pistes internes de Play et TestFlight (Fastlane).
-- [ ] **À faire par vous** : commiter et pousser sur GitHub (rien n'est commité depuis le premier commit), puis vérifier le premier passage dans l'onglet Actions.
+- [x] Commité et poussé le 22 décembre 2026 (branche `production-readiness`, PR #1), CI verte, fusionné dans `main`.
 - [ ] (P2) Tests des règles Firestore (`firestore-tests/`, Java et émulateur) dans la CI.
 
 ### 7.4 Performances
