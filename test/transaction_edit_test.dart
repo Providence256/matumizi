@@ -9,6 +9,7 @@ import 'package:matumizi/src/features/budget/application/budget_alert_service.da
 import 'package:matumizi/src/features/budget/domain/budget.dart';
 import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
 import 'package:matumizi/src/features/transaction/presentation/transaction_save_notifier.dart';
+import 'package:matumizi/src/features/review/application/review_service.dart';
 import 'package:matumizi/src/features/transaction/data/transaction_type_adapter.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/category/domain/category.dart';
@@ -23,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:path/path.dart' as p;
 
+import 'helpers/fake_review.dart';
 import 'helpers/l10n.dart';
 
 final usd = Currency(code: 'USD', name: 'US Dollar', symbol: '\$');
@@ -63,9 +65,13 @@ void main() {
   var nextId = 0;
 
   /// [budgetAlerts]: none by default.
-  TransactionSaveController saveController({BudgetAlertService? budgetAlerts}) {
+  TransactionSaveController saveController({
+    BudgetAlertService? budgetAlerts,
+    ReviewService? review,
+  }) {
     final container = ProviderContainer(
       overrides: [
+        reviewServiceProvider.overrideWithValue(review),
         transactionRepositoryProvider.overrideWithValue(transactionRepo),
         accountsRepositoryProvider.overrideWithValue(accountRepo),
         attachmentRepositoryProvider.overrideWithValue(attachments),
@@ -150,6 +156,34 @@ void main() {
     );
     await notifier.saveTransaction(change(form));
   }
+
+  test(
+    'a new transaction may ask for a review, an edit or a failure not',
+    () async {
+      final review = CountingReviewService();
+      notifier = saveController(review: review);
+
+      final tx = await create(amount: 100);
+      expect(review.moments, 1);
+
+      await edit(tx, (f) => f.copyWith(amount: 120));
+      expect(review.moments, 1, reason: 'edit');
+
+      // An account that no longer exists: the save fails.
+      await accountBox.clear();
+      await notifier.saveTransaction(
+        TransactionFormData(
+          amount: 10,
+          account: account('gone', 0, usd),
+          category: food,
+          date: DateTime(2026, 10, 20),
+          transactionType: TransactionType.expense,
+        ),
+      );
+      expect(notifier.state.hasError, isTrue);
+      expect(review.moments, 1, reason: 'failure');
+    },
+  );
 
   test('changing the amount only applies the difference', () async {
     final tx = await create(amount: 100);

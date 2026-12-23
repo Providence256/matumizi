@@ -9,6 +9,8 @@ import 'package:matumizi/src/features/about/data/app_version.dart';
 import 'package:matumizi/src/features/about/domain/app_links.dart';
 import 'package:matumizi/src/features/about/presentation/open_link.dart';
 import 'package:matumizi/src/features/profile/presentation/widgets/menu_title.dart';
+import 'package:matumizi/src/features/review/application/review_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/theme/theme_x.dart';
 
@@ -21,6 +23,12 @@ class AboutScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final language = Localizations.localeOf(context).languageCode;
     final version = ref.watch(appVersionProvider).value;
+    final review = ref.watch(reviewServiceProvider);
+    final canRate =
+        review?.canOpenStoreListing(
+          isIOS: defaultTargetPlatform == TargetPlatform.iOS,
+        ) ??
+        false;
 
     return Scaffold(
       appBar: AppBar(
@@ -63,6 +71,13 @@ class AboutScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                if (canRate)
+                  MenuTile(
+                    icon: Iconsax.star,
+                    iconColor: context.menuIcons.rateApp,
+                    title: l10n.rateApp,
+                    onTap: review!.openStoreListing,
+                  ),
                 MenuTile(
                   icon: Iconsax.code,
                   iconColor: context.menuIcons.licenses,

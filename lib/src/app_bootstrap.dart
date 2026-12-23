@@ -14,6 +14,7 @@ import 'package:matumizi/src/features/subscriptions/application/payment_reminder
 import 'package:matumizi/src/routing/launch_route_handler.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:matumizi/src/utils/startup_timer.dart';
+import 'package:matumizi/src/features/review/application/review_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -43,6 +44,9 @@ class AppBootstrap {
   /// transactions, the home screen widget and the screens opened from a
   /// notification.
   Future<void> startServices(ProviderContainer container) async {
+    // Store reviews are only asked for after a week of use.
+    unawaited(container.read(reviewServiceProvider)?.recordFirstOpen());
+
     final launchRoutes = LaunchRouteHandler(container);
     await launchRoutes.start();
 

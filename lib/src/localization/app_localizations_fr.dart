@@ -2029,6 +2029,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get licenses => 'Licences';
 
   @override
+  String get rateApp => 'Noter l\'app';
+
+  @override
   String appVersion(String version) {
     return 'Version $version';
   }
