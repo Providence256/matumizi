@@ -14,6 +14,7 @@ colour, a font size or a radius themselves: they read the theme.
 | `app_menu_colors.dart` | The icon colour of each Profile and Settings entry. | `context.menuIcons` |
 | `theme_x.dart` | The `context.*` shortcuts above. Import this one file. | — |
 | `app_theme.dart`, `app_text_theme.dart`, `text_field_theme.dart`, `app_elevated_button.dart` | `ThemeData` and the component themes. | `Theme.of(context)` |
+| `picker_theme.dart` | Dialogs and the date and time pickers: card corners, the accent (orange) on what is selected. The `calendar_date_picker2` dialogs take the corners and colour from their call (`borderRadius`, `dialogBackgroundColor`). | `Theme.of(context)` |
 
 To add a token: add the field to the extension (constructor, light and dark
 values, `copyWith`, `lerp`), then use it through `context.*`. A bare
@@ -42,3 +43,5 @@ lightens a colour the user chose so it stays readable in dark mode.
   The pairs still below it are listed there (skipped, with their ratio).
 - `test_regression/`: screenshots of every screen in light and dark, compared
   with a reference set (see the comment at the top of the file).
+  `components_golden_test.dart` does the same for the pickers and dialogs,
+  which the screens don't open.

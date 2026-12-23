@@ -30,6 +30,9 @@ class DatePickerSection extends StatelessWidget {
       config: config,
       value: selectedDate == null ? const [] : [selectedDate!],
       dialogSize: const Size(325, 400),
+      // The package's own dialog: the corners and colour of the others.
+      borderRadius: BorderRadius.circular(context.shapes.card),
+      dialogBackgroundColor: DialogTheme.of(context).backgroundColor,
     );
 
     if (results != null && results.isNotEmpty) {

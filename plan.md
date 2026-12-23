@@ -265,7 +265,7 @@ Résultat : plus aucun `print` ni `debugPrint` dans `lib/`. `flutter analyze` ne
 - [x] Règle de lint `avoid_print` activée explicitement. Aucune règle n'existe pour `debugPrint` : la CI le cherchera (voir 7.3).
 - **Fini quand** : ✅ `grep -rnE "print\(|debugPrint\(" lib` ne trouve rien.
 
-### 1.4 Thème centralisé dans `MaterialApp` — ✅ faite le 4 décembre 2026 (sauf les thèmes de composants, voir plus bas)
+### 1.4 Thème centralisé dans `MaterialApp` — ✅ faite le 4 décembre 2026, thèmes de composants le 23 décembre 2026
 
 Résultat : hors des exceptions, `grep -rnE "Colors\.|Color\(0x|Brightness\.dark|fontSize:" lib/src/features lib/src/common_widgets` ne trouve plus rien (460 occurrences avant). Les 60 captures (30 écrans, clair et sombre) sont identiques au pixel près à celles prises avant. `flutter analyze` ne signale rien et 269 tests passent, plus le nouveau test de contraste.
 
@@ -285,24 +285,15 @@ Résultat : hors des exceptions, `grep -rnE "Colors\.|Color\(0x|Brightness\.dark
 - [x] Accès court : `extension ThemeX on BuildContext` (`context.palette`, `context.shapes`, `context.spacing`, `context.textStyles`, `context.menuIcons`), dans `theme_x.dart`. Avec un `MaterialApp` sans `AppTheme` (les tests de widgets), on obtient les valeurs claires ou sombres par défaut.
 - [x] Extensions enregistrées dans `AppTheme.lightTheme` et `AppTheme.darkTheme`.
 
-**Thèmes de composants** — ⏸️ non faits, à décider
-Les thèmes existants restent (barre d'application, barre de navigation, dialogues, feuilles, sélecteurs de date et d'heure, chips, boutons, séparateurs, interrupteurs, snackbar, `listTile`). En ajouter ou en compléter un change l'apparence des composants qui n'en avaient pas (surtout en clair), et les captures ne couvrent pas les dialogues. À faire avec une validation visuelle, composant par composant :
+**Thèmes de composants** — ✅ faits le 23 décembre 2026 (branche `component-themes`)
+Inventaire de chaque composant de la liste dans l'app, puis captures des sélecteurs et des dialogues avant et après (`test_regression/components_golden_test.dart`, nouveau, puisque les captures d'écrans ne les ouvrent pas). Les 64 captures d'écrans restent identiques au pixel près.
 
-- [ ] `cardTheme`
-- [ ] `chipTheme` (clair)
-- [ ] `iconTheme`
-- [ ] `dialogTheme` (clair)
-- [ ] `bottomSheetTheme` (clair)
-- [ ] `datePickerTheme` (clair)
-- [ ] `timePickerTheme` (l'accent orange, aujourd'hui imposé dans `date_time_card.dart`)
-- [ ] `progressIndicatorTheme`
-- [ ] `snackBarTheme` (clair)
-- [ ] `navigationBarTheme` (`bottomNavigationBarTheme` existe)
-- [ ] `segmentedButtonTheme`
-- [ ] `dividerTheme` (clair)
-- [ ] `outlinedButtonTheme` (clair)
-- [ ] `textButtonTheme`
-- [ ] `iconButtonTheme`
+- [x] Décidé le 23 décembre 2026 : **accent orange** sur tous les sélecteurs de date et d'heure, et **coins à 20** (ceux des cartes) sur tous les dialogues et sélecteurs. Avant : orange pour les transactions et les rappels, violet pour les dettes, objectifs, récurrences et le rappel quotidien ; coins à 10, 20 ou 28 selon le dialogue.
+- [x] `dialogTheme`, `datePickerTheme`, `timePickerTheme` (clair et sombre) : `lib/src/theme/picker_theme.dart`. La surcharge orange de `date_time_card.dart` et l'arrondi écrit dans `custom_dialog.dart` sont retirés. Les dialogues de `calendar_date_picker2` reçoivent les coins et la couleur du thème (en sombre, leur fond était plus noir que celui des autres dialogues).
+- [x] Défaut corrigé au passage : en clair, l'heure sélectionnée du cadran était blanche sur violet pâle (presque illisible), et le cadran et la minute n'avaient pas de fond visible.
+- [x] Pas utiles, car le composant n'est pas utilisé : `cardTheme` (aucune `Card`), `chipTheme` (les chips sont nos `AnimatedChoiceChip`), `snackBarTheme` (les messages passent par toastification), `navigationBarTheme` (l'app utilise `BottomNavigationBar`, déjà thémée), `segmentedButtonTheme`.
+- [x] Pas utiles, car les valeurs par défaut sont déjà les bonnes : `iconTheme`, `bottomSheetTheme` (clair : fond blanc et poignée grise déjà réglés), `progressIndicatorTheme` (violet par défaut ; les anneaux d'objectifs gardent leur couleur), `dividerTheme` (clair : `outlineVariant` est déjà la couleur par défaut, et chaque séparateur choisit la sienne).
+- [x] Laissés dans les widgets, car ce sont des variantes voulues et pas un style commun : `outlinedButtonTheme`, `textButtonTheme`, `iconButtonTheme` (boutons de suppression teintés en rouge, boutons violets teintés, bouton Apple).
 
 **Migration des composants communs**
 
