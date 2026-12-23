@@ -5,10 +5,12 @@ import 'package:matumizi/src/features/authentication/domain/app_user.dart';
 
 /// [AuthRepository] in memory, without Firebase: for the demo mode.
 ///
-/// Starts signed in as [user] (e-mail verified). Signing in again with any
+/// Starts signed in as [user] (e-mail verified), or signed out with
+/// [signedIn] false (integration tests: sign-up). Signing in again with any
 /// e-mail and password, or with Google, gives the same user back.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({AppUser? user}) : _user = user ?? demoUser {
+  FakeAuthRepository({AppUser? user, bool signedIn = true})
+    : _user = signedIn ? user ?? demoUser : null {
     _controller.add(_user);
   }
 

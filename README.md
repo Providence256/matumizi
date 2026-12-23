@@ -92,9 +92,10 @@ the repository. To point the app at another Firebase project, run
 | Translations: regenerate after editing `lib/src/localization/app_*.arb` | `flutter gen-l10n` |
 | Riverpod providers: regenerate `*.g.dart` after editing a `@riverpod` | `dart run build_runner build -d` |
 | Static analysis (must report no issues) | `flutter analyze` |
-| Formatting | `dart format lib test test_regression` |
+| Formatting | `dart format lib test test_regression integration_test` |
 | Tests | `flutter test` |
 | Screen regression check (light and dark captures of every screen) | `flutter test test_regression` |
+| Integration tests: the 6 main journeys on a simulator or phone (about 3 min) | `flutter test integration_test -d <device>` |
 | Logo: redraw the brand images after editing `tool/render_brand.py` (needs Chrome) | `python3 tool/render_brand.py` |
 | App icons (Android, iOS) from `assets/brand` | `dart run flutter_launcher_icons` |
 | Launch screen (light and dark) from `assets/brand` | `dart run flutter_native_splash:create` |

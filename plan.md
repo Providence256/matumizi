@@ -754,12 +754,15 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 
 **Tests d'intégration** (dans `integration_test/`)
 
-- [ ] Inscription.
-- [ ] Ajout d'une transaction.
-- [ ] Création d'un budget.
-- [ ] Virement entre comptes.
-- [ ] Verrouillage par PIN.
-- [ ] Déconnexion puis reconnexion, avec synchronisation.
+Faits le 23 décembre 2026 (`integration_test/app_flows_test.dart`), sur l'app réelle (routeur, écrans, Hive sur disque), avec la connexion et le cloud simulés (`integration_test/support/test_phone.dart` : `FakeAuthRepository`, `FakeServer` partagé entre « téléphones »). Les 6 passent sur un simulateur iPhone 17 Pro Max en 3 min 16 : `flutter test integration_test -d <appareil>`. Pas dans la CI : il faudrait un simulateur sur un Mac de GitHub (lent, et souvent indisponible) ; à lancer avant chaque version.
+
+- [x] Inscription : pages de bienvenue, création du compte, devise, premier compte.
+- [x] Ajout d'une dépense : date, compte, montant, catégorie ; solde et liste à jour.
+- [x] Création d'un budget mensuel sur toutes les dépenses.
+- [x] Virement entre deux comptes : les deux soldes suivent.
+- [x] Verrouillage par PIN : choix du code, délai « Immédiatement », verrouillage en quittant l'app, mauvais code refusé, bon code accepté.
+- [x] Déconnexion, puis connexion sur un **nouveau téléphone** : les données reviennent du cloud, sans repasser par la configuration.
+- [x] Décidé le 23 décembre 2026 : le formulaire de virement garde la date du jour préremplie (`transfer_form_data.dart`), contrairement aux transactions.
 
 ### 7.2 Accessibilité
 

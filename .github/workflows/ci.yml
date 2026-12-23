@@ -50,7 +50,7 @@ jobs:
           fi
 
       - name: Formatting
-        run: dart format --output=none --set-exit-if-changed lib test test_regression
+        run: dart format --output=none --set-exit-if-changed lib test test_regression integration_test
 
       - name: Analysis
         run: flutter analyze
