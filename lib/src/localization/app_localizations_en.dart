@@ -31,7 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save => 'Save';
 
   @override
-  String get saveChanges => 'Save Changes';
+  String get saveChanges => 'Save changes';
 
   @override
   String get next => 'Next';
@@ -52,7 +52,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apply => 'Apply';
 
   @override
-  String get seeAll => 'See All';
+  String get seeAll => 'See all';
 
   @override
   String get today => 'Today';
@@ -88,7 +88,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get income => 'Income';
 
   @override
-  String get incomes => 'Incomes';
+  String get incomes => 'Income';
 
   @override
   String get expenses => 'Expenses';
@@ -106,10 +106,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectDate => 'Select date';
 
   @override
-  String get selectAccount => 'Select Account';
+  String get selectAccount => 'Select account';
 
   @override
-  String get selectCategory => 'Select Category';
+  String get selectCategory => 'Select category';
 
   @override
   String get addNoteHint => 'Add a note…';
@@ -142,7 +142,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transfersTitle => 'Transfers';
 
   @override
-  String get logout => 'Logout';
+  String get logout => 'Log out';
 
   @override
   String get errorGeneric => 'Something went wrong. Please try again.';
@@ -271,7 +271,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorGeneric => 'Authentication failed. Please try again.';
 
   @override
-  String get signIn => 'Sign In';
+  String get signIn => 'Sign in';
 
   @override
   String get createAccount => 'Create account';
@@ -310,14 +310,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueWithApple => 'Continue with Apple';
 
   @override
-  String get onboardingTitle1 => 'Track Your Expenses';
+  String get onboardingTitle1 => 'Track your expenses';
 
   @override
   String get onboardingText1 =>
       'Keep track of your spending and stay on budget with ease';
 
   @override
-  String get onboardingTitle2 => 'Set Your Budget';
+  String get onboardingTitle2 => 'Set your budget';
 
   @override
   String get onboardingText2 =>
@@ -330,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseDefaultCurrency => 'Choose your default currency';
 
   @override
-  String get mainAccount => 'Main Account';
+  String get mainAccount => 'Main account';
 
   @override
   String get enterMainBalance => 'Enter main account balance';
@@ -340,13 +340,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can add more accounts in the Accounts section';
 
   @override
-  String get totalBalance => 'Total Balance';
+  String get totalBalance => 'Total balance';
 
   @override
-  String get noTransactionYet => 'No transaction yet. Tap \'+\' to add one';
+  String get noTransactionYet => 'No transactions yet. Tap + to add one';
 
   @override
-  String get deleteTransaction => 'Delete Transaction';
+  String get deleteTransaction => 'Delete transaction';
 
   @override
   String get deleteTransactionMessage =>
@@ -362,13 +362,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transactionSaved => 'Transaction saved';
 
   @override
-  String get editTransaction => 'Edit Transaction';
+  String get editTransaction => 'Edit transaction';
 
   @override
-  String get addTransaction => 'Add Transaction';
+  String get addTransaction => 'Add transaction';
 
   @override
-  String get saveTransaction => 'Save Transaction';
+  String get saveTransaction => 'Save transaction';
 
   @override
   String get transactionType => 'Transaction type';
@@ -380,10 +380,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeIncome => 'Income';
 
   @override
-  String get commentOptional => 'Comment (Optional)';
+  String get commentOptional => 'Comment (optional)';
 
   @override
-  String get attachmentsOptional => 'Attachments (Optional)';
+  String get attachmentsOptional => 'Attachments (optional)';
 
   @override
   String get camera => 'Camera';
@@ -440,10 +440,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTransactionsYet => 'No transactions yet';
 
   @override
-  String get overviewTotalIncome => 'Total Income';
+  String get overviewTotalIncome => 'Total income';
 
   @override
-  String get overviewTotalExpenses => 'Total Expenses';
+  String get overviewTotalExpenses => 'Total expenses';
 
   @override
   String get statistics => 'Statistics';
@@ -504,19 +504,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodInYear => 'this year';
 
   @override
-  String get newBudget => 'New Budget';
+  String get newBudget => 'New budget';
 
   @override
-  String get editBudget => 'Edit Budget';
+  String get editBudget => 'Edit budget';
 
   @override
-  String get createBudget => 'Create Budget';
+  String get createBudget => 'Create budget';
 
   @override
   String get createABudget => 'Create a budget';
 
   @override
-  String get deleteBudget => 'Delete Budget';
+  String get deleteBudget => 'Delete budget';
 
   @override
   String deleteBudgetMessage(String name) {
@@ -665,9 +665,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get builtIn => 'Built-in';
-
-  @override
   String get yourReminders => 'Your reminders';
 
   @override
@@ -705,22 +702,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminds you to record your expenses when you forget';
 
   @override
-  String get accountUpdated => 'Account updated successfully';
+  String get accountUpdated => 'Account updated';
 
   @override
-  String get accountAdded => 'Account added successfully';
+  String get accountAdded => 'Account added';
 
   @override
   String get editAccount => 'Edit account';
 
   @override
-  String get addNewAccount => 'Add new account';
+  String get addNewAccount => 'New account';
 
   @override
-  String get addAccount => 'Add Account';
+  String get addAccount => 'Add account';
 
   @override
-  String get deleteAccount => 'Delete Account';
+  String get deleteAccount => 'Delete account';
 
   @override
   String deleteAccountMessage(String name) {
@@ -731,13 +728,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountName => 'Account name';
 
   @override
-  String get accountColor => 'Account Color';
+  String get accountColor => 'Account color';
 
   @override
-  String get accountIcon => 'Account Icon';
+  String get accountIcon => 'Account icon';
 
   @override
-  String get myAccounts => 'My Accounts';
+  String get myAccounts => 'My accounts';
 
   @override
   String get noAccountsYet => 'No accounts yet';
@@ -747,22 +744,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create your first account to start tracking';
 
   @override
-  String get transferHistory => 'Transfer History';
+  String get transferHistory => 'Transfer history';
 
   @override
-  String get newTransfer => 'New Transfer';
+  String get newTransfer => 'New transfer';
 
   @override
-  String get editTransfer => 'Edit Transfer';
+  String get editTransfer => 'Edit transfer';
 
   @override
-  String get addTransfer => 'Add Transfer';
+  String get addTransfer => 'Add transfer';
 
   @override
-  String get transferAdded => 'Transfer added successfully';
+  String get transferAdded => 'Transfer added';
 
   @override
-  String get transferUpdated => 'Transfer updated successfully';
+  String get transferUpdated => 'Transfer updated';
 
   @override
   String get transferFrom => 'Transfer from';
@@ -771,13 +768,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferTo => 'Transfer to';
 
   @override
-  String get noTransfersYet => 'No Transfers Yet';
+  String get noTransfersYet => 'No transfers yet';
 
   @override
   String get noTransfersSubtitle => 'You have not made any transfers yet.';
 
   @override
-  String get deleteTransfer => 'Delete Transfer';
+  String get deleteTransfer => 'Delete transfer';
 
   @override
   String get deleteTransferMessage =>
@@ -793,33 +790,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get received => 'Received';
 
   @override
-  String get categoryAdded => 'Category added successfully';
+  String get categoryAdded => 'Category added';
 
   @override
-  String get categoryUpdated => 'Category updated successfully';
+  String get categoryUpdated => 'Category updated';
 
   @override
-  String get editCategory => 'Edit Category';
+  String get editCategory => 'Edit category';
 
   @override
-  String get createCategory => 'Create Category';
+  String get createCategory => 'Create category';
 
   @override
-  String get deleteCategory => 'Delete Category';
+  String get deleteCategory => 'Delete category';
 
   @override
   String deleteCategoryMessage(String name) {
-    return 'Are you sure you want to delete $name?';
+    return 'Delete $name?';
   }
 
   @override
   String get categoryName => 'Category name';
 
   @override
-  String get categoryIcon => 'Category Icon';
+  String get categoryIcon => 'Category icon';
 
   @override
-  String get categoryColor => 'Category Color';
+  String get categoryColor => 'Category color';
 
   @override
   String get searchCategories => 'Search for categories';
@@ -828,22 +825,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCategoriesMatch => 'No category matches your search';
 
   @override
-  String get selectCategoryColor => 'Select Category Color';
+  String get selectCategoryColor => 'Select category color';
 
   @override
-  String get selectIcon => 'Select Icon';
+  String get selectIcon => 'Select icon';
 
   @override
-  String get currencyDefault => 'Default Currency';
+  String get currencyDefault => 'Default currency';
 
   @override
-  String get currencyTransaction => 'Transaction Currency';
+  String get currencyTransaction => 'Transaction currency';
 
   @override
-  String get currencyAccount => 'Account Currency';
+  String get currencyAccount => 'Account currency';
 
   @override
-  String get currencyBudget => 'Budget Currency';
+  String get currencyBudget => 'Budget currency';
 
   @override
   String get selectDefaultCurrency => 'Select default currency';
@@ -855,16 +852,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noCurrenciesFound => 'No currencies found';
 
   @override
-  String get reminderAdded => 'Reminder added successfully';
+  String get reminderAdded => 'Reminder added';
 
   @override
-  String get reminderUpdated => 'Reminder updated successfully';
+  String get reminderUpdated => 'Reminder updated';
 
   @override
-  String get newReminder => 'New Reminder';
+  String get newReminder => 'New reminder';
 
   @override
-  String get editReminder => 'Edit Reminder';
+  String get editReminder => 'Edit reminder';
 
   @override
   String get reminderName => 'Reminder name';
@@ -876,14 +873,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderFrequency => 'Reminder frequency';
 
   @override
-  String get dateAndTime => 'Date & Time';
+  String get dateAndTime => 'Date & time';
 
   @override
   String get noRemindersYet => 'No reminders yet';
 
   @override
   String get noRemindersSubtitle =>
-      'Tap \"New Reminder\" to create your first expense reminder';
+      'Tap \"New reminder\" to create your first expense reminder';
 
   @override
   String get reminderExpired => 'Reminder expired';
@@ -911,7 +908,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get frequencyMonthly => 'Monthly';
 
   @override
-  String get errorReminderNameRequired => 'The reminder name is required';
+  String get errorReminderNameRequired => 'Please give the reminder a name';
 
   @override
   String get fullName => 'Full name';
@@ -1156,9 +1153,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get otherCategories => 'Other';
-
-  @override
   String keptShare(String percent) {
     return 'You kept $percent of your income';
   }
@@ -1252,7 +1246,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalSaved => 'Goal saved';
 
   @override
-  String get currencyGoal => 'Goal Currency';
+  String get currencyGoal => 'Goal currency';
 
   @override
   String get errorWithdrawTooMuch =>
@@ -1388,16 +1382,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noDebtsSubtitle =>
       'Note money lent or borrowed, then record repayments as they come.';
-
-  @override
-  String debtsToReceive(String amounts) {
-    return 'Still to receive: $amounts';
-  }
-
-  @override
-  String debtsToPay(String amounts) {
-    return 'Still to pay back: $amounts';
-  }
 
   @override
   String debtOwesYou(String person) {
@@ -1641,9 +1625,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickTransfer => 'Transfer';
 
   @override
-  String get glanceTitle => 'At a glance';
-
-  @override
   String get glanceNextCharge => 'Next charge';
 
   @override
@@ -1682,7 +1663,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutTitle => 'Log out';
 
   @override
-  String get logoutConfirm => 'Are you sure you want to logout?';
+  String get logoutConfirm => 'Are you sure you want to log out?';
 
   @override
   String get appearance => 'Appearance';
@@ -1731,7 +1712,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryCoffee => 'Coffee';
 
   @override
-  String get categorySoftDrink => 'Soft Drink';
+  String get categorySoftDrink => 'Soft drink';
 
   @override
   String get categoryTransport => 'Transport';
@@ -1740,10 +1721,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryBike => 'Bike';
 
   @override
-  String get categoryBeautyNails => 'Beauty & Nails';
+  String get categoryBeautyNails => 'Beauty & nails';
 
   @override
-  String get categoryBeautySalon => 'Beauty Salon';
+  String get categoryBeautySalon => 'Beauty salon';
 
   @override
   String get categoryHealthcare => 'Healthcare';
@@ -1770,16 +1751,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryKitchen => 'Kitchen';
 
   @override
-  String get categoryCakeSweets => 'Cake & Sweets';
+  String get categoryCakeSweets => 'Cake & sweets';
 
   @override
-  String get categoryWaterBill => 'Water Bill';
+  String get categoryWaterBill => 'Water bill';
 
   @override
-  String get categoryPhoneBill => 'Phone Bill';
+  String get categoryPhoneBill => 'Phone bill';
 
   @override
-  String get categoryHouseRent => 'House Rent';
+  String get categoryHouseRent => 'House rent';
 
   @override
   String get categoryFreelancing => 'Freelancing';

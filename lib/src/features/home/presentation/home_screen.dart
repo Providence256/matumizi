@@ -20,7 +20,7 @@ class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   /// The latest transactions of the current month shown on Home; the full,
-  /// searchable list is behind "See All".
+  /// searchable list is behind "See all".
   static const _recentCount = 5;
 
   static List<Transaction> _recentOfThisMonth(List<Transaction> all) {

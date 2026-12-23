@@ -166,25 +166,25 @@ void main() {
     await tapText(tester, 'Expense');
     // Nothing chosen for the user: they pick the date and the account.
     expect(find.text('Select date'), findsOneWidget);
-    expect(find.text('Select Account'), findsOneWidget);
+    expect(find.text('Select account'), findsOneWidget);
     await tapText(tester, 'Select date');
     await tester.tap(find.text('${now.day}').last);
     await settle(tester);
     await tapText(tester, 'OK');
-    await tapText(tester, 'Select Account');
+    await tapText(tester, 'Select account');
     await tapText(tester, 'Compte courant');
 
     await tester.enterText(find.byType(TextField).first, '12.50');
     await settle(tester);
-    await tapText(tester, 'Select Category');
+    await tapText(tester, 'Select category');
     await tester.enterText(find.byType(TextField).last, 'cour');
     await settle(tester);
     await tapText(tester, 'Courses');
-    await tapText(tester, 'Save Transaction');
+    await tapText(tester, 'Save transaction');
     await settle(tester, const Duration(seconds: 2));
     await shot('expense_saved');
 
-    expect(find.text('Add Transaction'), findsNothing);
+    expect(find.text('Add transaction'), findsNothing);
     expect(find.text('- € 12.50'), findsOneWidget);
     await finish(tester);
   });
@@ -204,14 +204,14 @@ void main() {
 
     await tester.enterText(find.byType(TextField).first, '70');
     await settle(tester);
-    await tapText(tester, 'Save Changes');
+    await tapText(tester, 'Save changes');
     // Still the edited transaction while saving (the router used to
     // rebuild the page without it: "saved" instead of "updated").
     expect(find.text('Transaction updated'), findsOneWidget);
     await settle(tester, const Duration(seconds: 2));
     expect(find.text('- € 70.00'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Delete Transaction'));
+    await tester.tap(find.byTooltip('Delete transaction'));
     await settle(tester);
     await tapText(tester, 'Delete');
     await settle(tester, const Duration(seconds: 2));
@@ -225,17 +225,17 @@ void main() {
   ) async {
     await startApp(tester);
     await tapText(tester, 'Transfer');
-    await tapText(tester, 'Select Account');
+    await tapText(tester, 'Select account');
     await tapText(tester, 'Compte courant');
-    await tapText(tester, 'Select Account');
+    await tapText(tester, 'Select account');
     await tapText(tester, 'Épargne');
     await tester.enterText(find.byType(TextField).first, '100');
     await settle(tester);
     // Converted at the day's rate (1 EUR = 1.08 USD in this tour).
     expect(find.text('108.00'), findsOneWidget);
-    await tapText(tester, 'Add Transfer');
+    await tapText(tester, 'Add transfer');
     await settle(tester, const Duration(seconds: 2));
-    expect(find.text('New Transfer'), findsNothing);
+    expect(find.text('New transfer'), findsNothing);
 
     await tapTab(tester, 'Profile');
     await tapText(tester, 'Accounts');
@@ -297,7 +297,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'Loisirs');
     await tester.enterText(find.byType(TextField).at(1), '150');
     await settle(tester);
-    await tapText(tester, 'Create Budget');
+    await tapText(tester, 'Create budget');
     await settle(tester, const Duration(seconds: 2));
     expect(find.text('Loisirs'), findsOneWidget);
 
@@ -319,7 +319,7 @@ void main() {
     await startApp(tester);
     await tapTab(tester, 'Profile');
     await tapText(tester, 'Reminders');
-    await tapText(tester, 'New Reminder');
+    await tapText(tester, 'New reminder');
     await tester.enterText(find.byType(TextField).first, 'Payer le loyer');
     await settle(tester);
     await tapText(tester, 'Select a date');
@@ -330,7 +330,7 @@ void main() {
     await settle(tester, const Duration(seconds: 2));
     await shot('reminder_saved');
 
-    expect(find.text('New Reminder'), findsOneWidget); // The list's button.
+    expect(find.text('New reminder'), findsOneWidget); // The list's button.
     final names = find
         .textContaining('Payer')
         .evaluate()
@@ -350,14 +350,14 @@ void main() {
     await tapText(tester, 'Courses');
     await settle(tester, const Duration(seconds: 2));
     // The category's own screen, not a crash on a missing route.
-    expect(find.byTooltip('Delete Category'), findsOneWidget);
+    expect(find.byTooltip('Delete category'), findsOneWidget);
     await goBack(tester);
 
     await tapText(tester, 'Create');
     await settle(tester, const Duration(seconds: 2));
     await tester.enterText(find.byType(TextField).first, 'Cadeaux');
     await settle(tester);
-    await tapText(tester, 'Create Category');
+    await tapText(tester, 'Create category');
     await settle(tester, const Duration(seconds: 2));
     expect(find.text('Cadeaux'), findsOneWidget);
     await finish(tester);
@@ -365,7 +365,7 @@ void main() {
 
   testWidgets('search ignores accents', (tester) async {
     await startApp(tester);
-    await tapText(tester, 'See All');
+    await tapText(tester, 'See all');
     await tester.enterText(find.byType(TextField).first, 'marche');
     await settle(tester);
     expect(find.textContaining('Marché'), findsOneWidget);

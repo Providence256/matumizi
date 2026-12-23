@@ -129,7 +129,7 @@ void main() {
     final repository = FakeAuthRepository();
     await tester.pumpWidget(app(repository));
 
-    await fillAndSubmit(tester, 'Sign In');
+    await fillAndSubmit(tester, 'Sign in');
 
     expect(repository.calls, ['signIn me@mail.com']);
   });
@@ -172,7 +172,7 @@ void main() {
     );
     await tester.pumpWidget(app(repository));
 
-    await fillAndSubmit(tester, 'Sign In');
+    await fillAndSubmit(tester, 'Sign in');
 
     expect(find.text('Incorrect email or password.'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));

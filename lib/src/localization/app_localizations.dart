@@ -143,7 +143,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveChanges.
   ///
   /// In en, this message translates to:
-  /// **'Save Changes'**
+  /// **'Save changes'**
   String get saveChanges;
 
   /// No description provided for @next.
@@ -185,7 +185,7 @@ abstract class AppLocalizations {
   /// No description provided for @seeAll.
   ///
   /// In en, this message translates to:
-  /// **'See All'**
+  /// **'See all'**
   String get seeAll;
 
   /// No description provided for @today.
@@ -257,7 +257,7 @@ abstract class AppLocalizations {
   /// No description provided for @incomes.
   ///
   /// In en, this message translates to:
-  /// **'Incomes'**
+  /// **'Income'**
   String get incomes;
 
   /// No description provided for @expenses.
@@ -293,13 +293,13 @@ abstract class AppLocalizations {
   /// No description provided for @selectAccount.
   ///
   /// In en, this message translates to:
-  /// **'Select Account'**
+  /// **'Select account'**
   String get selectAccount;
 
   /// No description provided for @selectCategory.
   ///
   /// In en, this message translates to:
-  /// **'Select Category'**
+  /// **'Select category'**
   String get selectCategory;
 
   /// No description provided for @addNoteHint.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
-  /// **'Logout'**
+  /// **'Log out'**
   String get logout;
 
   /// No description provided for @errorGeneric.
@@ -581,7 +581,7 @@ abstract class AppLocalizations {
   /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
-  /// **'Sign In'**
+  /// **'Sign in'**
   String get signIn;
 
   /// No description provided for @createAccount.
@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle1.
   ///
   /// In en, this message translates to:
-  /// **'Track Your Expenses'**
+  /// **'Track your expenses'**
   String get onboardingTitle1;
 
   /// No description provided for @onboardingText1.
@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Set Your Budget'**
+  /// **'Set your budget'**
   String get onboardingTitle2;
 
   /// No description provided for @onboardingText2.
@@ -695,7 +695,7 @@ abstract class AppLocalizations {
   /// No description provided for @mainAccount.
   ///
   /// In en, this message translates to:
-  /// **'Main Account'**
+  /// **'Main account'**
   String get mainAccount;
 
   /// No description provided for @enterMainBalance.
@@ -713,19 +713,19 @@ abstract class AppLocalizations {
   /// No description provided for @totalBalance.
   ///
   /// In en, this message translates to:
-  /// **'Total Balance'**
+  /// **'Total balance'**
   String get totalBalance;
 
   /// No description provided for @noTransactionYet.
   ///
   /// In en, this message translates to:
-  /// **'No transaction yet. Tap \'+\' to add one'**
+  /// **'No transactions yet. Tap + to add one'**
   String get noTransactionYet;
 
   /// No description provided for @deleteTransaction.
   ///
   /// In en, this message translates to:
-  /// **'Delete Transaction'**
+  /// **'Delete transaction'**
   String get deleteTransaction;
 
   /// No description provided for @deleteTransactionMessage.
@@ -755,19 +755,19 @@ abstract class AppLocalizations {
   /// No description provided for @editTransaction.
   ///
   /// In en, this message translates to:
-  /// **'Edit Transaction'**
+  /// **'Edit transaction'**
   String get editTransaction;
 
   /// No description provided for @addTransaction.
   ///
   /// In en, this message translates to:
-  /// **'Add Transaction'**
+  /// **'Add transaction'**
   String get addTransaction;
 
   /// No description provided for @saveTransaction.
   ///
   /// In en, this message translates to:
-  /// **'Save Transaction'**
+  /// **'Save transaction'**
   String get saveTransaction;
 
   /// No description provided for @transactionType.
@@ -791,13 +791,13 @@ abstract class AppLocalizations {
   /// No description provided for @commentOptional.
   ///
   /// In en, this message translates to:
-  /// **'Comment (Optional)'**
+  /// **'Comment (optional)'**
   String get commentOptional;
 
   /// No description provided for @attachmentsOptional.
   ///
   /// In en, this message translates to:
-  /// **'Attachments (Optional)'**
+  /// **'Attachments (optional)'**
   String get attachmentsOptional;
 
   /// No description provided for @camera.
@@ -911,13 +911,13 @@ abstract class AppLocalizations {
   /// No description provided for @overviewTotalIncome.
   ///
   /// In en, this message translates to:
-  /// **'Total Income'**
+  /// **'Total income'**
   String get overviewTotalIncome;
 
   /// No description provided for @overviewTotalExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Total Expenses'**
+  /// **'Total expenses'**
   String get overviewTotalExpenses;
 
   /// No description provided for @statistics.
@@ -1019,19 +1019,19 @@ abstract class AppLocalizations {
   /// No description provided for @newBudget.
   ///
   /// In en, this message translates to:
-  /// **'New Budget'**
+  /// **'New budget'**
   String get newBudget;
 
   /// No description provided for @editBudget.
   ///
   /// In en, this message translates to:
-  /// **'Edit Budget'**
+  /// **'Edit budget'**
   String get editBudget;
 
   /// No description provided for @createBudget.
   ///
   /// In en, this message translates to:
-  /// **'Create Budget'**
+  /// **'Create budget'**
   String get createBudget;
 
   /// No description provided for @createABudget.
@@ -1043,7 +1043,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteBudget.
   ///
   /// In en, this message translates to:
-  /// **'Delete Budget'**
+  /// **'Delete budget'**
   String get deleteBudget;
 
   /// No description provided for @deleteBudgetMessage.
@@ -1226,12 +1226,6 @@ abstract class AppLocalizations {
   /// **'Every day at {time}, if nothing was recorded'**
   String dailyReminderCardSubtitle(String time);
 
-  /// No description provided for @builtIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Built-in'**
-  String get builtIn;
-
   /// No description provided for @yourReminders.
   ///
   /// In en, this message translates to:
@@ -1301,13 +1295,13 @@ abstract class AppLocalizations {
   /// No description provided for @accountUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Account updated successfully'**
+  /// **'Account updated'**
   String get accountUpdated;
 
   /// No description provided for @accountAdded.
   ///
   /// In en, this message translates to:
-  /// **'Account added successfully'**
+  /// **'Account added'**
   String get accountAdded;
 
   /// No description provided for @editAccount.
@@ -1319,19 +1313,19 @@ abstract class AppLocalizations {
   /// No description provided for @addNewAccount.
   ///
   /// In en, this message translates to:
-  /// **'Add new account'**
+  /// **'New account'**
   String get addNewAccount;
 
   /// No description provided for @addAccount.
   ///
   /// In en, this message translates to:
-  /// **'Add Account'**
+  /// **'Add account'**
   String get addAccount;
 
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:
-  /// **'Delete Account'**
+  /// **'Delete account'**
   String get deleteAccount;
 
   /// No description provided for @deleteAccountMessage.
@@ -1349,19 +1343,19 @@ abstract class AppLocalizations {
   /// No description provided for @accountColor.
   ///
   /// In en, this message translates to:
-  /// **'Account Color'**
+  /// **'Account color'**
   String get accountColor;
 
   /// No description provided for @accountIcon.
   ///
   /// In en, this message translates to:
-  /// **'Account Icon'**
+  /// **'Account icon'**
   String get accountIcon;
 
   /// No description provided for @myAccounts.
   ///
   /// In en, this message translates to:
-  /// **'My Accounts'**
+  /// **'My accounts'**
   String get myAccounts;
 
   /// No description provided for @noAccountsYet.
@@ -1379,37 +1373,37 @@ abstract class AppLocalizations {
   /// No description provided for @transferHistory.
   ///
   /// In en, this message translates to:
-  /// **'Transfer History'**
+  /// **'Transfer history'**
   String get transferHistory;
 
   /// No description provided for @newTransfer.
   ///
   /// In en, this message translates to:
-  /// **'New Transfer'**
+  /// **'New transfer'**
   String get newTransfer;
 
   /// No description provided for @editTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Edit Transfer'**
+  /// **'Edit transfer'**
   String get editTransfer;
 
   /// No description provided for @addTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Add Transfer'**
+  /// **'Add transfer'**
   String get addTransfer;
 
   /// No description provided for @transferAdded.
   ///
   /// In en, this message translates to:
-  /// **'Transfer added successfully'**
+  /// **'Transfer added'**
   String get transferAdded;
 
   /// No description provided for @transferUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Transfer updated successfully'**
+  /// **'Transfer updated'**
   String get transferUpdated;
 
   /// No description provided for @transferFrom.
@@ -1427,7 +1421,7 @@ abstract class AppLocalizations {
   /// No description provided for @noTransfersYet.
   ///
   /// In en, this message translates to:
-  /// **'No Transfers Yet'**
+  /// **'No transfers yet'**
   String get noTransfersYet;
 
   /// No description provided for @noTransfersSubtitle.
@@ -1439,7 +1433,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Delete Transfer'**
+  /// **'Delete transfer'**
   String get deleteTransfer;
 
   /// No description provided for @deleteTransferMessage.
@@ -1469,37 +1463,37 @@ abstract class AppLocalizations {
   /// No description provided for @categoryAdded.
   ///
   /// In en, this message translates to:
-  /// **'Category added successfully'**
+  /// **'Category added'**
   String get categoryAdded;
 
   /// No description provided for @categoryUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Category updated successfully'**
+  /// **'Category updated'**
   String get categoryUpdated;
 
   /// No description provided for @editCategory.
   ///
   /// In en, this message translates to:
-  /// **'Edit Category'**
+  /// **'Edit category'**
   String get editCategory;
 
   /// No description provided for @createCategory.
   ///
   /// In en, this message translates to:
-  /// **'Create Category'**
+  /// **'Create category'**
   String get createCategory;
 
   /// No description provided for @deleteCategory.
   ///
   /// In en, this message translates to:
-  /// **'Delete Category'**
+  /// **'Delete category'**
   String get deleteCategory;
 
   /// No description provided for @deleteCategoryMessage.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete {name}?'**
+  /// **'Delete {name}?'**
   String deleteCategoryMessage(String name);
 
   /// No description provided for @categoryName.
@@ -1511,13 +1505,13 @@ abstract class AppLocalizations {
   /// No description provided for @categoryIcon.
   ///
   /// In en, this message translates to:
-  /// **'Category Icon'**
+  /// **'Category icon'**
   String get categoryIcon;
 
   /// No description provided for @categoryColor.
   ///
   /// In en, this message translates to:
-  /// **'Category Color'**
+  /// **'Category color'**
   String get categoryColor;
 
   /// No description provided for @searchCategories.
@@ -1535,37 +1529,37 @@ abstract class AppLocalizations {
   /// No description provided for @selectCategoryColor.
   ///
   /// In en, this message translates to:
-  /// **'Select Category Color'**
+  /// **'Select category color'**
   String get selectCategoryColor;
 
   /// No description provided for @selectIcon.
   ///
   /// In en, this message translates to:
-  /// **'Select Icon'**
+  /// **'Select icon'**
   String get selectIcon;
 
   /// No description provided for @currencyDefault.
   ///
   /// In en, this message translates to:
-  /// **'Default Currency'**
+  /// **'Default currency'**
   String get currencyDefault;
 
   /// No description provided for @currencyTransaction.
   ///
   /// In en, this message translates to:
-  /// **'Transaction Currency'**
+  /// **'Transaction currency'**
   String get currencyTransaction;
 
   /// No description provided for @currencyAccount.
   ///
   /// In en, this message translates to:
-  /// **'Account Currency'**
+  /// **'Account currency'**
   String get currencyAccount;
 
   /// No description provided for @currencyBudget.
   ///
   /// In en, this message translates to:
-  /// **'Budget Currency'**
+  /// **'Budget currency'**
   String get currencyBudget;
 
   /// No description provided for @selectDefaultCurrency.
@@ -1589,25 +1583,25 @@ abstract class AppLocalizations {
   /// No description provided for @reminderAdded.
   ///
   /// In en, this message translates to:
-  /// **'Reminder added successfully'**
+  /// **'Reminder added'**
   String get reminderAdded;
 
   /// No description provided for @reminderUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Reminder updated successfully'**
+  /// **'Reminder updated'**
   String get reminderUpdated;
 
   /// No description provided for @newReminder.
   ///
   /// In en, this message translates to:
-  /// **'New Reminder'**
+  /// **'New reminder'**
   String get newReminder;
 
   /// No description provided for @editReminder.
   ///
   /// In en, this message translates to:
-  /// **'Edit Reminder'**
+  /// **'Edit reminder'**
   String get editReminder;
 
   /// No description provided for @reminderName.
@@ -1631,7 +1625,7 @@ abstract class AppLocalizations {
   /// No description provided for @dateAndTime.
   ///
   /// In en, this message translates to:
-  /// **'Date & Time'**
+  /// **'Date & time'**
   String get dateAndTime;
 
   /// No description provided for @noRemindersYet.
@@ -1643,7 +1637,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRemindersSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap \"New Reminder\" to create your first expense reminder'**
+  /// **'Tap \"New reminder\" to create your first expense reminder'**
   String get noRemindersSubtitle;
 
   /// No description provided for @reminderExpired.
@@ -1697,7 +1691,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorReminderNameRequired.
   ///
   /// In en, this message translates to:
-  /// **'The reminder name is required'**
+  /// **'Please give the reminder a name'**
   String get errorReminderNameRequired;
 
   /// No description provided for @fullName.
@@ -2078,12 +2072,6 @@ abstract class AppLocalizations {
   /// **'Average spending: {amount}/month'**
   String averageSpending(String amount);
 
-  /// No description provided for @otherCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get otherCategories;
-
   /// No description provided for @keptShare.
   ///
   /// In en, this message translates to:
@@ -2249,7 +2237,7 @@ abstract class AppLocalizations {
   /// No description provided for @currencyGoal.
   ///
   /// In en, this message translates to:
-  /// **'Goal Currency'**
+  /// **'Goal currency'**
   String get currencyGoal;
 
   /// No description provided for @errorWithdrawTooMuch.
@@ -2491,18 +2479,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note money lent or borrowed, then record repayments as they come.'**
   String get noDebtsSubtitle;
-
-  /// No description provided for @debtsToReceive.
-  ///
-  /// In en, this message translates to:
-  /// **'Still to receive: {amounts}'**
-  String debtsToReceive(String amounts);
-
-  /// No description provided for @debtsToPay.
-  ///
-  /// In en, this message translates to:
-  /// **'Still to pay back: {amounts}'**
-  String debtsToPay(String amounts);
 
   /// No description provided for @debtOwesYou.
   ///
@@ -2858,12 +2834,6 @@ abstract class AppLocalizations {
   /// **'Transfer'**
   String get quickTransfer;
 
-  /// No description provided for @glanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'At a glance'**
-  String get glanceTitle;
-
   /// No description provided for @glanceNextCharge.
   ///
   /// In en, this message translates to:
@@ -2921,7 +2891,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoutConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to logout?'**
+  /// **'Are you sure you want to log out?'**
   String get logoutConfirm;
 
   /// No description provided for @appearance.
@@ -3017,7 +2987,7 @@ abstract class AppLocalizations {
   /// No description provided for @categorySoftDrink.
   ///
   /// In en, this message translates to:
-  /// **'Soft Drink'**
+  /// **'Soft drink'**
   String get categorySoftDrink;
 
   /// No description provided for @categoryTransport.
@@ -3035,13 +3005,13 @@ abstract class AppLocalizations {
   /// No description provided for @categoryBeautyNails.
   ///
   /// In en, this message translates to:
-  /// **'Beauty & Nails'**
+  /// **'Beauty & nails'**
   String get categoryBeautyNails;
 
   /// No description provided for @categoryBeautySalon.
   ///
   /// In en, this message translates to:
-  /// **'Beauty Salon'**
+  /// **'Beauty salon'**
   String get categoryBeautySalon;
 
   /// No description provided for @categoryHealthcare.
@@ -3095,25 +3065,25 @@ abstract class AppLocalizations {
   /// No description provided for @categoryCakeSweets.
   ///
   /// In en, this message translates to:
-  /// **'Cake & Sweets'**
+  /// **'Cake & sweets'**
   String get categoryCakeSweets;
 
   /// No description provided for @categoryWaterBill.
   ///
   /// In en, this message translates to:
-  /// **'Water Bill'**
+  /// **'Water bill'**
   String get categoryWaterBill;
 
   /// No description provided for @categoryPhoneBill.
   ///
   /// In en, this message translates to:
-  /// **'Phone Bill'**
+  /// **'Phone bill'**
   String get categoryPhoneBill;
 
   /// No description provided for @categoryHouseRent.
   ///
   /// In en, this message translates to:
-  /// **'House Rent'**
+  /// **'House rent'**
   String get categoryHouseRent;
 
   /// No description provided for @categoryFreelancing.
