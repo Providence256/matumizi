@@ -1,8 +1,8 @@
 # Fiches des stores : réponses aux questionnaires
 
-Réponses préparées le 19 décembre 2026 et mises à jour le 22 décembre (Crashlytics), d'après ce que l'app envoie vraiment (code de la version 1.0.0). Elles doivent rester d'accord avec la politique de confidentialité (`website/_pages/confidentialite.md`).
+Réponses préparées le 19 décembre 2026 et mises à jour le 22 décembre (Crashlytics) et le 23 décembre (photos de reçus dans Storage), d'après ce que l'app envoie vraiment (code de la version 1.0.0). Elles doivent rester d'accord avec la politique de confidentialité (`website/_pages/confidentialite.md`).
 
-**À mettre à jour** dès qu'un de ces points change : Analytics (phase 6, P2), photos de reçus dans Firebase Storage (4.3), connexion Apple (3.1).
+**À mettre à jour** dès qu'un de ces points change : Analytics (phase 6, P2), connexion Apple (3.1).
 
 ## Ce que l'app envoie hors du téléphone
 
@@ -10,11 +10,12 @@ Réponses préparées le 19 décembre 2026 et mises à jour le 22 décembre (Cra
 | :--- | :--- | :--- |
 | E-mail, nom affiché, identifiant du compte (uid Firebase, identifiant Google) | Firebase Authentication | Compte |
 | Comptes, transactions (montant, date, note), budgets, objectifs, dettes, rappels, réglages | Cloud Firestore (`users/<uid>/…`) | Synchronisation |
+| Photos de reçus jointes aux transactions (réduites à 1600 px) | Cloud Storage for Firebase (`users/<uid>/attachments/…`) | Synchronisation |
 | Attestation de l'appareil (Play Integrity, App Attest) | Firebase App Check | Sécurité |
 | Rapports de plantage : trace de l'erreur (e-mails effacés), modèle et système du téléphone, version, écran ouvert et précédents (modèle d'adresse, sans identifiant), identifiant d'installation Crashlytics, uid du compte | Firebase Crashlytics | Corriger les plantages (désactivé en debug) |
 | Code d'une devise | open.er-api.com | Taux de change (aucune donnée personnelle) |
 
-Ce qui reste sur le téléphone et **n'est pas une collecte** au sens des stores : photos de reçus, photo de profil, code PIN, empreinte ou visage, notifications de rappel, fichier CSV exporté (c'est l'utilisateur qui le partage).
+Ce qui reste sur le téléphone et **n'est pas une collecte** au sens des stores : photo de profil, code PIN, empreinte ou visage, notifications de rappel, fichier CSV exporté (c'est l'utilisateur qui le partage).
 
 Pas de publicité, pas de suivi entre apps, pas de vente ni de partage de données avec des tiers. Google (Firebase) agit comme sous-traitant, ce qui ne compte pas comme un « partage ».
 
@@ -38,12 +39,12 @@ Pas de publicité, pas de suivi entre apps, pas de vente ni de partage de donné
 | Informations personnelles | Nom | Non | Non (facultatif) | Fonctionnalité de l'app, Gestion du compte |
 | Informations personnelles | Identifiants utilisateur | Non | Oui | Gestion du compte |
 | Informations financières | Autres informations financières | Non | Oui | Fonctionnalité de l'app |
+| Photos et vidéos | Photos | Non | Non (facultatif : seulement si l'utilisateur joint un reçu) | Fonctionnalité de l'app |
 | Infos et performances de l'app | Journaux de plantage | Non | Oui | Analyse |
 | Infos et performances de l'app | Diagnostics | Non | Oui | Analyse |
 | Identifiants de l'appareil ou autres | Identifiants de l'appareil ou autres (identifiant d'installation Crashlytics) | Non | Oui | Analyse |
 
 Ne pas cocher :
-- Photos et vidéos : elles restent sur le téléphone. À cocher après 4.3.
 - Historique des achats : l'app ne vend rien.
 - Position, contacts, activité dans l'app : rien de tout cela n'est collecté.
 
@@ -81,10 +82,11 @@ Ne pas cocher :
 | Contact Info | Name | Oui | App Functionality |
 | Identifiers | User ID | Oui | App Functionality |
 | Financial Info | Other Financial Info | Oui | App Functionality |
+| User Content | Photos or Videos | Oui | App Functionality |
 | Diagnostics | Crash Data | Oui (uid du compte joint) | App Functionality |
 | Diagnostics | Other Diagnostic Data | Oui | App Functionality |
 
-Ne pas cocher (pour les mêmes raisons que sur Google Play) : Photos or Videos, Purchases, Location, Device ID (l'identifiant de Crashlytics est propre à l'installation, ce n'est pas un identifiant de l'appareil au sens d'Apple), Usage Data.
+Ne pas cocher (pour les mêmes raisons que sur Google Play) : Purchases, Location, Device ID (l'identifiant de Crashlytics est propre à l'installation, ce n'est pas un identifiant de l'appareil au sens d'Apple), Usage Data.
 
 ### Chiffrement (export compliance)
 - `ITSAppUsesNonExemptEncryption = NO` est dans `ios/Runner/Info.plist` : App Store Connect ne posera plus la question à chaque build.

@@ -720,6 +720,14 @@
   "appLockOff": "App lock turned off",
   "pinChanged": "PIN changed",
   "pinBackspace": "Erase",
+  "pinProgress": "{count, plural, =0{No digit entered} =1{1 digit of {total} entered} other{{count} digits of {total} entered}}",
+  "@pinProgress": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "accountsSwapped": "Accounts swapped",
   "debtsTitle": "Debts & loans",
   "debtsLent": "Owed to me",
   "debtsBorrowed": "I owe",
@@ -932,7 +940,11 @@
   "incomeLabel": "Income",
   "fromRecurring": "Added by a recurring transaction",
   "photos": "Photos",
-  "photoMissing": "Photo not on this phone",
+  "photoMissing": "Photo unavailable",
+  "photoLoading": "Loading the photo",
+  "offlineBadge": "Offline",
+  "syncProblem": "Sync problem: some changes may not be saved online. If it keeps happening, write to us from Profile > About.",
+  "offlineExplained": "Offline. Your changes are saved on this phone and will sync when the network is back.",
   "photoCounter": "{index} of {total}",
   "@photoCounter": {
     "placeholders": {

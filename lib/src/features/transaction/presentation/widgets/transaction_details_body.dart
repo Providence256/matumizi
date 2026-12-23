@@ -2,8 +2,7 @@ import 'package:matumizi/src/utils/time_of_day_x.dart';
 import 'package:matumizi/src/common_widgets/menu_group.dart';
 import 'package:matumizi/src/common_widgets/item_card.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
-import 'dart:io';
-import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
+import 'package:matumizi/src/features/transaction/presentation/widgets/attachment_image.dart';
 import 'package:matumizi/src/utils/money_format.dart';
 import 'package:matumizi/src/utils/readable_color.dart';
 import 'package:matumizi/src/features/account/application/accounts_service.dart';
@@ -31,7 +30,6 @@ class TransactionDetailsBody extends ConsumerWidget {
     final t = transaction;
     final category = ref.watch(categoryByIdProvider(t.categoryId));
     final account = ref.watch(accountByIdProvider(t.accountId));
-    final storage = ref.watch(attachmentRepositoryProvider);
     final isIncome = t.type == TransactionType.income;
     final amountColor = isIncome
         ? context.palette.income
@@ -41,7 +39,7 @@ class TransactionDetailsBody extends ConsumerWidget {
     );
     final foreign = t.transactionCurrency;
     final hasTime = t.date.hasTimeOfDay;
-    final photos = [for (final path in t.images) storage.resolve(path)];
+    final photos = t.images;
     final comment = t.comment?.trim() ?? '';
 
     final showOriginal =
@@ -183,16 +181,11 @@ class TransactionDetailsBody extends ConsumerWidget {
                       tag: photos[i],
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        // Attachments stay on the phone that added them.
-                        child: File(photos[i]).existsSync()
-                            ? Image.file(
-                                File(photos[i]),
-                                fit: BoxFit.cover,
-                                // Small decode for a thumbnail.
-                                cacheWidth: 300,
-                                errorBuilder: (_, _, _) => const MissingPhoto(),
-                              )
-                            : const MissingPhoto(),
+                        // Small decode for a thumbnail.
+                        child: AttachmentImage(
+                          path: photos[i],
+                          cacheWidth: 300,
+                        ),
                       ),
                     ),
                   ),

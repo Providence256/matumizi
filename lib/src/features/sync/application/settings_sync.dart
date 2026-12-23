@@ -1,4 +1,4 @@
-import 'package:matumizi/src/exceptions/error_logger.dart';
+import 'package:matumizi/src/features/sync/application/sync_failures.dart';
 import 'dart:async';
 import 'package:matumizi/src/features/sync/data/remote_store.dart';
 import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
@@ -15,10 +15,10 @@ class SettingsSync implements SyncPart {
     required this.flags,
     required this.currencyKey,
     required this.didAddFirstAccountKey,
-    ErrorLogger logger = const ErrorLogger(),
-  }) : _logger = logger;
+    SyncFailures? failures,
+  }) : _failures = failures ?? SyncFailures();
 
-  final ErrorLogger _logger;
+  final SyncFailures _failures;
 
   static const collection = 'settings';
   static const docId = 'profile';
@@ -66,8 +66,9 @@ class SettingsSync implements SyncPart {
       ..add(remote.watch(collection).listen(_onRemote, onError: _logFailure));
   }
 
+  /// Offline: Firestore retries by itself. Refused: the user is told.
   void _logFailure(Object e, StackTrace st) =>
-      _logger.logError(e, st, message: 'Sync settings', expected: true);
+      _failures.report(e, st, where: 'Sync settings');
 
   Future<void> _onRemote(RemoteSnapshot snapshot) async {
     final doc = snapshot.docs.where((d) => d.id == docId).firstOrNull;

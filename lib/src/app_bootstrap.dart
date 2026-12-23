@@ -13,6 +13,7 @@ import 'package:matumizi/src/features/reminder/domain/reminder.dart';
 import 'package:matumizi/src/features/subscriptions/application/payment_reminder_scheduler.dart';
 import 'package:matumizi/src/routing/launch_route_handler.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:matumizi/src/utils/startup_timer.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -26,9 +27,9 @@ import 'package:intl/date_symbol_data_local.dart';
 class AppBootstrap {
   /// Steps that don't depend on where the data comes from.
   Future<void> initCommon() async {
-    await AppAssets.preloadSVGs();
+    await timeStartupStep('Images', AppAssets.preloadSVGs);
     // Date names for every supported language (English, French).
-    await initializeDateFormatting();
+    await timeStartupStep('Date formats', initializeDateFormatting);
   }
 
   Widget createRootWidget({required ProviderContainer container}) {

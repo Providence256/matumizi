@@ -7,6 +7,8 @@
 //
 // GOLDENS_DIR (environment) sets where the captures go; GOLDENS_DEVICE=ipad
 // takes them at iPad size (with --update-goldens, into another GOLDENS_DIR).
+// GOLDENS_TEXT_SCALE=2 takes them with the phone's text size at 200 %
+// (also into another GOLDENS_DIR).
 import 'package:matumizi/src/features/about/data/app_version.dart';
 import 'package:matumizi/src/features/about/presentation/about_screen.dart';
 import 'dart:io';
@@ -376,6 +378,13 @@ void main() {
             : const Size(1080, 2340);
         tester.view.devicePixelRatio = ipad ? 2 : 2.75;
         addTearDown(tester.view.reset);
+        final textScale = double.tryParse(
+          Platform.environment['GOLDENS_TEXT_SCALE'] ?? '',
+        );
+        if (textScale != null) {
+          tester.platformDispatcher.textScaleFactorTestValue = textScale;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        }
         Intl.defaultLocale = 'fr';
         addTearDown(() => Intl.defaultLocale = null);
 

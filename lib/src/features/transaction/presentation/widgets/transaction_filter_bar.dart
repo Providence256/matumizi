@@ -241,37 +241,44 @@ class FilterChipButton extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(right: 8),
-      child: PressableScale(
-        scale: 0.95,
-        child: OutlinedSurface(
-          // The brand purple, not the theme's primary: white stays readable
-          // on it in dark mode too (see contrast_test).
-          color: active ? palette.brand : palette.card,
-          radius: OutlinedSurface.pill,
-          side: BorderSide(color: active ? palette.brand : palette.cardBorder),
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 6,
-                children: [
-                  Icon(
-                    icon,
-                    size: 16,
-                    color: active ? foreground : palette.textMuted,
-                  ),
-                  Text(
-                    label,
-                    style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                      color: foreground,
-                      fontWeight: FontWeight.w600,
+      // A button; "selected" while it filters.
+      child: Semantics(
+        button: true,
+        selected: active,
+        child: PressableScale(
+          scale: 0.95,
+          child: OutlinedSurface(
+            // The brand purple, not the theme's primary: white stays readable
+            // on it in dark mode too (see contrast_test).
+            color: active ? palette.brand : palette.card,
+            radius: OutlinedSurface.pill,
+            side: BorderSide(
+              color: active ? palette.brand : palette.cardBorder,
+            ),
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    Icon(
+                      icon,
+                      size: 16,
+                      color: active ? foreground : palette.textMuted,
                     ),
-                  ),
-                  if (showArrow)
-                    Icon(Iconsax.arrow_down_1, size: 14, color: foreground),
-                ],
+                    Text(
+                      label,
+                      style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                        color: foreground,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    if (showArrow)
+                      Icon(Iconsax.arrow_down_1, size: 14, color: foreground),
+                  ],
+                ),
               ),
             ),
           ),

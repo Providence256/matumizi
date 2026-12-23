@@ -4,6 +4,8 @@ import 'dart:async';
 import 'package:matumizi/src/features/sync/data/remote_store.dart';
 import 'package:matumizi/src/features/sync/data/money_codecs.dart';
 import 'package:matumizi/src/features/sync/data/planning_codecs.dart';
+import 'package:matumizi/src/features/sync/application/attachment_sync.dart';
+import 'package:matumizi/src/features/sync/application/sync_failures.dart';
 import 'package:matumizi/src/features/sync/application/sync_service.dart';
 import 'package:matumizi/src/features/sync/application/settings_sync.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
@@ -28,8 +30,10 @@ class UserSync {
     required this.defaultCategories,
     this.onRemindersChanged,
     this.onRecurringChanged,
+    this.attachments,
+    SyncFailures? failures,
     this.logger = const ErrorLogger(),
-  });
+  }) : failures = failures ?? SyncFailures(logger: logger);
 
   final HiveDataStore dataStore;
   final ErrorLogger logger;
@@ -44,6 +48,12 @@ class UserSync {
 
   /// Series added or edited on another device may already be due here.
   final Future<void> Function()? onRecurringChanged;
+
+  /// Receipt photos (Firebase Storage); null runs without (tests).
+  final AttachmentSync? attachments;
+
+  /// Where sync failures go; the app listens to its problems.
+  final SyncFailures failures;
 
   /// How long sign-in waits for the cloud before showing the (local) data.
   static const initialSyncTimeout = Duration(seconds: 8);
@@ -143,12 +153,13 @@ class UserSync {
         flags: dataStore.box<bool>(HiveDataStore.flagBoxName),
         currencyKey: HiveDataStore.defaultCurrencyKey,
         didAddFirstAccountKey: HiveDataStore.didAddFirstAccountKey,
-        logger: logger,
+        failures: failures,
       ),
       onRemoteChanges: (names) => _onRemoteChanges(uid, names),
-      logger: logger,
+      failures: failures,
     );
     _service = service..start();
+    await attachments?.start(uid);
 
     // This phone already has the user's data from an earlier session (a
     // restart, not a first sign-in here): show it at once, the cloud
@@ -208,13 +219,19 @@ class UserSync {
 
   /// Erases [uid]'s cloud data. Stop syncing first ([close]): otherwise the
   /// local copy would be uploaded again.
+  /// Firestore first: offline, it fails at once, before anything is
+  /// erased (Storage would only give up after its retries).
   Future<void> deleteCloudData(String uid) async {
-    await remoteFor(uid)?.deleteAll(allCollections);
+    final remote = remoteFor(uid);
+    if (remote == null) return;
+    await remote.deleteAll(allCollections);
+    await attachments?.deleteCloudFiles(uid);
   }
 
   Future<void> close() async {
     final service = _service;
     _service = null;
+    await attachments?.stop();
     await service?.dispose();
   }
 

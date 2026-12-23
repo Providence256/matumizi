@@ -109,10 +109,19 @@ class TransactionFilter {
     // Case and accents ignored: "cafe" finds "Café".
     final search = foldForSearch(query);
 
+    // Folded once per category, not once per transaction: this runs at
+    // every letter typed, over all the transactions.
+    final titles = <String, String>{};
+
     bool matchesSearch(Transaction t) {
       if (search.isEmpty) return true;
       return foldForSearch(t.comment ?? '').contains(search) ||
-          foldForSearch(categoryTitle(t.categoryId)).contains(search) ||
+          titles
+              .putIfAbsent(
+                t.categoryId,
+                () => foldForSearch(categoryTitle(t.categoryId)),
+              )
+              .contains(search) ||
           t.amountInAccountCurr.toStringAsFixed(2).contains(search);
     }
 

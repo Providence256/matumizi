@@ -1,7 +1,8 @@
 // Deletes a Matumizi account from the web, like the app does
-// (AccountDeletion): sign in, erase every document under users/<uid>/,
-// then delete the Firebase account. If erasing fails, the account stays
-// and the user can try again: nothing is half-deleted for good.
+// (AccountDeletion): sign in, erase every document under users/<uid>/ and
+// the receipt photos, then delete the Firebase account. If erasing fails,
+// the account stays and the user can try again: nothing is half-deleted
+// for good.
 import {
   initializeApp,
   initializeAuth,
@@ -13,6 +14,10 @@ import {
   collection,
   getDocsFromServer,
   writeBatch,
+  getStorage,
+  storageRef,
+  listAll,
+  deleteObject,
 } from './sdk.js';
 import { USER_COLLECTIONS } from './collections.js';
 import { el, badge, show, showMessage, pageLanguage } from '/assets/ui.js';
@@ -22,6 +27,7 @@ const FIREBASE = {
   apiKey: 'AIzaSyDQsSMCobYzED6mPeXM2xX-JrUAREktdtA',
   authDomain: 'expense-tracker-96bbb.firebaseapp.com',
   projectId: 'expense-tracker-96bbb',
+  storageBucket: 'expense-tracker-96bbb.firebasestorage.app',
 };
 
 const TEXTS = {
@@ -38,9 +44,10 @@ const TEXTS = {
     deletedItems: [
       'Votre compte : adresse e-mail et mot de passe.',
       'Toutes vos données en ligne : comptes, transactions, catégories, virements, budgets, rappels, opérations récurrentes, objectifs d’épargne, dettes et réglages.',
+      'Les photos de reçus enregistrées en ligne.',
     ],
     retention: 'La suppression est immédiate et définitive : Matumizi ne conserve aucune de ces données.',
-    device: 'Les photos de reçus et la photo de profil ne sont enregistrées que sur votre téléphone : elles disparaissent quand vous désinstallez l’app.',
+    device: 'La photo de profil n’est enregistrée que sur votre téléphone : elle disparaît quand vous désinstallez l’app.',
     formTitle: 'Depuis cette page',
     email: 'Adresse e-mail',
     password: 'Mot de passe',
@@ -73,9 +80,10 @@ const TEXTS = {
     deletedItems: [
       'Your account: email address and password.',
       'All your online data: accounts, transactions, categories, transfers, budgets, reminders, recurring transactions, savings goals, debts and settings.',
+      'Receipt photos stored online.',
     ],
     retention: 'Deletion is immediate and permanent: Matumizi keeps none of this data.',
-    device: 'Receipt photos and the profile photo are only stored on your phone: they go away when you uninstall the app.',
+    device: 'The profile photo is only stored on your phone: it goes away when you uninstall the app.',
     formTitle: 'From this page',
     email: 'Email address',
     password: 'Password',
@@ -105,6 +113,7 @@ const app = initializeApp(FIREBASE);
 const auth = initializeAuth(app, { persistence: inMemoryPersistence });
 auth.languageCode = language;
 const db = getFirestore(app);
+const storage = getStorage(app);
 
 function messageFor(error) {
   switch (error?.code) {
@@ -139,6 +148,9 @@ async function eraseUserData(uid) {
     for (const ref of refs.slice(i, i + 450)) batch.delete(ref);
     await batch.commit();
   }
+  // Then the receipt photos (users/<uid>/attachments/), as the app does.
+  const photos = await listAll(storageRef(storage, `users/${uid}/attachments`));
+  for (const photo of photos.items) await deleteObject(photo);
 }
 
 async function deleteAccount(email, password) {

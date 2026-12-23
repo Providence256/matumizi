@@ -1358,6 +1358,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pinBackspace => 'Effacer';
 
   @override
+  String pinProgress(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chiffres sur $total saisis',
+      one: '1 chiffre sur $total saisi',
+      zero: 'Aucun chiffre saisi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountsSwapped => 'Comptes inversés';
+
+  @override
   String get debtsTitle => 'Dettes et prêts';
 
   @override
@@ -1611,7 +1626,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get photos => 'Photos';
 
   @override
-  String get photoMissing => 'Photo absente de ce téléphone';
+  String get photoMissing => 'Photo indisponible';
+
+  @override
+  String get photoLoading => 'Chargement de la photo';
+
+  @override
+  String get offlineBadge => 'Hors ligne';
+
+  @override
+  String get syncProblem =>
+      'Problème de synchronisation : certaines modifications n\'ont peut-être pas été enregistrées en ligne. Si ça continue, écrivez-nous depuis Profil > À propos.';
+
+  @override
+  String get offlineExplained =>
+      'Hors ligne. Vos changements sont gardés sur ce téléphone et seront synchronisés au retour du réseau.';
 
   @override
   String photoCounter(int index, int total) {

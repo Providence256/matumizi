@@ -1,4 +1,4 @@
-import 'package:matumizi/src/exceptions/error_logger.dart';
+import 'package:matumizi/src/features/sync/application/sync_failures.dart';
 import 'dart:async';
 import 'package:matumizi/src/features/sync/data/remote_store.dart';
 import 'package:matumizi/src/features/sync/data/sync_codecs.dart';
@@ -14,11 +14,11 @@ abstract class SyncPart {
 }
 
 class CollectionSync<T> implements SyncPart {
-  CollectionSync(this.collection, this.remote, this._logger);
+  CollectionSync(this.collection, this.remote, this._failures);
 
   final SyncCollection<T> collection;
   final RemoteStore remote;
-  final ErrorLogger _logger;
+  final SyncFailures _failures;
 
   @override
   final serverSeen = Completer<void>();
@@ -90,9 +90,10 @@ class CollectionSync<T> implements SyncPart {
   /// are fired and forgotten, Firestore retries them.
   void _send(Future<void> write) => unawaited(write.catchError(_logFailure));
 
-  /// Offline or refused: Firestore retries by itself.
+  /// Offline: Firestore retries by itself. Refused by the server: it
+  /// won't, and the user is told.
   void _logFailure(Object e, StackTrace st) =>
-      _logger.logError(e, st, message: 'Sync $name', expected: true);
+      _failures.report(e, st, where: 'Sync $name');
 
   Future<void> _onRemote(
     RemoteSnapshot snapshot,

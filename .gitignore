@@ -63,3 +63,7 @@ firestore-debug.log
 
 # Private build values (App Check debug token): see README, App Check
 dart_defines.local.json
+
+# Dart symbols of the release builds (tool/build_release.sh): keep them
+# outside git, in a safe place.
+/symbols/

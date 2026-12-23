@@ -1331,6 +1331,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinBackspace => 'Erase';
 
   @override
+  String pinProgress(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count digits of $total entered',
+      one: '1 digit of $total entered',
+      zero: 'No digit entered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountsSwapped => 'Accounts swapped';
+
+  @override
   String get debtsTitle => 'Debts & loans';
 
   @override
@@ -1584,7 +1599,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photos => 'Photos';
 
   @override
-  String get photoMissing => 'Photo not on this phone';
+  String get photoMissing => 'Photo unavailable';
+
+  @override
+  String get photoLoading => 'Loading the photo';
+
+  @override
+  String get offlineBadge => 'Offline';
+
+  @override
+  String get syncProblem =>
+      'Sync problem: some changes may not be saved online. If it keeps happening, write to us from Profile > About.';
+
+  @override
+  String get offlineExplained =>
+      'Offline. Your changes are saved on this phone and will sync when the network is back.';
 
   @override
   String photoCounter(int index, int total) {

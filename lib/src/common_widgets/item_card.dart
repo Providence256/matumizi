@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/outlined_surface.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:flutter/material.dart';
@@ -95,7 +96,7 @@ class ItemCard extends StatelessWidget {
                               style: context.textStyles.itemTitle,
                             ),
                             if (subtitle != null)
-                              Text(
+                              WordSafeText(
                                 subtitle!,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,

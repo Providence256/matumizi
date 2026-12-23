@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/features/transaction/domain/transaction.dart';
@@ -72,8 +73,9 @@ class _QuickAction extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
+          // Sides too: the labels never touch, even shrunk to fit.
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
             child: Column(
               spacing: 6,
               children: [
@@ -86,7 +88,8 @@ class _QuickAction extends StatelessWidget {
                   ),
                   child: Icon(icon, color: color),
                 ),
-                Text(
+                // Large text: smaller than asked rather than "Dépe…".
+                WordSafeText(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
 import 'package:matumizi/src/features/profile/presentation/profile_photo_controller.dart';
 import 'package:matumizi/src/features/profile/presentation/widgets/user_avatar.dart';
@@ -46,9 +47,10 @@ class HomeHeader extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              // Two lines with large text, rather than "Bonjour, A…".
+              WordSafeText(
                 firstName.isEmpty ? l10n.hello : l10n.helloName(firstName),
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.titleLarge,
               ),

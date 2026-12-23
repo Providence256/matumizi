@@ -1,3 +1,4 @@
+import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/segmented_pill.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:flutter/material.dart';
@@ -85,7 +86,7 @@ class GoalDeadlinePicker extends StatelessWidget {
                 color: context.palette.textSubtle,
               ),
               Expanded(
-                child: Text(
+                child: WordSafeText(
                   date == null
                       ? l10n.noDeadlineHint
                       : l10n.deadlineOn(DateFormat.yMMMd().format(date)),

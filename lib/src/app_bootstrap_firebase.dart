@@ -7,6 +7,12 @@ import 'package:matumizi/src/routing/app_router.dart';
 import 'package:matumizi/src/routing/screen_tracker.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:matumizi/src/features/sync/application/attachment_sync.dart';
+import 'package:matumizi/src/features/sync/application/connection_status.dart';
+import 'package:matumizi/src/features/sync/application/sync_failures.dart';
+import 'package:matumizi/src/features/sync/presentation/sync_problem_notice.dart';
+import 'package:matumizi/src/features/transaction/data/attachment_remote_repository.dart';
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -30,6 +36,7 @@ import 'package:matumizi/src/features/sync/data/firestore_remote_store.dart';
 import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
 import 'package:matumizi/src/features/settings/application/app_locale.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:matumizi/src/utils/startup_timer.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -40,32 +47,49 @@ import 'package:hive_flutter/hive_flutter.dart';
 /// phone, local notifications and the app lock.
 extension AppBootstrapFirebase on AppBootstrap {
   Future<ProviderContainer> createFirebaseProviderContainer() async {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
+    await timeStartupStep(
+      'Firebase',
+      () => Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      ),
     );
 
     // Crashlytics, off in debug builds. Set up first: the steps below can
     // fail too.
     final crashReporter = FirebaseCrashReporter(FirebaseCrashlytics.instance);
-    await crashReporter.enable();
+    await timeStartupStep('Crashlytics', crashReporter.enable);
     // The one logger of the app.
     final errorLogger = ErrorLogger(crashReporter);
     installCrashHandlers(logger: errorLogger, reporter: crashReporter);
     // Before Auth and Firestore are used.
-    await activateAppCheck(errorLogger);
+    await timeStartupStep('App Check', () => activateAppCheck(errorLogger));
 
     // Users' data encrypted, the key in the Keychain / Keystore.
     final dataStore = HiveDataStore(
       keys: FlutterSecureStore(),
       logger: errorLogger,
     );
-    await dataStore.init();
+    await timeStartupStep('Hive', dataStore.init);
 
     final notificationService = NotificationService(
       FlutterLocalNotificationsPlugin(),
     );
-    await notificationService.init();
+    await timeStartupStep('Notifications', notificationService.init);
     final attachmentRepository = await AttachmentRepository.create();
+    // Receipt photos in Storage. A request gives up after 30 s instead of
+    // 2 min: the sync tries again later anyway, and deleting an account
+    // offline should fail quickly.
+    final storage = FirebaseStorage.instance
+      ..setMaxOperationRetryTime(const Duration(seconds: 30));
+    // Sync failures: offline is only logged; a refusal by the server is
+    // reported and the user told (see the listener below).
+    final syncFailures = SyncFailures(logger: errorLogger);
+    final attachmentSync = AttachmentSync(
+      remote: FirebaseStorageAttachmentRepository(storage),
+      files: attachmentRepository,
+      dataStore: dataStore,
+      failures: syncFailures,
+    );
     final authRepository = AuthRepository(FirebaseAuth.instance);
     late final ProviderContainer container;
     Box<Reminder> reminders() =>
@@ -79,6 +103,8 @@ extension AppBootstrapFirebase on AppBootstrap {
           defaultCategories(container.read(appLocalizationsProvider)),
       onRemindersChanged: () => AppBootstrap.rescheduleReminders(container),
       onRecurringChanged: () => AppBootstrap.runRecurring(container),
+      attachments: attachmentSync,
+      failures: syncFailures,
       logger: errorLogger,
     );
 
@@ -142,7 +168,8 @@ extension AppBootstrapFirebase on AppBootstrap {
         } on FirebaseException catch (e) {
           // Offline: nothing was deleted; say so in a way the user can act
           // on.
-          if (e.code == 'unavailable') {
+          // ('retry-limit-exceeded': Storage, for the receipt photos.)
+          if (e.code == 'unavailable' || e.code == 'retry-limit-exceeded') {
             throw AuthException(AuthErrorCode.network);
           }
           rethrow;
@@ -161,6 +188,11 @@ extension AppBootstrapFirebase on AppBootstrap {
         categoriesListProvider,
         notificationServiceProvider.overrideWithValue(notificationService),
         attachmentRepositoryProvider.overrideWithValue(attachmentRepository),
+        attachmentSyncProvider.overrideWithValue(attachmentSync),
+        cloudReachabilityProvider.overrideWithValue(
+          (uid) =>
+              FirestoreRemoteStore(FirebaseFirestore.instance, uid).reachable(),
+        ),
       ],
     );
 
@@ -181,12 +213,20 @@ extension AppBootstrapFirebase on AppBootstrap {
     );
 
     // Loaded before the first frame: a locked app never shows its content.
-    await container.read(appLockProvider.notifier).load();
+    await timeStartupStep(
+      'App lock',
+      container.read(appLockProvider.notifier).load,
+    );
 
     // Notifications use the language chosen in the app, not the device's.
     notificationService.l10n = () => container.read(appLocalizationsProvider);
     notificationService.reminderBox = () =>
         dataStore.uid == null ? null : reminders();
+
+    // In the language chosen in the app.
+    syncFailures.problems.listen(
+      (_) => showSyncProblemNotice(container.read(appLocalizationsProvider)),
+    );
 
     // Signs out when the account is deleted or disabled outside the app.
     AccountWatcher(

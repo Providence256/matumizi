@@ -2396,6 +2396,18 @@ abstract class AppLocalizations {
   /// **'Erase'**
   String get pinBackspace;
 
+  /// No description provided for @pinProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No digit entered} =1{1 digit of {total} entered} other{{count} digits of {total} entered}}'**
+  String pinProgress(int count, int total);
+
+  /// No description provided for @accountsSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts swapped'**
+  String get accountsSwapped;
+
   /// No description provided for @debtsTitle.
   ///
   /// In en, this message translates to:
@@ -2777,8 +2789,32 @@ abstract class AppLocalizations {
   /// No description provided for @photoMissing.
   ///
   /// In en, this message translates to:
-  /// **'Photo not on this phone'**
+  /// **'Photo unavailable'**
   String get photoMissing;
+
+  /// No description provided for @photoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the photo'**
+  String get photoLoading;
+
+  /// No description provided for @offlineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offlineBadge;
+
+  /// No description provided for @syncProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync problem: some changes may not be saved online. If it keeps happening, write to us from Profile > About.'**
+  String get syncProblem;
+
+  /// No description provided for @offlineExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your changes are saved on this phone and will sync when the network is back.'**
+  String get offlineExplained;
 
   /// No description provided for @photoCounter.
   ///

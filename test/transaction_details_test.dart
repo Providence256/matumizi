@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,6 +10,7 @@ import 'package:matumizi/src/features/category/data/category_repository.dart';
 import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
 import 'package:matumizi/src/features/transaction/presentation/transaction_details_screen.dart';
 import 'package:matumizi/src/features/transaction/presentation/widgets/photo_viewer.dart';
+import 'package:matumizi/src/features/sync/application/attachment_sync.dart';
 import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/category/domain/category.dart';
@@ -62,7 +64,11 @@ void main() {
   });
   tearDown(() => dir.delete(recursive: true));
 
-  Widget app(Stream<List<Transaction>> transactions) {
+  /// [download]: how a photo missing here is fetched from the cloud.
+  Widget app(
+    Stream<List<Transaction>> transactions, {
+    Future<bool> Function(String path)? download,
+  }) {
     final router = GoRouter(
       initialLocation: '/details',
       routes: [
@@ -95,6 +101,10 @@ void main() {
         attachmentRepositoryProvider.overrideWithValue(
           AttachmentRepository(dir),
         ),
+        if (download != null)
+          attachmentAvailableProvider.overrideWith(
+            (ref, path) => download(path),
+          ),
       ],
       child: MaterialApp.router(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -165,6 +175,55 @@ void main() {
     await tester.tap(find.byTooltip(en.close));
     await tester.pumpAndSettle();
     expect(find.byType(PhotoViewer), findsNothing);
+  });
+
+  testWidgets('a photo from another phone shows once downloaded', (
+    tester,
+  ) async {
+    final downloaded = Completer<bool>();
+    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      app(
+        Stream.value([
+          lunch(images: ['attachments/theirs.png']),
+        ]),
+        download: (_) => downloaded.future,
+      ),
+    );
+    await tester.pump();
+    // The tile's label (« 1 of 1 ») and the loading one are merged.
+    expect(find.bySemanticsLabel(RegExp(en.photoLoading)), findsOneWidget);
+
+    await tester.runAsync(
+      () => File('${dir.path}/attachments/theirs.png').writeAsBytes(_png),
+    );
+    downloaded.complete(true);
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(MissingPhoto), findsNothing);
+    expect(find.byType(Image), findsOneWidget);
+  });
+
+  testWidgets('a photo that cannot be downloaded says so', (tester) async {
+    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      app(
+        Stream.value([
+          lunch(images: ['attachments/theirs.png']),
+        ]),
+        download: (_) async => false,
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(MissingPhoto), findsOneWidget);
+    expect(find.text(en.photoMissing), findsOneWidget);
   });
 
   testWidgets('skeletons stay still when animations are off', (tester) async {

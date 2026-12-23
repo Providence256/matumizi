@@ -290,24 +290,60 @@ void main() {
     expect(b.transactions.values.map((t) => t.id), ['t2']);
   });
 
-  test('attachments stay on their phone', () async {
+  test('photo paths go with the transaction; old absolute ones stay', () async {
     final a = await phone('a');
     final b = await phone('b');
     await a.transactions.add(
-      expense('t1', 10, images: ['attachments/receipt.jpg']),
+      expense('t1', 10, images: ['attachments/receipt.jpg', '/old/photo.jpg']),
     );
     a.startSync();
     b.startSync();
     await settle();
 
-    expect(server.live('transactions')['t1']!.containsKey('images'), isFalse);
-    expect(b.transactions.values.single.images, isEmpty);
+    expect(server.live('transactions')['t1']!['images'], [
+      'attachments/receipt.jpg',
+    ]);
+    expect(b.transactions.values.single.images, ['attachments/receipt.jpg']);
 
-    // B edits the amount: A keeps its photo.
-    await b.transactions.putAt(0, expense('t1', 12));
+    // B edits the amount: A keeps its photo from an older version too.
+    await b.transactions.putAt(
+      0,
+      expense('t1', 12, images: ['attachments/receipt.jpg']),
+    );
     await settle();
     expect(a.transactions.values.single.amountInAccountCurr, 12);
+    expect(a.transactions.values.single.images, [
+      'attachments/receipt.jpg',
+      '/old/photo.jpg',
+    ]);
+  });
+
+  test('photo paths from the cloud that are not ours are dropped', () async {
+    final b = await phone('b');
+    server.collection('transactions')['t1'] = {
+      ...transactionCodec.encode(expense('t1', 10)),
+      'images': ['../../secret.db', 'attachments/ok.jpg', 42],
+    };
+    b.startSync();
+    await settle();
+
+    expect(b.transactions.values.single.images, ['attachments/ok.jpg']);
+  });
+
+  test('a transaction saved by an older version keeps its photos', () async {
+    final a = await phone('a');
+    final old = transactionCodec.encode(expense('t1', 10))..remove('images');
+    server.collection('transactions')['t1'] = old;
+    await a.transactions.add(
+      expense('t1', 10, images: ['attachments/receipt.jpg']),
+    );
+    a.startSync();
+    await settle();
+
     expect(a.transactions.values.single.images, ['attachments/receipt.jpg']);
+    expect(server.live('transactions')['t1']!['images'], [
+      'attachments/receipt.jpg',
+    ]);
   });
 
   test('settings follow the user: currency and finished setup', () async {

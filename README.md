@@ -103,16 +103,24 @@ the repository. To point the app at another Firebase project, run
 | Website: preview locally, with the real security headers | `bash website/build.sh serve`, then http://localhost:4000 |
 | Firestore rules | `firebase deploy --only firestore:rules` |
 | Firestore rules tests | `cd firestore-tests && npm install && npm test` (needs Java 21) |
+| Storage rules (receipt photos) | `firebase deploy --only storage` |
+| Storage rules check, in the local emulator (needs Java 21) | `firebase emulators:exec --only storage --project demo-matumizi "bash tool/check_storage_rules.sh"` |
 
 Continuous integration (`.github/workflows/ci.yml`) runs on every push and
 pull request: generated code up to date, formatting, analysis, no `print()`
 in `lib/`, tests and an Android debug build. The unsigned iOS release build
-runs only on `main` or when started by hand from the Actions tab.
+runs only on `main` or when started by hand from the Actions tab, on an
+Intel Mac (`macos-15-intel`), and does not turn the run red if it fails or
+gets no Mac: check its result by hand.
+
+Receipt photos are synced through Cloud Storage for Firebase, under
+`users/<uid>/attachments/<id>.jpg` (`AttachmentSync`). The project must be
+on the Blaze plan, with the default bucket created in the console.
 
 `build_runner` only generates the Riverpod providers (see `build.yaml`). The
 four Hive adapters in `domain/` are kept by hand: do not regenerate them.
 
-The screen regression check compares each screen with reference captures.
+The screen regression check compares each screen with reference captures. `GOLDENS_TEXT_SCALE=2` takes the captures with the phone's text size at 200 % (`GOLDENS_DEVICE=ipad`: at iPad size); use another `GOLDENS_DIR` for them.
 Write the references first with `--update-goldens`. `GOLDENS_DIR` sets where
 the references go. The screens show today's date, so make the references and
 run the check on the same day.
@@ -141,10 +149,40 @@ Release builds are shrunk by R8 (`isMinifyEnabled`, `isShrinkResources`).
 Rules: `android/app/proguard-rules.pro`; resources only used by name are kept
 by `android/app/src/main/res/raw/keep.xml`.
 
+#### Release builds
+
+Store builds are obfuscated (`--obfuscate`): the Dart names are scrambled,
+and the files needed to read stack traces again (`--split-debug-info`) are
+sent to Crashlytics. One script does both:
+
 ```sh
-flutter build appbundle --release   # Google Play
-flutter build ipa --release         # App Store
+tool/build_release.sh android   # app bundle for Google Play
+tool/build_release.sh ios       # .ipa for the App Store
 ```
+
+The symbols are kept in `symbols/<version>/<platform>/`, outside git. Keep
+that folder (in a backup, with the upload key) for as long as the version is
+in use: without it, its crash reports cannot be read. The script refuses a
+version whose symbols already exist: bump the build number first. On iOS it
+also sends the dSYM files (native crashes); on Android, the Crashlytics Gradle
+plugin sends the R8 mapping file by itself. `--no-upload` builds without
+sending anything. In an obfuscated build, the error types in reports
+(`RedactedError.type`) are scrambled too; the stack trace is what to read.
+
+#### Start-up time
+
+Target: the first screen in under 2 s on a mid-range Android phone. Measured
+on a real phone in profile mode (an emulator or the debug mode says nothing):
+
+```sh
+flutter run --profile --trace-startup -d <phone>
+```
+
+`build/start_up_info.json` then gives `timeToFirstFrameMicros`. Each step
+before the first frame (Firebase, Hive, App Check…) also writes its duration
+to the log under `Startup` (`lib/src/utils/startup_timer.dart`). What can wait
+(home screen widget, reminders, recurring transactions) already starts after
+`runApp`, in `AppBootstrap.startServices`.
 
 ### Demo mode
 

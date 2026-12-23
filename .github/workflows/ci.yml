@@ -78,8 +78,14 @@ jobs:
   ios:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     needs: checks
-    runs-on: macos-latest
-    timeout-minutes: 45
+    # Intel Macs: the Apple-silicon ones (macos-latest) were often all
+    # taken, and the job was cancelled after 15 min without starting
+    # (December 2026). Slower, but it starts. Image kept until Aug. 2027.
+    runs-on: macos-15-intel
+    # A warning, not a red run: GitHub may still lack Macs, and the iOS
+    # build is checked on a Mac before every App Store upload anyway.
+    continue-on-error: true
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
