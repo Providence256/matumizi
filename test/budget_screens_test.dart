@@ -193,7 +193,7 @@ void main() {
     await tester.tap(find.text('Coffee'));
     await tester.pump();
 
-    await tester.tap(find.text('Create Budget'));
+    await tester.tap(find.text('Create budget'));
     await tester.pumpAndSettle();
 
     expect(repository.saved, hasLength(1));
@@ -216,7 +216,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Create Budget'));
+    await tester.tap(find.text('Create budget'));
     // The toast is inserted asynchronously, then slides in.
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));

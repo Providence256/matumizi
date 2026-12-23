@@ -273,7 +273,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'authentification a échoué. Veuillez réessayer.';
 
   @override
-  String get signIn => 'Connexion';
+  String get signIn => 'Se connecter';
 
   @override
   String get createAccount => 'Créer un compte';
@@ -690,9 +690,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get builtIn => 'Intégré';
-
-  @override
   String get yourReminders => 'Vos rappels';
 
   @override
@@ -835,7 +832,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String deleteCategoryMessage(String name) {
-    return 'Voulez-vous vraiment supprimer $name ?';
+    return 'Supprimer $name ?';
   }
 
   @override
@@ -938,7 +935,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get frequencyMonthly => 'Chaque mois';
 
   @override
-  String get errorReminderNameRequired => 'Le nom du rappel est obligatoire';
+  String get errorReminderNameRequired => 'Veuillez donner un nom au rappel';
 
   @override
   String get fullName => 'Nom complet';
@@ -1183,9 +1180,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get otherCategories => 'Autres';
-
-  @override
   String keptShare(String percent) {
     return 'Vous avez gardé $percent de vos revenus';
   }
@@ -1417,16 +1411,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Notez l\'argent prêté ou emprunté, puis les remboursements au fur et à mesure.';
 
   @override
-  String debtsToReceive(String amounts) {
-    return 'Reste à recevoir : $amounts';
-  }
-
-  @override
-  String debtsToPay(String amounts) {
-    return 'Reste à rembourser : $amounts';
-  }
-
-  @override
   String debtOwesYou(String person) {
     return '$person vous doit';
   }
@@ -1636,11 +1620,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get syncProblem =>
-      'Problème de synchronisation : certaines modifications n\'ont peut-être pas été enregistrées en ligne. Si ça continue, écrivez-nous depuis Profil > À propos.';
+      'Problème de synchronisation : certaines modifications n\'ont peut-être pas été enregistrées en ligne. Si le problème persiste, écrivez-nous depuis Profil > À propos.';
 
   @override
   String get offlineExplained =>
-      'Hors ligne. Vos changements sont gardés sur ce téléphone et seront synchronisés au retour du réseau.';
+      'Hors ligne. Vos modifications sont enregistrées sur ce téléphone et seront synchronisées au retour du réseau.';
 
   @override
   String photoCounter(int index, int total) {
@@ -1666,9 +1650,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quickTransfer => 'Virement';
-
-  @override
-  String get glanceTitle => 'En un coup d\'œil';
 
   @override
   String get glanceNextCharge => 'Prochain prélèvement';
@@ -1767,7 +1748,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryBike => 'Vélo';
 
   @override
-  String get categoryBeautyNails => 'Beauté & ongles';
+  String get categoryBeautyNails => 'Beauté et ongles';
 
   @override
   String get categoryBeautySalon => 'Salon de beauté';
@@ -1797,7 +1778,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryKitchen => 'Cuisine';
 
   @override
-  String get categoryCakeSweets => 'Gâteaux & douceurs';
+  String get categoryCakeSweets => 'Gâteaux et douceurs';
 
   @override
   String get categoryWaterBill => 'Facture d\'eau';

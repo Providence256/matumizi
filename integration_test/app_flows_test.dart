@@ -54,7 +54,7 @@ Future<void> pickToday(WidgetTester tester) async {
   await tapText(tester, en.ok);
 }
 
-/// "Select Account" (the first one still empty), then [name].
+/// "Select account" (the first one still empty), then [name].
 Future<void> pickAccount(WidgetTester tester, String name) async {
   await tapText(tester, en.selectAccount);
   await tapText(tester, name);

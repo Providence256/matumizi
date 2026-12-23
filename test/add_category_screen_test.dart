@@ -109,7 +109,7 @@ void main() {
     await openCreation(tester);
 
     final icon = AppAssets.allCategoriesICons[3];
-    await tester.tap(find.text('Category Icon').last);
+    await tester.tap(find.text('Category icon').last);
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -128,7 +128,7 @@ void main() {
     expect(shownIcon(tester), icon);
 
     final color = AppColors.allColors[4];
-    await tester.tap(find.text('Category Color').last);
+    await tester.tap(find.text('Category color').last);
     await tester.pumpAndSettle();
     final swatches = find.descendant(
       of: find.byType(CategoryColorModalSheet),
@@ -189,7 +189,7 @@ void main() {
       transactionFlow(FakeCategoryRepository(), TransactionType.expense),
     );
     await openCreation(tester);
-    await tester.tap(find.text('Category Color').last);
+    await tester.tap(find.text('Category color').last);
     await tester.pumpAndSettle();
 
     final swatch = find.byType(ColorSwatchButton).at(2);
