@@ -30,6 +30,7 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
     required this.support,
     required this.licenses,
     required this.rateApp,
+    required this.exportData,
   });
 
   static final light = AppMenuColors(
@@ -57,6 +58,7 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
     support: Colors.teal.shade600,
     licenses: Colors.amber.shade800,
     rateApp: Colors.pink.shade400,
+    exportData: Colors.indigo.shade400,
   );
 
   static final dark = AppMenuColors(
@@ -84,6 +86,7 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
     support: Colors.teal.shade600,
     licenses: Colors.amber.shade800,
     rateApp: Colors.pink.shade400,
+    exportData: Colors.indigo.shade400,
   );
 
   final Color appearance;
@@ -134,6 +137,8 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
 
   final Color rateApp;
 
+  final Color exportData;
+
   @override
   AppMenuColors copyWith({
     Color? appearance,
@@ -160,6 +165,7 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
     Color? support,
     Color? licenses,
     Color? rateApp,
+    Color? exportData,
   }) {
     return AppMenuColors(
       appearance: appearance ?? this.appearance,
@@ -186,6 +192,7 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
       support: support ?? this.support,
       licenses: licenses ?? this.licenses,
       rateApp: rateApp ?? this.rateApp,
+      exportData: exportData ?? this.exportData,
     );
   }
 
@@ -221,6 +228,7 @@ class AppMenuColors extends ThemeExtension<AppMenuColors> {
       support: Color.lerp(support, other.support, t)!,
       licenses: Color.lerp(licenses, other.licenses, t)!,
       rateApp: Color.lerp(rateApp, other.rateApp, t)!,
+      exportData: Color.lerp(exportData, other.exportData, t)!,
     );
   }
 }

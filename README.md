@@ -184,6 +184,15 @@ to the log under `Startup` (`lib/src/utils/startup_timer.dart`). What can wait
 (home screen widget, reminders, recurring transactions) already starts after
 `runApp`, in `AppBootstrap.startServices`.
 
+### Full export (JSON)
+
+Settings > Account > "Export my data" writes all the user's data to
+`matumizi_<date>.json` and opens the share sheet. The records are the ones
+the cloud sync stores (same codecs, `lib/src/features/backup/`, format
+described in `BackupFormat`); balances are rebuilt from the transactions and
+photos are not included. The list of data kinds, `userCollections`, is shared
+by the sync and the export: add a new kind there.
+
 ### Store reviews
 
 `lib/src/features/review/`: after a positive moment (a new transaction, a

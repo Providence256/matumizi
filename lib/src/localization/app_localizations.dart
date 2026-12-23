@@ -3464,6 +3464,12 @@ abstract class AppLocalizations {
   /// **'Turn on'**
   String get notificationsTurnOn;
 
+  /// Settings > Account: saves all the user's data (accounts, transactions, budgets...) in one JSON file and opens the share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get exportMyData;
+
   /// About screen: opens the app's page in the store (Google Play, App Store) to write a review.
   ///
   /// In en, this message translates to:

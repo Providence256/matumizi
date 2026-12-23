@@ -86,7 +86,7 @@ La suppression est définitive.
 
 ## 7. Vos droits
 
-Vous pouvez à tout moment accéder à vos données, les corriger, les supprimer ou les récupérer : l'application permet d'exporter vos transactions en fichier CSV. Pour toute autre demande, écrivez-nous à {{ email }}. Nous répondons sous 30 jours.
+Vous pouvez à tout moment accéder à vos données, les corriger, les supprimer ou les récupérer : l'application permet d'exporter toutes vos données en fichier JSON (Réglages > Compte > Exporter mes données), et vos transactions en fichier CSV. Pour toute autre demande, écrivez-nous à {{ email }}. Nous répondons sous 30 jours.
 
 Si vous estimez que vos droits ne sont pas respectés, vous pouvez aussi vous adresser à l'autorité de protection des données de votre pays (en France, la [CNIL](https://www.cnil.fr)).
 

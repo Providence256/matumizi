@@ -2002,6 +2002,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsTurnOn => 'Turn on';
 
   @override
+  String get exportMyData => 'Export my data';
+
+  @override
   String get rateApp => 'Rate the app';
 
   @override

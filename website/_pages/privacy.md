@@ -86,7 +86,7 @@ Deletion is permanent.
 
 ## 7. Your rights
 
-You can access, correct, delete or take back your data at any time: the app lets you export your transactions as a CSV file. For any other request, write to us at {{ email }}. We answer within 30 days.
+You can access, correct, delete or take back your data at any time: the app lets you export all your data as a JSON file (Settings > Account > Export my data), and your transactions as a CSV file. For any other request, write to us at {{ email }}. We answer within 30 days.
 
 If you believe your rights are not respected, you can also contact the data protection authority of your country.
 
