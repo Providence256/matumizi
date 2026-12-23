@@ -24,6 +24,31 @@ class SyncCollection<T> {
   List<Json> encodeAll() => [
     for (final value in box.values) codec.encode(value),
   ];
+
+  /// The records of [records] (JSON, from an export) whose id is not in
+  /// [box] yet, each id once. Those that can't be read are left out and
+  /// counted by [onUnreadable].
+  List<T> missingFrom(List<Object?> records, {void Function()? onUnreadable}) {
+    final known = {for (final value in box.values) codec.idOf(value)};
+    final missing = <T>[];
+    for (final record in records) {
+      try {
+        final value = codec.decode(Map<String, Object?>.from(record! as Map));
+        if (known.add(codec.idOf(value))) missing.add(value);
+      } catch (_) {
+        onUnreadable?.call();
+      }
+    }
+    return missing;
+  }
+
+  /// Adds [values] (from [missingFrom]) to [box]; the sync sends them to the
+  /// cloud like any new record.
+  Future<void> addAll(List<dynamic> values) async {
+    for (final value in values) {
+      await box.add(value as T);
+    }
+  }
 }
 
 /// Two-way sync between the user's Hive boxes and the cloud.
