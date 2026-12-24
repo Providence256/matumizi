@@ -3559,6 +3559,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'privacy policy'**
   String get legalNoticePrivacy;
+
+  /// Settings group title for privacy options.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacySection;
+
+  /// Settings switch: send anonymous usage events (no amounts, no personal data) to improve the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous usage statistics'**
+  String get usageStatistics;
+
+  /// Explains the usage statistics switch, shown under it.
+  ///
+  /// In en, this message translates to:
+  /// **'No amounts or personal data. Helps us improve Matumizi.'**
+  String get usageStatisticsHint;
 }
 
 class _AppLocalizationsDelegate

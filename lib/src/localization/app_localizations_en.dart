@@ -2082,4 +2082,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalNoticePrivacy => 'privacy policy';
+
+  @override
+  String get privacySection => 'Privacy';
+
+  @override
+  String get usageStatistics => 'Share anonymous usage statistics';
+
+  @override
+  String get usageStatisticsHint =>
+      'No amounts or personal data. Helps us improve Matumizi.';
 }

@@ -59,7 +59,7 @@ final class AppLockControllerProvider
   }
 }
 
-String _$appLockControllerHash() => r'2533168b6ce8d651cec5cb66b1b5fb433e0a89ea';
+String _$appLockControllerHash() => r'38560a60f68a3211d07c27ac9f32892c04702d08';
 
 /// The PIN / biometric lock. Belongs to the phone, not the account: it is
 /// not synced, and it is turned off at sign-out.

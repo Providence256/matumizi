@@ -1,6 +1,8 @@
 import 'package:clock/clock.dart';
 import 'dart:async';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/reminder/data/reminder_repository.dart';
 import 'package:matumizi/src/features/reminder/domain/reminder.dart';
 import 'package:matumizi/src/features/reminder/presentation/reminder_form_data.dart';
@@ -31,6 +33,7 @@ class ReminderSaveController extends _$ReminderSaveController {
     final reminder = formData.toReminder(
       formData.id ?? ref.read(idGeneratorProvider)(),
     );
+    final analytics = ref.read(analyticsServiceProvider);
 
     state = const AsyncLoading();
     final result = await AsyncValue.guard(() async {
@@ -39,6 +42,9 @@ class ReminderSaveController extends _$ReminderSaveController {
       await _handleNotification(notifications, reminder);
     });
     if (ref.mounted) state = result;
+    if (!result.hasError && formData.id == null) {
+      analytics.track(AnalyticsEvent.reminderCreated);
+    }
   }
 
   Future<void> deleteReminder(Reminder reminder) async {

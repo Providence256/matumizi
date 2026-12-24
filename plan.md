@@ -706,8 +706,8 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] Politique mise à jour publiée sur le site (déployé le 22 décembre 2026).
 - [x] Vérifié le 22 décembre 2026 (le rapport est arrivé dans la console) : vérifier qu'un plantage de test arrive dans la console (voir README, « Crash reports ») : `flutter run --dart-define=CRASH_TEST=true …` (la collecte est alors active même en debug, donc le simulateur iOS marche), appui long sur la version dans À propos, arrêter et relancer l'app, puis Firebase > Crashlytics. Le premier envoi active aussi le tableau de bord Crashlytics.
 - [x] Avec `--obfuscate` (7.4) : les symboles Dart de chaque build publiée sont envoyés par `tool/build_release.sh` (23 décembre 2026).
-- [ ] (P2) Firebase Analytics, limité à l'inscription, la première transaction et la création de budget.
-- [ ] (P2) Interrupteur pour désactiver Analytics dans les réglages.
+- [x] (P2) Firebase Analytics, fait le 24 décembre 2026 (`features/analytics`) : inscription (e-mail ou Google), premier compte, transaction (type, photo, récurrente) et première transaction, budget (période) et premier budget, virement, objectif, dette, rappel, export (CSV ou sauvegarde), restauration, verrou activé, ouverture depuis le widget, écrans (via `ScreenTracker`) et propriétés utilisateur (langue, thème, devise par défaut, verrou). Aucun montant ni donnée personnelle, pas d'identifiant publicitaire, rien d'envoyé en debug ni en mode démo (`--dart-define=ANALYTICS_DEBUG=true` pour DebugView). Politique de confidentialité et fiches des stores mises à jour.
+- [x] (P2) Interrupteur pour désactiver Analytics dans les réglages, fait le 24 décembre 2026 : Paramètres > Confidentialité > « Partager des statistiques anonymes », activé par défaut, choix gardé sur le téléphone.
 - [ ] (P2) Firebase Performance pour le démarrage et la synchronisation.
 
 ---

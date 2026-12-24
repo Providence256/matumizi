@@ -21,7 +21,7 @@ canonical_url                             : https://expense-tracker-96bbb.web.ap
 # Until filled, the pages show "[À COMPLÉTER]" / "[TO BE COMPLETED]".
 legal_name                                : Rafiki Software (Providence Musaghi)       # Shown in the privacy policy and the terms
 contact_email                             : softrafiki@gmail.com                      # e.g. support@matumizi.app
-legal_updated                             : 2026-12-23                                # Date of the last change to the legal pages
+legal_updated                             : 2026-12-24                                # Date of the last change to the legal pages
 
 # Information shown in the footer. Leave a line empty to hide it.
 your_name                                 : Rafiki Software                           

@@ -1,6 +1,8 @@
 import 'package:clock/clock.dart';
 import 'dart:async';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
 import 'package:matumizi/src/utils/convert_currency_helper.dart';
 import 'package:matumizi/src/features/budget/data/budget_repository.dart';
@@ -102,13 +104,18 @@ class BudgetSaveController extends _$BudgetSaveController {
       return;
     }
     final repository = ref.read(budgetRepositoryProvider);
+    final analytics = ref.read(analyticsServiceProvider);
     final id = formData.id ?? ref.read(idGeneratorProvider)();
+    final first = repository.getAll().isEmpty;
 
     state = const AsyncLoading();
-    final result = await AsyncValue.guard(
-      () => repository.save(formData.toBudget(id, now: clock.now())),
-    );
+    final budget = formData.toBudget(id, now: clock.now());
+    final result = await AsyncValue.guard(() => repository.save(budget));
     if (ref.mounted) state = result;
+    if (!result.hasError && formData.id == null) {
+      analytics.track(AnalyticsEvent.budgetCreated(budget.period));
+      if (first) analytics.track(AnalyticsEvent.firstBudgetCreated);
+    }
   }
 
   Future<void> delete(Budget budget) =>

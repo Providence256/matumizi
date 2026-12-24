@@ -1230,5 +1230,17 @@
   "legalNoticePrivacy": "privacy policy",
   "@legalNoticePrivacy": {
     "description": "Link inside legalNotice."
+  },
+  "privacySection": "Privacy",
+  "@privacySection": {
+    "description": "Settings group title for privacy options."
+  },
+  "usageStatistics": "Share anonymous usage statistics",
+  "@usageStatistics": {
+    "description": "Settings switch: send anonymous usage events (no amounts, no personal data) to improve the app."
+  },
+  "usageStatisticsHint": "No amounts or personal data. Helps us improve Matumizi.",
+  "@usageStatisticsHint": {
+    "description": "Explains the usage statistics switch, shown under it."
   }
 }

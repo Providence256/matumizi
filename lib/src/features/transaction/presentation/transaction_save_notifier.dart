@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/exceptions/app_exception.dart';
 import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
@@ -38,10 +40,13 @@ class TransactionSaveController extends _$TransactionSaveController {
         : ref.read(recurringRepositoryProvider);
     final engine = recurring == null ? null : ref.read(recurringEngineProvider);
     final review = ref.read(reviewServiceProvider);
+    final analytics = ref.read(analyticsServiceProvider);
+    var first = false;
 
     state = const AsyncLoading();
     final result = await AsyncValue.guard(() async {
       final before = repository.getAll();
+      first = before.isEmpty;
 
       if (formData.isEditing) {
         await _update(formData, repository, accounts, attachments);
@@ -71,6 +76,14 @@ class TransactionSaveController extends _$TransactionSaveController {
     // A new transaction saved: a good moment to (maybe) ask for a review.
     if (!result.hasError && !formData.isEditing) {
       unawaited(review?.onPositiveMoment());
+      analytics.track(
+        AnalyticsEvent.transactionAdded(
+          type: formData.transactionType,
+          withPhoto: formData.imagePaths.isNotEmpty,
+          recurring: formData.repeat != null,
+        ),
+      );
+      if (first) analytics.track(AnalyticsEvent.firstTransactionAdded);
     }
   }
 

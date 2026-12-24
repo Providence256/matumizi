@@ -38,6 +38,11 @@ Les photos que vous joignez à une transaction sont réduites (1600 pixels au pl
 ### Les rapports de plantage
 Quand l'application plante ou rencontre une erreur grave, elle envoie un rapport technique : la trace de l'erreur dans le code, le modèle et le système du téléphone, la version de l'application, l'écran de l'application ouvert au moment de l'erreur et les précédents, un identifiant technique de l'installation et l'identifiant de votre compte (jamais votre e-mail). Les e-mails éventuellement présents dans un message d'erreur sont effacés avant l'envoi. Ces rapports ne contiennent pas vos montants, vos notes ni vos photos.
 
+### Les statistiques d'utilisation
+Pour savoir quelles fonctions servent et où l'application peut être améliorée, elle envoie des statistiques anonymes d'utilisation : les écrans ouverts et quelques actions (par exemple « une transaction a été ajoutée », « un budget a été créé », avec seulement leur type : dépense ou revenu, mensuel ou hebdomadaire), la langue, le thème, la devise par défaut, le modèle et le système du téléphone, le pays approximatif et un identifiant technique de l'installation. Elles ne contiennent **jamais vos montants, vos notes, vos noms de comptes, votre e-mail ni l'identifiant de votre compte**. Elles n'utilisent pas l'identifiant publicitaire du téléphone et ne servent pas à la publicité.
+
+Vous pouvez les désactiver à tout moment : Profil, Paramètres, Confidentialité, puis « Partager des statistiques anonymes ».
+
 ### Les autorisations demandées
 - **Appareil photo et photos** : seulement quand vous ajoutez un reçu ou une photo de profil.
 - **Notifications** : pour vos rappels de paiement.
@@ -49,8 +54,9 @@ Quand l'application plante ou rencontre une erreur grave, elle envoie un rapport
 - Garder vos données et les synchroniser entre vos appareils.
 - Vous envoyer les e-mails nécessaires au compte : confirmation de l'adresse, nouveau mot de passe, changement d'adresse.
 - Trouver et corriger les plantages et les erreurs (rapports de plantage).
+- Comprendre quelles fonctions sont utilisées, pour améliorer l'application (statistiques d'utilisation).
 
-Nous le faisons parce que c'est nécessaire au service que vous demandez en utilisant l'application. Pour les rapports de plantage, c'est notre intérêt légitime à fournir une application qui fonctionne.
+Nous le faisons parce que c'est nécessaire au service que vous demandez en utilisant l'application. Pour les rapports de plantage et les statistiques d'utilisation, c'est notre intérêt légitime à fournir une application qui fonctionne et qui s'améliore ; vous pouvez désactiver les statistiques dans les paramètres.
 
 ## 3. Les services qui nous aident
 
@@ -60,6 +66,7 @@ Nous le faisons parce que c'est nécessaire au service que vous demandez en util
 | **Cloud Firestore** (Google) | Synchronisation de vos données | Vos données financières |
 | **Cloud Storage for Firebase** (Google) | Enregistrement des photos de reçus | Les photos que vous joignez à vos transactions |
 | **Firebase Crashlytics** (Google) | Rapports de plantage et d'erreurs graves | Trace technique de l'erreur, modèle et système du téléphone, version de l'application, identifiant d'installation, identifiant du compte |
+| **Google Analytics for Firebase** (Google) | Statistiques anonymes d'utilisation (désactivables) | Écrans ouverts et types d'actions, langue, thème, devise par défaut, modèle et système du téléphone, pays approximatif, identifiant d'installation. Sans montant, sans e-mail, sans identifiant publicitaire. |
 | **Firebase App Check** (Google) | Vérifier que les demandes viennent bien de l'application officielle | Une attestation fournie par le téléphone (Play Integrity ou App Attest), sans donnée personnelle saisie par vous |
 | **Firebase Hosting** (Google) | Ce site et les pages ouvertes depuis les e-mails | Les informations techniques de toute visite d'un site (adresse IP) |
 | **Exchange Rate API** ([open.er-api.com](https://www.exchangerate-api.com)) | Taux de change pour convertir vos montants | Aucune donnée personnelle : seulement le code d'une devise. Comme pour tout site, le service voit l'adresse IP de votre téléphone. |
@@ -74,7 +81,7 @@ Les données synchronisées sont gardées par Google Cloud **aux États-Unis**. 
 
 Vos données sont gardées tant que votre compte existe. Quand vous supprimez votre compte, elles sont effacées de nos serveurs et du téléphone. Les sauvegardes techniques de Google sont effacées ensuite, dans les délais prévus par Google.
 
-Les rapports de plantage sont effacés automatiquement après 90 jours.
+Les rapports de plantage sont effacés automatiquement après 90 jours, les statistiques d'utilisation détaillées après 2 mois.
 
 ## 6. Supprimer votre compte
 

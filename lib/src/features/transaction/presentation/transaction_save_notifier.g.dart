@@ -37,7 +37,7 @@ final class TransactionSaveControllerProvider
 }
 
 String _$transactionSaveControllerHash() =>
-    r'8f98d029b7227c1557ec66419f38c8d6f9a29967';
+    r'a80bd502157d0202c998e1beacda8d56be6eddc5';
 
 /// Saves and deletes transactions, keeping the account balances in step.
 

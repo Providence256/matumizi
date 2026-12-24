@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:matumizi/src/features/home_widget/application/home_widget_updater.dart';
 import 'package:matumizi/src/features/notifications/data/notification_service.dart';
@@ -66,6 +68,11 @@ class LaunchRouteHandler {
     final payload = _pendingPayload;
     if (payload == null || _container.read(sessionProvider) == null) return;
     _pendingPayload = null;
+    if (payload == _widgetAddPayload) {
+      _container
+          .read(analyticsServiceProvider)
+          .track(AnalyticsEvent.widgetAddOpened);
+    }
     final route = switch (payload) {
       NotificationService.dailyTrackingPayload ||
       _widgetAddPayload => AppRoute.transaction,

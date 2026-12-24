@@ -2,6 +2,8 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/common_widgets/dialog_actions.dart';
 import 'package:matumizi/src/exceptions/error_logger.dart';
 import 'package:matumizi/src/features/backup/application/backup_importer.dart';
@@ -44,6 +46,7 @@ class RestoreDataTile extends ConsumerWidget {
     final l10n = context.l10n;
     final importer = ref.read(backupImporterProvider);
     final logger = ref.read(errorLoggerProvider);
+    final analytics = ref.read(analyticsServiceProvider);
     final RestorePlan plan;
     try {
       final text = await ref.read(pickBackupFileProvider)();
@@ -75,6 +78,7 @@ class RestoreDataTile extends ConsumerWidget {
 
     try {
       await importer.restore(plan);
+      analytics.track(AnalyticsEvent.dataRestored);
       _toast(l10n.restoreDone(plan.count), ToastificationType.success);
     } catch (e, st) {
       logger.logError(e, st, message: 'Restore: add the data');

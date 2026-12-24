@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
 import 'package:matumizi/src/features/transfer/data/transfer_repository.dart';
 import 'package:matumizi/src/features/transfer/domain/transfer.dart';
@@ -23,6 +25,7 @@ class TransferSaveController extends _$TransferSaveController {
     final repository = ref.read(transferRepositoryProvider);
     final accounts = ref.read(accountsRepositoryProvider);
     final id = formData.id ?? ref.read(idGeneratorProvider)();
+    final analytics = ref.read(analyticsServiceProvider);
 
     state = const AsyncLoading();
     final result = await AsyncValue.guard(() async {
@@ -51,6 +54,9 @@ class TransferSaveController extends _$TransferSaveController {
       await repository.saveTransfer(transfer);
     });
     if (ref.mounted) state = result;
+    if (!result.hasError && formData.id == null) {
+      analytics.track(AnalyticsEvent.transferAdded);
+    }
   }
 
   /// Removes [transfer] and moves the money back. Accounts deleted since

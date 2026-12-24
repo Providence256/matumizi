@@ -2,6 +2,8 @@ import 'package:clock/clock.dart';
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:matumizi/src/features/goals/data/goals_repository.dart';
 import 'package:matumizi/src/features/goals/domain/savings_goal.dart';
@@ -45,7 +47,11 @@ class GoalController extends _$GoalController {
           color: color,
           createdAt: clock.now(),
         );
-    return _run(() => repository.saveGoal(goal));
+    final analytics = ref.read(analyticsServiceProvider);
+    return _run(() async {
+      await repository.saveGoal(goal);
+      if (existing == null) analytics.track(AnalyticsEvent.goalCreated);
+    });
   }
 
   Future<bool> deleteGoal(String id) {

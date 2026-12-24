@@ -39,7 +39,7 @@ final class AuthControllerProvider
   AuthController create() => AuthController();
 }
 
-String _$authControllerHash() => r'4e6758f5f55b38f45aa8f9f779b210a445299e13';
+String _$authControllerHash() => r'3f5fa1cc3236a9dc4cafd0726436937bfc5e9a5d';
 
 /// Sign-in, sign-up, name change and sign-out. Each method returns whether
 /// it succeeded; the error, if any, is in the state.
