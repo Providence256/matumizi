@@ -5,7 +5,7 @@
 #     "bash tool/check_storage_rules.sh"
 # Every line must show the code it wants; the script fails otherwise.
 B=http://127.0.0.1:9199/v0/b/demo-matumizi.appspot.com/o
-tok() { h=$(printf '{"alg":"none","typ":"JWT"}' | base64 | tr -d '=' | tr '/+' '_-'); p=$(printf '{"sub":"%s","user_id":"%s","iss":"https://securetoken.google.com/demo-matumizi","aud":"demo-matumizi","iat":1700000000,"exp":4000000000,"auth_time":1700000000}' $1 $1 | base64 | tr -d '=\n' | tr '/+' '_-'); check "$h.$p."; }
+tok() { h=$(printf '{"alg":"none","typ":"JWT"}' | base64 | tr -d '=' | tr '/+' '_-'); p=$(printf '{"sub":"%s","user_id":"%s","iss":"https://securetoken.google.com/demo-matumizi","aud":"demo-matumizi","iat":1700000000,"exp":4000000000,"auth_time":1700000000}' $1 $1 | base64 | tr -d '=\n' | tr '/+' '_-'); echo "$h.$p."; }
 up() { curl -s -o /dev/null -w "%{http_code}" -X POST "$B?name=$2" -H "Authorization: Firebase $(tok $1)" -H "Content-Type: $3" --data-binary @$4; }
 get() { curl -s -o /dev/null -w "%{http_code}" "$B/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" $2)?alt=media" -H "Authorization: Firebase $(tok $1)"; }
 lst() { curl -s -o /dev/null -w "%{http_code}" "$B?prefix=users/$2/attachments/&delimiter=/" -H "Authorization: Firebase $(tok $1)"; }
