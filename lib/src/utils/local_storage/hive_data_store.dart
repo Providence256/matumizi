@@ -227,6 +227,15 @@ class HiveDataStore {
     symbol: '\$',
   );
 
+  /// Each change of the default currency, made here or not (sync from
+  /// another phone, restore). Nothing while signed out.
+  Stream<Currency> watchDefaultCurrency() {
+    if (_uid == null) return const Stream.empty();
+    return box(
+      defaultCurrencyBoxName,
+    ).watch(key: defaultCurrencyKey).map((_) => getDefaultCurrency());
+  }
+
   Currency getDefaultCurrency() {
     if (_uid == null) return _usd;
     final currency = box(

@@ -29,7 +29,14 @@ class DefaultCurrencyController extends _$DefaultCurrencyController {
   @override
   Currency build() {
     ref.watch(sessionProvider);
-    return ref.watch(dataStoreProvider).getDefaultCurrency();
+    final dataStore = ref.watch(dataStoreProvider);
+    // Also changed by the sync (another phone) and the restore: the
+    // amounts, and the home screen widget, follow at once.
+    final subscription = dataStore.watchDefaultCurrency().listen((currency) {
+      if (currency != state) state = currency;
+    });
+    ref.onDispose(subscription.cancel);
+    return dataStore.getDefaultCurrency();
   }
 
   void updateDefaultCurrency(Currency currency) {

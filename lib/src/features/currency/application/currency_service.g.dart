@@ -48,7 +48,7 @@ final class DefaultCurrencyControllerProvider
 }
 
 String _$defaultCurrencyControllerHash() =>
-    r'ed09224e4fa938fe41ad5458710b861aea0f27f6';
+    r'69858a14779b82b2d6afea643770a09dea6fb392';
 
 /// The user's default currency: totals, budgets and new accounts use it.
 /// Each user has their own.
