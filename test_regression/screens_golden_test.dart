@@ -24,6 +24,7 @@ import 'package:matumizi/src/features/account/data/account_repository.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/account/presentation/account_screen.dart';
 import 'package:matumizi/src/features/account/presentation/add_account_screen.dart';
+import 'package:matumizi/src/features/account/presentation/default_account_screen.dart';
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
 import 'package:matumizi/src/features/authentication/data/session.dart';
 import 'package:matumizi/src/features/authentication/domain/app_user.dart';
@@ -83,32 +84,20 @@ import 'package:matumizi/src/theme/app_theme.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:toastification/toastification.dart';
 
+import '../test/helpers/recording_auth.dart';
+
 final eur = Currency(code: 'EUR', name: 'Euro', symbol: '€');
 final usd = Currency(code: 'USD', name: 'US Dollar', symbol: r'$');
 
-class FakeAuth implements AuthRepository {
-  static const user = AppUser(
-    uid: 'u1',
-    email: 'amani@example.com',
-    displayName: 'Amani',
-  );
+const amani = AppUser(
+  uid: 'u1',
+  email: 'amani@example.com',
+  displayName: 'Amani',
+);
 
-  @override
-  AppUser? get currentUser => user;
-
-  @override
-  Stream<AppUser?> authStateChanges() => Stream.value(user);
-
-  @override
-  Stream<AppUser?> userChanges() => Stream.value(user);
-
-  /// The verification screen checks every few seconds: never verified here.
-  @override
-  Future<bool> reloadUser() async => false;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
+/// Signed in as [amani]. The verification screen checks every few seconds:
+/// never verified here.
+RecordingAuth amaniAuth() => RecordingAuth(user: amani, verified: false);
 
 Future<void> loadFonts() async {
   Future<void> load(String family, List<String> paths) async {
@@ -339,6 +328,7 @@ final screens = <String, Widget Function()>{
   'transfer_new': () => NewTransferScreen(transfer: transfer),
   'accounts': () => const AccountScreen(),
   'account_add': () => AddAccountScreen(account: mainAccount),
+  'account_first': () => const DefaultAccountScreen(),
   'categories': () => const CategoriesScreen(),
   'category_add': () => AddCategoryScreen(
     args: CategoryArgs(category: food, type: TransactionType.expense),
@@ -396,12 +386,10 @@ void main() {
                 AttachmentRepository(Directory('${dir.path}/docs')),
               ),
               sessionProvider.overrideWith(() => SessionController.fixed('u1')),
-              authRepositoryProvider.overrideWithValue(FakeAuth()),
+              authRepositoryProvider.overrideWithValue(amaniAuth()),
               // The version is read from the platform, absent in tests.
               appVersionProvider.overrideWith((ref) async => '1.0.0 (1)'),
-              currentUserProvider.overrideWith(
-                (ref) => Stream.value(FakeAuth.user),
-              ),
+              currentUserProvider.overrideWith((ref) => Stream.value(amani)),
               exchangeRatesProvider.overrideWith(
                 (ref, base) async => ExchangeRates(
                   base: 'EUR',

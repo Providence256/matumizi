@@ -8,39 +8,21 @@ import 'package:matumizi/src/features/authentication/presentation/verify_email_s
 import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:toastification/toastification.dart';
 
-/// A signed-in email account; [verified] flips when the "link is opened".
-class FakeAuth implements AuthRepository {
-  bool verified = false;
-  final calls = <String>[];
+import 'helpers/recording_auth.dart';
 
-  @override
-  AppUser? get currentUser =>
-      AppUser(uid: 'u', email: 'jane@mail.com', emailVerified: verified);
-
-  @override
-  Future<void> sendEmailVerification({String? languageCode}) async =>
-      calls.add('send in $languageCode');
-
-  @override
-  Future<bool> reloadUser() async {
-    calls.add('reload');
-    return verified;
-  }
-
-  @override
-  Future<void> signOut() async => calls.add('signOut');
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
+/// A signed-in email account; [RecordingAuth.verified] flips when the
+/// "link is opened".
+RecordingAuth unverified() => RecordingAuth(
+  user: const AppUser(uid: 'u', email: 'jane@mail.com', emailVerified: false),
+);
 
 /// The screen behind a router that lets verified users through, like the
 /// app's (see appRedirect).
-Widget app(FakeAuth auth, {Locale locale = const Locale('en')}) {
+Widget app(RecordingAuth auth, {Locale locale = const Locale('en')}) {
   final router = GoRouter(
     initialLocation: '/verify-email',
     redirect: (context, state) =>
-        auth.currentUser!.emailVerified ? '/home' : null,
+        auth.currentUser?.emailVerified ?? false ? '/home' : null,
     routes: [
       GoRoute(
         path: '/verify-email',
@@ -75,7 +57,7 @@ Future<void> settleToasts(WidgetTester tester) =>
 
 void main() {
   testWidgets('tells where the link was sent', (tester) async {
-    await tester.pumpWidget(app(FakeAuth()));
+    await tester.pumpWidget(app(unverified()));
     await tester.pump();
 
     expect(find.text('Verify your email'), findsOneWidget);
@@ -83,7 +65,7 @@ void main() {
   });
 
   testWidgets('resend waits 60 s (the email was just sent)', (tester) async {
-    final auth = FakeAuth();
+    final auth = unverified();
     await tester.pumpWidget(app(auth));
     await tester.pump();
 
@@ -100,7 +82,7 @@ void main() {
 
     await showToasts(tester);
 
-    expect(auth.calls.where((c) => c != 'reload'), ['send in en']);
+    expect(auth.calls.where((c) => c != 'reload'), ['verify in en']);
     expect(find.text('Email sent to jane@mail.com.'), findsOneWidget);
     // And the wait starts again.
     expect(find.text('Resend in 59 s'), findsOneWidget);
@@ -108,7 +90,7 @@ void main() {
   });
 
   testWidgets('"I\'ve verified it" before opening the link', (tester) async {
-    final auth = FakeAuth();
+    final auth = unverified();
     await tester.pumpWidget(app(auth));
     await tester.pump();
 
@@ -124,7 +106,7 @@ void main() {
   });
 
   testWidgets('once the link is opened, lets the user in', (tester) async {
-    final auth = FakeAuth();
+    final auth = unverified();
     await tester.pumpWidget(app(auth));
     await tester.pump();
 
@@ -136,7 +118,7 @@ void main() {
   });
 
   testWidgets('checks by itself when the user comes back', (tester) async {
-    final auth = FakeAuth();
+    final auth = unverified();
     await tester.pumpWidget(app(auth));
     await tester.pump();
 
@@ -150,7 +132,7 @@ void main() {
   });
 
   testWidgets('"Use another address" signs out', (tester) async {
-    final auth = FakeAuth();
+    final auth = unverified();
     await tester.pumpWidget(app(auth));
     await tester.pump();
 
@@ -161,7 +143,7 @@ void main() {
   });
 
   testWidgets('in French', (tester) async {
-    await tester.pumpWidget(app(FakeAuth(), locale: const Locale('fr')));
+    await tester.pumpWidget(app(unverified(), locale: const Locale('fr')));
     await tester.pump();
 
     expect(find.text('Vérifiez votre e-mail'), findsOneWidget);
@@ -172,7 +154,7 @@ void main() {
   testWidgets('moves on by itself once the link is opened elsewhere', (
     tester,
   ) async {
-    final auth = FakeAuth();
+    final auth = unverified();
     await tester.pumpWidget(app(auth));
     await tester.pump();
 

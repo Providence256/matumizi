@@ -16,24 +16,13 @@ import 'package:hive/hive.dart';
 import 'package:path/path.dart' as p;
 import 'package:toastification/toastification.dart';
 
+import 'helpers/recording_auth.dart';
+
 const providence = AppUser(
   uid: 'u1',
   email: 'providence@mail.com',
   displayName: 'Providence Musaghi',
 );
-
-class FakeAuthRepository implements AuthRepository {
-  final renamed = <String>[];
-
-  @override
-  Future<void> updateDisplayName(String name) async => renamed.add(name);
-
-  @override
-  AppUser? get currentUser => providence;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
 
 void main() {
   group('AppUser', () {
@@ -184,14 +173,14 @@ void main() {
 
   group('ProfileScreen', () {
     late Box<String> preferences;
-    late FakeAuthRepository auth;
+    late RecordingAuth auth;
 
     setUp(() async {
       preferences = await Hive.openBox<String>(
         'screen${DateTime.now().microsecondsSinceEpoch}',
         bytes: Uint8List(0),
       );
-      auth = FakeAuthRepository();
+      auth = RecordingAuth(user: providence);
     });
 
     tearDown(() => preferences.close());
@@ -250,7 +239,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      expect(auth.renamed, ['Providence M.']);
+      expect(auth.calls, ['rename Providence M.']);
       expect(find.text('Name updated'), findsOneWidget);
       await tester.pump(const Duration(seconds: 4));
     });

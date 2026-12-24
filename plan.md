@@ -739,9 +739,9 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
   - taux de change fixes sans réseau (`FakeExchangeRateRemoteRepository`), code PIN en mémoire (`InMemorySecureStore`), notifications jamais demandées ni programmées (`SilentNotificationService`) ;
   - restent actifs : l'écran de bienvenue (il s'efface seul en une seconde) et les toasts (n'apparaissent qu'après une action).
   - Tests : `test/demo_mode_test.dart` (7 tests).
-- [ ] Rassembler les fausses authentifications des tests (5 versions différentes) sur `FakeAuthRepository`, quand on retouchera ces tests.
-- [ ] Faire passer l'enregistrement d'« ajouter un compte », « nouveau virement » et « premier compte » par ces dépôts factices.
-- [ ] Ajouter les captures de ces trois écrans.
+- [x] Rassembler les fausses authentifications des tests sur `FakeAuthRepository` — fait le 23 décembre 2026 (branche `test-fakes-cleanup`). Il y en avait 8 (dans 7 fichiers de tests et l'assistant de l'écran d'accueil). Elles sont remplacées par `RecordingAuth` (`test/helpers/recording_auth.dart`), une sous-classe de `FakeAuthRepository` qui note chaque appel (« signIn », « reauth », « signOut »…) et échoue à la demande (erreur de connexion, fenêtre Google fermée, mauvais mot de passe, suppression hors ligne, état du compte, e-mail vérifié ou non). Le faux du mode démo ne change pas.
+- [x] Enregistrement d'« ajouter un compte », « nouveau virement » et « premier compte » par les dépôts — fait le 23 décembre 2026. Les deux premiers passaient déjà par `AccountRepository` et `TransferRepository`. Le premier compte écrivait directement dans `HiveDataStore` depuis l'écran : il passe maintenant par `FirstAccountService` (`account/application/first_account_service.dart`, testé dans `test/first_account_service_test.dart`). Les dépôts Hive restent réels dans les tests (dossier temporaire), comme décidé plus haut.
+- [x] Captures de ces trois écrans : « ajouter un compte » et « nouveau virement » y étaient déjà ; « premier compte » ajouté (`account_first`) le 23 décembre 2026. À reprendre avec les captures officielles : dans les tests, le texte en demi-gras (poids 600 : boutons, codes de devise) s'affiche en barres blanches, car le chargeur de polices des tests ne trouve pas ce poids. Sur téléphone, le texte s'affiche bien.
 
 **Tests d'intégration** (dans `integration_test/`)
 
