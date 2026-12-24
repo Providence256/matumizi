@@ -1,6 +1,7 @@
 import 'package:matumizi/src/exceptions/error_logger.dart';
 import 'dart:async';
 
+import 'package:matumizi/src/features/analytics/data/performance_client.dart';
 import 'package:matumizi/src/features/sync/data/remote_store.dart';
 import 'package:matumizi/src/features/sync/application/attachment_sync.dart';
 import 'package:matumizi/src/features/sync/application/sync_failures.dart';
@@ -27,6 +28,7 @@ class UserSync {
     this.attachments,
     SyncFailures? failures,
     this.logger = const ErrorLogger(),
+    this.performance = const NoPerformanceClient(),
   }) : failures = failures ?? SyncFailures(logger: logger);
 
   final HiveDataStore dataStore;
@@ -48,6 +50,9 @@ class UserSync {
 
   /// Where sync failures go; the app listens to its problems.
   final SyncFailures failures;
+
+  /// Times the first sync of each session (`initial_sync`).
+  final PerformanceClient performance;
 
   /// How long sign-in waits for the cloud before showing the (local) data.
   static const initialSyncTimeout = Duration(seconds: 8);
@@ -94,8 +99,27 @@ class UserSync {
       onRemoteChanges: (names) => _onRemoteChanges(uid, names),
       failures: failures,
     );
+    final hadLocalData = _hasLocalData;
+    final trace = await performance.startTrace('initial_sync');
     _service = service..start();
     await attachments?.start(uid);
+    // Until the cloud has answered, even after the timeout below. An
+    // offline session never stops it: Firebase drops it.
+    unawaited(
+      service.initialSync
+          .then(
+            (_) => trace.stop(
+              attributes: {
+                'local_data': hadLocalData ? 'yes' : 'no',
+                'existing_user': existingUser ? 'yes' : 'no',
+              },
+            ),
+          )
+          .catchError(
+            (Object e, StackTrace st) =>
+                logger.logError(e, st, message: 'initial_sync trace'),
+          ),
+    );
 
     // This phone already has the user's data from an earlier session (a
     // restart, not a first sign-in here): show it at once, the cloud

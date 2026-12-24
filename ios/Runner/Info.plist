@@ -73,6 +73,10 @@
 				</array>
 			</dict>
 		</array>
+	<!-- Performance measures: off until the app reads the user's choice
+	     (Settings > Privacy); Firebase keeps it for the next launches. -->
+	<key>FirebasePerformanceCollectionEnabled</key>
+	<false/>
 	<!-- Firebase Analytics: off until the app reads the user's choice
 	     (AnalyticsService.start); no ad personalisation (the advertising ID
 	     isn't linked either: FirebaseAnalyticsIdentitySupport is absent). -->

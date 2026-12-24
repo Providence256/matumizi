@@ -246,6 +246,14 @@ Firebase console > Analytics > DebugView, run a debug build with
 Add an event in `analytics_event.dart`, and say what it sends in the
 privacy policy (`website/_pages/`) and `docs/fiches_stores.md`.
 
+The same switch covers Firebase Performance Monitoring
+(`performance_client.dart`): the `startup` trace (until the first frame,
+one `<step>_ms` metric per `timeStartupStep`), the `initial_sync` trace
+(until the cloud answers) and the exchange-rate requests (Dio's
+`PerformanceInterceptor`). Off in debug builds too; `ANALYTICS_DEBUG`
+turns it on. Measures show in Firebase console > Performance after about
+12 hours.
+
 ### Crash reports (Crashlytics)
 
 Serious errors and crashes go to Firebase Crashlytics, through `ErrorLogger`

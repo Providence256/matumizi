@@ -91,6 +91,22 @@ void main() {
       expect(client.collectionEnabled, isTrue);
     });
 
+    test('the performance measures follow the switch', () async {
+      final performance = FakePerformanceClient();
+      final analytics = AnalyticsService(
+        client: FakeAnalyticsClient(),
+        preferences: AnalyticsPreferencesRepository(preferences),
+        logger: const ErrorLogger(),
+        performance: performance,
+      );
+
+      await analytics.start();
+      expect(performance.collectionEnabled, isTrue);
+
+      await analytics.setEnabled(false);
+      expect(performance.collectionEnabled, isFalse);
+    });
+
     test('switched off: nothing is sent, the choice is kept', () async {
       final client = FakeAnalyticsClient();
       final analytics = service(client);
