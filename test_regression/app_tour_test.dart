@@ -20,7 +20,8 @@ import 'package:matumizi/src/features/transaction/data/attachment_repository.dar
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 
 import '../test/helpers/recording_auth.dart';
-import 'screens_golden_test.dart' show amani, seed, loadFonts;
+import 'screens_golden_test.dart' show amani, seed;
+import '../test/helpers/app_fonts.dart';
 
 /// Notifications are the phone's: nothing to schedule in the tour.
 class FakeNotifications implements NotificationService {
@@ -143,7 +144,7 @@ Future<void> finish(WidgetTester tester) =>
 
 void main() {
   setUpAll(() async {
-    await loadFonts();
+    await loadAppFonts();
     dir = await Directory.systemTemp.createTemp('app_tour');
     store = HiveDataStore();
     await store.init(path: dir.path);

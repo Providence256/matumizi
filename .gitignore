@@ -51,6 +51,7 @@ test_regression/failures/
 
 # Golden test diff images of a failed run
 test/failures/
+test/goldens/failures/
 
 # Android signing: upload key and its passwords (keep them out of git)
 key.properties

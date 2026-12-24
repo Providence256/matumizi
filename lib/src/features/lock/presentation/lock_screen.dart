@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:async';
 
 import 'package:matumizi/src/features/lock/domain/app_lock_state.dart';
@@ -41,7 +42,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   Duration? _waitLeft() {
     final until = ref.read(appLockProvider).lockedUntil;
     if (until == null) return null;
-    final left = until.difference(DateTime.now());
+    final left = until.difference(clock.now());
     return left.isNegative ? null : left;
   }
 

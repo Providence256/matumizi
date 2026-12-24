@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/item_card.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/utils/money_format.dart';
@@ -23,7 +24,7 @@ class GoalSummaryCard extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final goal = progress.goal;
-    final now = DateTime.now();
+    final now = clock.now();
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
       decoration: BoxDecoration(

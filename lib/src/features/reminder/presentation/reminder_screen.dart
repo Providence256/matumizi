@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/custom_dialog.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
@@ -132,6 +133,6 @@ class ReminderScreen extends ConsumerWidget {
       reminder.time.minute,
     );
 
-    return reminderDateTime.isBefore(DateTime.now());
+    return reminderDateTime.isBefore(clock.now());
   }
 }

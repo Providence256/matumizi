@@ -1,3 +1,5 @@
+import 'package:clock/clock.dart';
+
 /// Dates picked on a calendar come at midnight: they carry no time.
 extension DayTime on DateTime {
   /// This day at the time of day of [time] (to the minute).
@@ -14,5 +16,5 @@ DateTime pickedDay(DateTime day, {DateTime? previous, DateTime? now}) =>
     day.atTimeOf(
       previous != null && previous.hasTimeOfDay
           ? previous
-          : (now ?? DateTime.now()),
+          : (now ?? clock.now()),
     );

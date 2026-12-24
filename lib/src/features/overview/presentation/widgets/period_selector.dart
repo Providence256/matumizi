@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/overview/domain/period_report.dart';
 import 'package:matumizi/src/features/overview/presentation/overview_providers.dart';
 import 'package:matumizi/src/localization/l10n.dart';
@@ -30,7 +31,7 @@ class PeriodSelector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final now = DateTime.now();
+    final now = clock.now();
     final isCurrent =
         lastMonth.year == now.year && lastMonth.month == now.month;
 

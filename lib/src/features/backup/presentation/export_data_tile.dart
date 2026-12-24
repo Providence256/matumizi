@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ class ExportDataTile extends ConsumerWidget {
       final text = ref.read(backupExporterProvider).export(appVersion: version);
       final folder = await ref.read(backupFolderProvider)();
       final file = File(
-        p.join(folder.path, BackupFormat.fileName(DateTime.now())),
+        p.join(folder.path, BackupFormat.fileName(clock.now())),
       );
       await file.writeAsString(text, flush: true);
       await ref.read(shareBackupFileProvider)(

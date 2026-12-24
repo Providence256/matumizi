@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:async';
 
 import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
@@ -44,7 +45,7 @@ final budgetProgressListProvider =
       if (needsRates && ratesAsync.isLoading) return const AsyncLoading();
 
       final rates = ratesAsync.value?.rates ?? const <String, double>{};
-      final now = DateTime.now();
+      final now = clock.now();
       return AsyncData([
         for (final budget in budgets)
           BudgetProgress.compute(
@@ -105,7 +106,7 @@ class BudgetSaveController extends _$BudgetSaveController {
 
     state = const AsyncLoading();
     final result = await AsyncValue.guard(
-      () => repository.save(formData.toBudget(id, now: DateTime.now())),
+      () => repository.save(formData.toBudget(id, now: clock.now())),
     );
     if (ref.mounted) state = result;
   }

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/outlined_surface.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/utils/readable_color.dart';
@@ -104,7 +105,7 @@ class FilterBar extends ConsumerWidget {
                 return;
               }
 
-              final now = DateTime.now();
+              final now = clock.now();
               final current = filter.customRange;
               final range = await showDateRangePicker(
                 context: context,

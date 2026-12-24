@@ -84,6 +84,7 @@ import 'package:matumizi/src/theme/app_theme.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:toastification/toastification.dart';
 
+import '../test/helpers/app_fonts.dart';
 import '../test/helpers/recording_auth.dart';
 
 final eur = Currency(code: 'EUR', name: 'Euro', symbol: '€');
@@ -98,30 +99,6 @@ const amani = AppUser(
 /// Signed in as [amani]. The verification screen checks every few seconds:
 /// never verified here.
 RecordingAuth amaniAuth() => RecordingAuth(user: amani, verified: false);
-
-Future<void> loadFonts() async {
-  Future<void> load(String family, List<String> paths) async {
-    final loader = FontLoader(family);
-    for (final path in paths) {
-      final bytes = File(path).readAsBytesSync();
-      loader.addFont(Future.value(ByteData.sublistView(bytes)));
-    }
-    await loader.load();
-  }
-
-  await load('Poppins', [
-    for (final w in ['Regular', 'Medium', 'Bold', 'Light'])
-      'assets/fonts/Poppins-$w.ttf',
-  ]);
-  final home = Platform.environment['HOME'];
-  await load('packages/iconsax/iconsax', [
-    '$home/.pub-cache/hosted/pub.dev/iconsax-0.0.8/lib/assets/fonts/iconsax.ttf',
-  ]);
-  final flutterRoot = Platform.environment['FLUTTER_ROOT'];
-  await load('MaterialIcons', [
-    '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-  ]);
-}
 
 final now = DateTime.now();
 DateTime day(int daysAgo, [int hour = 10]) =>
@@ -350,7 +327,7 @@ void main() {
   final goldens = Platform.environment['GOLDENS_DIR'] ?? 'goldens';
 
   setUpAll(() async {
-    await loadFonts();
+    await loadAppFonts();
     dir = await Directory.systemTemp.createTemp('theme_regression');
     store = HiveDataStore();
     await store.init(path: dir.path);

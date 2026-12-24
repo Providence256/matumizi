@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/currency/domain/exchange_rates.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +17,7 @@ class ExchangeRateLocalRepository {
   }
 
   bool isCacheValid(ExchangeRates rates) {
-    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final now = clock.now().millisecondsSinceEpoch ~/ 1000;
 
     return now < rates.nextUpdateUnix;
   }

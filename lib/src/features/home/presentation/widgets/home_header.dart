@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
 import 'package:matumizi/src/features/profile/presentation/profile_photo_controller.dart';
@@ -24,7 +25,7 @@ class HomeHeader extends ConsumerWidget {
         ref.watch(currentUserProvider).value ??
         ref.read(authRepositoryProvider).currentUser;
     final firstName = user?.name.trim().split(RegExp(r'\s+')).first ?? '';
-    final today = DateFormat.MMMMEEEEd().format(DateTime.now());
+    final today = DateFormat.MMMMEEEEd().format(clock.now());
     String? photo;
     if (user != null) {
       ref.watch(profilePhotoProvider(user.uid));

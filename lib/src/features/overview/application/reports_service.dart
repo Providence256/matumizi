@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
 import 'package:matumizi/src/utils/convert_currency_helper.dart';
 import 'package:matumizi/src/features/overview/domain/month_summary.dart';
@@ -10,7 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// First day of the current month.
 DateTime currentMonth() {
-  final now = DateTime.now();
+  final now = clock.now();
   return DateTime(now.year, now.month);
 }
 

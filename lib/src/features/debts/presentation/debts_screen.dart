@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
@@ -84,7 +85,7 @@ class _DebtList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final now = DateTime.now();
+    final now = clock.now();
 
     return ref
         .watch(debtsProvider)

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/reminder/domain/reminder_order.dart';
 import 'package:matumizi/src/features/reminder/domain/reminder.dart';
 import 'package:matumizi/src/features/reminder/domain/frequency_options.dart';
@@ -47,7 +48,7 @@ class ReminderRepository {
   }
 
   Future<void> syncRemindersStates() async {
-    final now = DateTime.now();
+    final now = clock.now();
     final reminders = _box.values
         .where((r) => r.isActive && r.option == FrequencyOptions.once)
         .toList();
@@ -82,7 +83,7 @@ final reminderListProvider = StreamProvider.autoDispose<List<Reminder>>((ref) {
   reminderRepo.syncRemindersStates();
   // Soonest first, not in the order they were created.
   return reminderRepo.watchAllReminders().map(
-    (reminders) => sortReminders(reminders, DateTime.now()),
+    (reminders) => sortReminders(reminders, clock.now()),
   );
 });
 

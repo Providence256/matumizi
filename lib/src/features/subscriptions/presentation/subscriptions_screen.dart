@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
@@ -108,7 +109,7 @@ class SubscriptionsScreen extends ConsumerWidget {
                   ),
                 );
               }
-              final now = DateTime.now();
+              final now = clock.now();
               return ListView(
                 // Bottom padding keeps the last row above the button.
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),

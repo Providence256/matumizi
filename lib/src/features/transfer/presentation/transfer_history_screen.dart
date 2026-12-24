@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
@@ -105,7 +106,7 @@ class TransferHistoryScreen extends ConsumerWidget {
   }
 
   String _dateLabel(DateTime date, AppLocalizations l10n) {
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     // Built from day numbers: subtracting 24 h misses on a DST change day.
     final yesterday = DateTime(now.year, now.month, now.day - 1);
@@ -126,7 +127,7 @@ class _TransfersSummary extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final now = DateTime.now();
+    final now = clock.now();
     final thisMonth = transfers
         .where((t) => t.date.year == now.year && t.date.month == now.month)
         .length;

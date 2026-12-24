@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/utils/async_value_ui.dart';
 import 'package:matumizi/src/features/recurring/presentation/recurring_controller.dart';
 import 'package:matumizi/src/common_widgets/animated_choice_chip.dart';
@@ -93,7 +94,7 @@ class _EditRecurringScreenState extends ConsumerState<EditRecurringScreen> {
   }
 
   Future<void> _pickEndDate() async {
-    final now = DateTime.now();
+    final now = clock.now();
     final picked = await showDatePicker(
       context: context,
       initialDate: _endDate ?? widget.series.nextDue,

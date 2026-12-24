@@ -94,6 +94,7 @@ the repository. To point the app at another Firebase project, run
 | Static analysis (must report no issues) | `flutter analyze` |
 | Formatting | `dart format lib test test_regression integration_test` |
 | Tests | `flutter test` |
+| Golden captures: 12 main screens, light and dark, French and English, compared on Linux only (the CI); skipped on a Mac. After a visual change, run the **Update goldens** workflow on the branch (Actions tab): it commits the new captures | `test/goldens/` |
 | Screen regression check (light and dark captures of every screen) | `flutter test test_regression` |
 | Integration tests: the 6 main journeys on a simulator or phone (about 3 min) | `flutter test integration_test -d <device>` |
 | Logo: redraw the brand images after editing `tool/render_brand.py` (needs Chrome) | `python3 tool/render_brand.py` |

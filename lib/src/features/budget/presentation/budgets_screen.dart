@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
@@ -82,7 +83,7 @@ class _BudgetsTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progressAsync = ref.watch(budgetProgressListProvider);
-    final now = DateTime.now();
+    final now = clock.now();
 
     return progressAsync.when(
       data: (progressList) {

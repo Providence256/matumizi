@@ -1,7 +1,8 @@
 # Checks every push and pull request (plan, 7.3).
 #
 # - checks (Linux, every push and pull request): generated code up to date,
-#   formatting, analysis, no print(), unit and widget tests, Android build.
+#   formatting, analysis, no print() or DateTime.now(), unit, widget and
+#   golden tests (test/goldens/, see goldens.yml), Android build.
 # - ios (macOS, only on main or when run by hand): macOS minutes cost ten
 #   times Linux ones on a private repository.
 #
@@ -62,8 +63,24 @@ jobs:
             exit 1
           fi
 
+      - name: No DateTime.now() in lib/ (use clock.now(), which tests can fix)
+        run: |
+          if grep -rn 'DateTime\.now()' lib --include='*.dart'; then
+            echo "::error::DateTime.now() found in lib/: use clock.now() (package:clock)"
+            exit 1
+          fi
+
       - name: Tests
         run: flutter test
+
+      # A golden capture that differs: the expected, actual and diff images.
+      - name: Golden differences
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: test/goldens/failures/
+          if-no-files-found: ignore
 
       - uses: actions/setup-java@v4
         with:

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:matumizi/src/common_widgets/picker_field.dart';
 import 'package:matumizi/src/localization/l10n.dart';
@@ -18,7 +19,7 @@ class DatePickerSection extends StatelessWidget {
 
   Future<void> _selectDateDialog(BuildContext context) async {
     final config = CalendarDatePicker2WithActionButtonsConfig(
-      lastDate: DateTime.now(),
+      lastDate: clock.now(),
       calendarType: CalendarDatePicker2Type.single,
       selectedDayHighlightColor: context.palette.accent,
       dayTextStyle: context.textStyles.calendarDay,
@@ -42,7 +43,7 @@ class DatePickerSection extends StatelessWidget {
 
   /// "Aujourd'hui" / "Hier" under the date, when it is one of those.
   static String? _relative(DateTime date, AppLocalizations l10n) {
-    final now = DateTime.now();
+    final now = clock.now();
     final days = DateTime(
       now.year,
       now.month,
