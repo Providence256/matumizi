@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/exceptions/error_logger.dart';
 import 'package:matumizi/src/features/about/data/app_version.dart';
 import 'package:matumizi/src/features/backup/application/backup_exporter.dart';
@@ -57,6 +59,9 @@ class ExportDataTile extends ConsumerWidget {
         XFile(file.path, mimeType: 'application/json'),
         origin,
       );
+      ref
+          .read(analyticsServiceProvider)
+          .track(AnalyticsEvent.dataExported(ExportFormat.backup));
     } catch (e, st) {
       ref.read(errorLoggerProvider).logError(e, st, message: 'Export my data');
       toastification.show(

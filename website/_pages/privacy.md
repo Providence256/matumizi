@@ -38,6 +38,11 @@ Photos you attach to a transaction are made smaller (1600 pixels at most), then 
 ### Crash reports
 When the app crashes or hits a serious error, it sends a technical report: where the error happened in the code, the phone's model and system, the app version, the app screen open when the error happened and the ones before it, a technical installation identifier and your account identifier (never your email). Any email address in an error message is removed before sending. These reports do not contain your amounts, notes or photos.
 
+### Usage statistics
+To learn which features are used and where the app can improve, it sends anonymous usage statistics: the screens opened and a few actions (for example "a transaction was added", "a budget was created", with only their kind: expense or income, monthly or weekly), the language, theme and default currency, the phone's model and system, the approximate country and a technical installation identifier. They **never contain your amounts, notes, account names, email or account identifier**. They do not use the phone's advertising identifier and are not used for advertising.
+
+You can turn them off at any time: Profile, Settings, Privacy, then "Share anonymous usage statistics".
+
 ### Permissions the app asks for
 - **Camera and photos**: only when you add a receipt or a profile photo.
 - **Notifications**: for your payment reminders.
@@ -49,8 +54,9 @@ When the app crashes or hits a serious error, it sends a technical report: where
 - To keep your data and sync it between your devices.
 - To send the emails your account needs: confirming your address, choosing a new password, changing your address.
 - To find and fix crashes and errors (crash reports).
+- To understand which features are used, so we can improve the app (usage statistics).
 
-We do this because it is necessary to provide the service you ask for by using the app. For crash reports, it is our legitimate interest in providing an app that works.
+We do this because it is necessary to provide the service you ask for by using the app. For crash reports and usage statistics, it is our legitimate interest in providing an app that works and gets better; you can turn usage statistics off in the settings.
 
 ## 3. Services that help us
 
@@ -60,6 +66,7 @@ We do this because it is necessary to provide the service you ask for by using t
 | **Cloud Firestore** (Google) | Syncing your data | Your financial data |
 | **Cloud Storage for Firebase** (Google) | Storing receipt photos | The photos you attach to your transactions |
 | **Firebase Crashlytics** (Google) | Crash and serious error reports | Technical trace of the error, phone model and system, app version, installation identifier, account identifier |
+| **Google Analytics for Firebase** (Google) | Anonymous usage statistics (can be turned off) | Screens opened and kinds of actions, language, theme, default currency, phone model and system, approximate country, installation identifier. No amounts, no email, no advertising identifier. |
 | **Firebase App Check** (Google) | Checking that requests come from the official app | An attestation provided by the phone (Play Integrity or App Attest), with no personal data you entered |
 | **Firebase Hosting** (Google) | This website and the pages opened from emails | The technical information of any website visit (IP address) |
 | **Exchange Rate API** ([open.er-api.com](https://www.exchangerate-api.com)) | Exchange rates to convert your amounts | No personal data: only a currency code. As with any website, the service sees your phone's IP address. |
@@ -74,7 +81,7 @@ Synced data is kept by Google Cloud **in the United States**. For people in the 
 
 Your data is kept as long as your account exists. When you delete your account, it is erased from our servers and from the phone. Google's technical backups are erased afterwards, within Google's own time limits.
 
-Crash reports are deleted automatically after 90 days.
+Crash reports are deleted automatically after 90 days, detailed usage statistics after 2 months.
 
 ## 6. Deleting your account
 

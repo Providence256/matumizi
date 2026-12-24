@@ -576,5 +576,8 @@
   "noMailApp": "Aucune application d'e-mail trouvée. Écrivez-nous à {email}.",
   "legalNotice": "En continuant, vous acceptez les {terms} et la {privacy}.",
   "legalNoticeTerms": "conditions d'utilisation",
-  "legalNoticePrivacy": "politique de confidentialité"
+  "legalNoticePrivacy": "politique de confidentialité",
+  "privacySection": "Confidentialité",
+  "usageStatistics": "Partager des statistiques anonymes",
+  "usageStatisticsHint": "Sans montants ni données personnelles. Nous aide à améliorer Matumizi."
 }

@@ -1,6 +1,8 @@
 import 'package:clock/clock.dart';
 import 'dart:async';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:matumizi/src/features/debts/data/debts_repository.dart';
 import 'package:matumizi/src/features/debts/domain/debt.dart';
@@ -49,7 +51,11 @@ class DebtController extends _$DebtController {
           note: note,
           createdAt: clock.now(),
         );
-    return _run(() => repository.saveDebt(debt));
+    final analytics = ref.read(analyticsServiceProvider);
+    return _run(() async {
+      await repository.saveDebt(debt);
+      if (existing == null) analytics.track(AnalyticsEvent.debtCreated);
+    });
   }
 
   Future<bool> deleteDebt(String id) {

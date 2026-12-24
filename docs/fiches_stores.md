@@ -1,8 +1,8 @@
 # Fiches des stores : réponses aux questionnaires
 
-Réponses préparées le 19 décembre 2026 et mises à jour le 22 décembre (Crashlytics) et le 23 décembre (photos de reçus dans Storage), d'après ce que l'app envoie vraiment (code de la version 1.0.0). Elles doivent rester d'accord avec la politique de confidentialité (`website/_pages/confidentialite.md`).
+Réponses préparées le 19 décembre 2026 et mises à jour le 22 décembre (Crashlytics), le 23 décembre (photos de reçus dans Storage) et le 24 décembre (Google Analytics), d'après ce que l'app envoie vraiment (code de la version 1.0.0). Elles doivent rester d'accord avec la politique de confidentialité (`website/_pages/confidentialite.md`).
 
-**À mettre à jour** dès qu'un de ces points change : Analytics (phase 6, P2), connexion Apple (3.1).
+**À mettre à jour** dès qu'un de ces points change : connexion Apple (3.1), nouvel événement Analytics qui porterait une donnée personnelle.
 
 ## Ce que l'app envoie hors du téléphone
 
@@ -13,6 +13,7 @@ Réponses préparées le 19 décembre 2026 et mises à jour le 22 décembre (Cra
 | Photos de reçus jointes aux transactions (réduites à 1600 px) | Cloud Storage for Firebase (`users/<uid>/attachments/…`) | Synchronisation |
 | Attestation de l'appareil (Play Integrity, App Attest) | Firebase App Check | Sécurité |
 | Rapports de plantage : trace de l'erreur (e-mails effacés), modèle et système du téléphone, version, écran ouvert et précédents (modèle d'adresse, sans identifiant), identifiant d'installation Crashlytics, uid du compte | Firebase Crashlytics | Corriger les plantages (désactivé en debug) |
+| Statistiques d'utilisation : écrans ouverts, actions (inscription, transaction, budget, virement, objectif, dette, rappel, export, restauration, verrou) avec leur seul type, langue, thème, devise par défaut, modèle et système, pays approximatif, identifiant d'instance Analytics. Ni montant, ni e-mail, ni uid, ni identifiant publicitaire (permission `AD_ID` retirée) | Google Analytics for Firebase | Améliorer l'app (désactivé en debug et en mode démo, désactivable dans Paramètres > Confidentialité) |
 | Code d'une devise | open.er-api.com | Taux de change (aucune donnée personnelle) |
 
 Ce qui reste sur le téléphone et **n'est pas une collecte** au sens des stores : photo de profil, code PIN, empreinte ou visage, notifications de rappel, fichier CSV exporté (c'est l'utilisateur qui le partage).
@@ -42,13 +43,15 @@ Pas de publicité, pas de suivi entre apps, pas de vente ni de partage de donné
 | Photos et vidéos | Photos | Non | Non (facultatif : seulement si l'utilisateur joint un reçu) | Fonctionnalité de l'app |
 | Infos et performances de l'app | Journaux de plantage | Non | Oui | Analyse |
 | Infos et performances de l'app | Diagnostics | Non | Oui | Analyse |
-| Identifiants de l'appareil ou autres | Identifiants de l'appareil ou autres (identifiant d'installation Crashlytics) | Non | Oui | Analyse |
+| Identifiants de l'appareil ou autres | Identifiants de l'appareil ou autres (identifiants d'installation Crashlytics et Analytics) | Non | Oui | Analyse |
+| Activité dans l'app | Interactions avec l'app | Non | Non (désactivable dans les paramètres) | Analyse |
 
 Ne pas cocher :
 - Historique des achats : l'app ne vend rien.
-- Position, contacts, activité dans l'app : rien de tout cela n'est collecté.
+- Position, contacts : rien de tout cela n'est collecté. Le pays approximatif d'Analytics est déduit de l'adresse IP, sans position précise : Google ne le compte pas comme « position » ; à vérifier sur la page des SDK ci-dessous.
+- Identifiant publicitaire : non collecté (permission `com.google.android.gms.permission.AD_ID` retirée dans le manifeste). Répondre **Non** à la question « Votre app utilise-t-elle l'identifiant publicitaire ? ».
 
-**À vérifier au moment de remplir** : la page de Google sur ce que les SDK Firebase déclarent eux-mêmes (https://firebase.google.com/docs/android/play-data-disclosure). Si Firebase Authentication, App Check ou Crashlytics y indiquent une donnée en plus (par exemple l'adresse IP ou un identifiant d'appareil), il faut l'ajouter ici.
+**À vérifier au moment de remplir** : la page de Google sur ce que les SDK Firebase déclarent eux-mêmes (https://firebase.google.com/docs/android/play-data-disclosure). Si Firebase Authentication, App Check, Crashlytics ou Analytics y indiquent une donnée en plus (par exemple l'adresse IP ou un identifiant d'appareil), il faut l'ajouter ici.
 
 ### Classification du contenu (questionnaire IARC)
 - Catégorie : **Utilitaire, productivité, communication ou autre**.
@@ -85,8 +88,11 @@ Ne pas cocher :
 | User Content | Photos or Videos | Oui | App Functionality |
 | Diagnostics | Crash Data | Oui (uid du compte joint) | App Functionality |
 | Diagnostics | Other Diagnostic Data | Oui | App Functionality |
+| Usage Data | Product Interaction | Non | Analytics |
 
-Ne pas cocher (pour les mêmes raisons que sur Google Play) : Purchases, Location, Device ID (l'identifiant de Crashlytics est propre à l'installation, ce n'est pas un identifiant de l'appareil au sens d'Apple), Usage Data.
+Google Analytics n'utilise pas l'IDFA (produit `FirebaseAnalytics` sans `IdentitySupport`) et l'app ne reçoit aucun uid : **non liée à l'identité, pas de suivi**, donc pas de demande App Tracking Transparency.
+
+Ne pas cocher (pour les mêmes raisons que sur Google Play) : Purchases, Location, Device ID (les identifiants de Crashlytics et d'Analytics sont propres à l'installation, ce ne sont pas des identifiants de l'appareil au sens d'Apple), Advertising Data.
 
 ### Chiffrement (export compliance)
 - `ITSAppUsesNonExemptEncryption = NO` est dans `ios/Runner/Info.plist` : App Store Connect ne posera plus la question à chaque build.

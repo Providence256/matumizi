@@ -39,7 +39,7 @@ final class GoalControllerProvider
   GoalController create() => GoalController();
 }
 
-String _$goalControllerHash() => r'e8bd5d2d432006e9a7f87ff31396e658f7043a17';
+String _$goalControllerHash() => r'620d2517a72f32db569901aa809d3779217d7451';
 
 /// Writes of the savings goal screens. Each method returns whether it
 /// succeeded; the error, if any, is in the state.

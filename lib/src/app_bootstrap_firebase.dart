@@ -5,6 +5,10 @@ import 'package:matumizi/src/exceptions/error_logger.dart';
 import 'package:matumizi/src/exceptions/firebase_crash_reporter.dart';
 import 'package:matumizi/src/routing/app_router.dart';
 import 'package:matumizi/src/routing/screen_tracker.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/application/analytics_user_properties.dart';
+import 'package:matumizi/src/features/analytics/data/firebase_analytics_client.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -195,6 +199,10 @@ extension AppBootstrapFirebase on AppBootstrap {
         notificationServiceProvider.overrideWithValue(notificationService),
         attachmentRepositoryProvider.overrideWithValue(attachmentRepository),
         attachmentSyncProvider.overrideWithValue(attachmentSync),
+        // Usage statistics: Google Analytics only in the real app.
+        analyticsClientProvider.overrideWithValue(
+          FirebaseAnalyticsClient(FirebaseAnalytics.instance),
+        ),
         // Store review requests: only in the real app.
         reviewServiceProvider.overrideWithValue(
           ReviewService(
@@ -223,8 +231,18 @@ extension AppBootstrapFirebase on AppBootstrap {
       fireImmediately: true,
     );
 
-    // Reports say which screen was open (and the ones before, in the logs).
-    final screens = ScreenTracker(crashReporter);
+    // Usage statistics: the user's choice (on by default), then the user
+    // properties. Collection starts off until this runs.
+    await container.read(analyticsServiceProvider).start();
+    watchAnalyticsUserProperties(container);
+
+    // Reports say which screen was open (and the ones before, in the logs);
+    // the statistics count the screens viewed.
+    final screens = ScreenTracker(
+      crashReporter,
+      onScreen: (screen) =>
+          container.read(analyticsServiceProvider).screen(screen),
+    );
     container.listen<GoRouter>(
       goRouterProvider,
       (_, router) => screens.attach(router),

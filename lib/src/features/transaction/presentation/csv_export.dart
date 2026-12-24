@@ -1,6 +1,8 @@
 import 'package:clock/clock.dart';
 import 'dart:io';
 
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/account/application/accounts_service.dart';
 import 'package:matumizi/src/features/category/data/category_repository.dart';
 import 'package:matumizi/src/features/category/domain/category_title.dart';
@@ -23,6 +25,7 @@ Future<void> shareTransactionsCsv(
   List<Transaction> transactions,
 ) async {
   final l10n = context.l10n;
+  final analytics = ref.read(analyticsServiceProvider);
   final categories = {
     for (final c
         in ref.read(categoriesListProvider).value ?? const <Category>[])
@@ -56,4 +59,5 @@ Future<void> shareTransactionsCsv(
       sharePositionOrigin: origin,
     ),
   );
+  analytics.track(AnalyticsEvent.dataExported(ExportFormat.csv));
 }

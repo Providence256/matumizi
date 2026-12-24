@@ -1,3 +1,5 @@
+import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/lock/data/app_lock_repository.dart';
 import 'package:matumizi/src/features/lock/data/biometric_auth.dart';
 import 'package:matumizi/src/features/lock/domain/app_lock_state.dart';
@@ -39,9 +41,13 @@ class AppLockController extends _$AppLockController {
 
   /// Turns the lock on, or changes the PIN.
   Future<void> setPin(String pin) async {
+    final wasEnabled = state.enabled;
     await _repository.savePin(pin);
     await _saveFailures(0, null);
     state = state.copyWith(enabled: true, locked: false);
+    if (!wasEnabled) {
+      ref.read(analyticsServiceProvider).track(AnalyticsEvent.appLockEnabled);
+    }
   }
 
   /// Turns the lock off and forgets the PIN.

@@ -1,15 +1,17 @@
 import 'package:go_router/go_router.dart';
 import 'package:matumizi/src/exceptions/crash_reporter.dart';
 
-/// Tells crash reports which screen is open, whenever it changes.
+/// Tells crash reports (and [onScreen]: usage statistics) which screen is
+/// open, whenever it changes.
 ///
 /// Sends the route's pattern (`/home/transaction/:id`), never the actual
 /// path: ids stay out of the reports. Sheets and dialogs aren't routes:
 /// they show as the screen they opened over.
 class ScreenTracker {
-  ScreenTracker(this._reporter);
+  ScreenTracker(this._reporter, {this.onScreen});
 
   final CrashReporter _reporter;
+  final void Function(String screen)? onScreen;
   GoRouter? _router;
   String? _last;
 
@@ -33,6 +35,7 @@ class ScreenTracker {
     if (screen == _last) return;
     _last = screen;
     _reporter.setScreen(screen).ignore();
+    onScreen?.call(screen);
   }
 
   /// A screen opened with `push` isn't in [RouteMatchList.fullPath], which

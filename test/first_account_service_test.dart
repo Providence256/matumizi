@@ -4,10 +4,13 @@ import 'package:flutter/material.dart' show Color;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:matumizi/src/features/account/application/first_account_service.dart';
+import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+
+import 'helpers/fake_analytics.dart';
 
 final eur = Currency(code: 'EUR', name: 'Euro', symbol: '€');
 
@@ -26,6 +29,7 @@ void main() {
   late HiveDataStore store;
   late AccountRepository accounts;
   late FirstAccountService service;
+  late FakeAnalyticsClient analytics;
 
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('first_account');
@@ -35,7 +39,12 @@ void main() {
     accounts = AccountRepository(
       store.box<Account>(HiveDataStore.accountBoxName),
     );
-    service = FirstAccountService(accounts: accounts, dataStore: store);
+    analytics = FakeAnalyticsClient();
+    service = FirstAccountService(
+      accounts: accounts,
+      dataStore: store,
+      analytics: fakeAnalytics(analytics),
+    );
   });
 
   tearDown(() async {
@@ -54,6 +63,7 @@ void main() {
     expect(saved.balance, 250);
     expect(saved.openingBalance, 250);
     expect(store.didAddFirstAccount(), isTrue);
+    expect(analytics.events, [AnalyticsEvent.firstAccountCreated]);
   });
 
   test('accounts already synced from another phone: no second one', () async {
@@ -63,5 +73,7 @@ void main() {
 
     expect(accounts.getAll().map((a) => a.id), ['synced']);
     expect(store.didAddFirstAccount(), isTrue);
+    // Not this user's first account: no event.
+    expect(analytics.events, isEmpty);
   });
 }

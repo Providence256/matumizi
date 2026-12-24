@@ -2116,4 +2116,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get legalNoticePrivacy => 'politique de confidentialité';
+
+  @override
+  String get privacySection => 'Confidentialité';
+
+  @override
+  String get usageStatistics => 'Partager des statistiques anonymes';
+
+  @override
+  String get usageStatisticsHint =>
+      'Sans montants ni données personnelles. Nous aide à améliorer Matumizi.';
 }

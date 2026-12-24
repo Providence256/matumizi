@@ -19,6 +19,7 @@ class RecordingAuth extends FakeAuthRepository {
     this.password,
     this.failDelete = false,
     this.status = AccountStatus.active,
+    this.existingUser = false,
     bool? verified,
   }) : calls = calls ?? [],
        verified = verified ?? (user ?? testUser).emailVerified,
@@ -42,6 +43,13 @@ class RecordingAuth extends FakeAuthRepository {
 
   /// [deleteCurrentUser] fails as if offline.
   final bool failDelete;
+
+  /// The Google account already had a Matumizi account (a sign-in, not a
+  /// sign-up).
+  final bool existingUser;
+
+  @override
+  bool get isExistingUser => existingUser;
 
   /// What [checkAccount] finds while signed in.
   AccountStatus status;

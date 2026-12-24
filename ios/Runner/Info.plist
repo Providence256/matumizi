@@ -73,5 +73,12 @@
 				</array>
 			</dict>
 		</array>
+	<!-- Firebase Analytics: off until the app reads the user's choice
+	     (AnalyticsService.start); no ad personalisation (the advertising ID
+	     isn't linked either: FirebaseAnalyticsIdentitySupport is absent). -->
+	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+	<false/>
+	<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS</key>
+	<false/>
 	</dict>
 </plist>

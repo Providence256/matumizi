@@ -1,5 +1,6 @@
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/menu_group.dart';
+import 'package:matumizi/src/features/analytics/presentation/usage_statistics_tile.dart';
 import 'package:matumizi/src/features/currency/presentation/currency_screen_args.dart';
 import 'package:matumizi/src/features/lock/application/app_lock_controller.dart';
 import 'package:matumizi/src/features/lock/domain/pin.dart';
@@ -126,6 +127,10 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
             const _SecuritySection(),
+            MenuGroup(
+              title: l10n.privacySection,
+              children: const [UsageStatisticsTile()],
+            ),
             MenuGroup(
               title: l10n.accountSection,
               children: [

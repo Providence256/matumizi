@@ -10,6 +10,9 @@ class MenuTile extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
   final String title;
+
+  /// A muted line under the title, e.g. what a switch does.
+  final String? subtitle;
   final VoidCallback? onTap;
 
   /// Replaces the chevron, e.g. with a Switch.
@@ -23,6 +26,7 @@ class MenuTile extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     required this.title,
+    this.subtitle,
     this.onTap,
     this.trailing,
     this.destructive = false,
@@ -51,12 +55,20 @@ class MenuTile extends StatelessWidget {
             // A long title wraps instead of overflowing, e.g. next to a
             // Switch.
             Expanded(
-              child: WordSafeText(
-                title,
-                style: context.textStyles.menuLabel.copyWith(
-                  color: destructive ? context.palette.expense : null,
-                  fontWeight: destructive ? FontWeight.w600 : null,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: [
+                  WordSafeText(
+                    title,
+                    style: context.textStyles.menuLabel.copyWith(
+                      color: destructive ? context.palette.expense : null,
+                      fontWeight: destructive ? FontWeight.w600 : null,
+                    ),
+                  ),
+                  if (subtitle case final subtitle?)
+                    WordSafeText(subtitle, style: context.textStyles.itemMuted),
+                ],
               ),
             ),
             trailing ??

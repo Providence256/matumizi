@@ -37,7 +37,7 @@ final class TransferSaveControllerProvider
 }
 
 String _$transferSaveControllerHash() =>
-    r'4fd641d0c084e8eb72d76c044635b409ee140ef3';
+    r'7bf3ada4278889222a68442d3ce62ecc1531ecf0';
 
 /// Saves and deletes transfers, moving the money between the accounts.
 

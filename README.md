@@ -226,6 +226,26 @@ flutter run --dart-define=DEMO=true
 
 Never ship a build made with `DEMO=true`.
 
+### Usage statistics (Google Analytics)
+
+A few anonymous events go to Google Analytics for Firebase, through
+`AnalyticsService` (`lib/src/features/analytics/`): sign-up, first account,
+transactions, budgets, transfers, goals, debts, reminders, export, restore,
+app lock, widget, plus the screens and four user properties (language,
+theme, default currency, app lock). Events carry kinds only, never amounts,
+names, emails or the uid. The advertising ID is not used (`AD_ID`
+permission removed on Android, no `IdentitySupport` on iOS).
+
+Users turn it off in Settings > Privacy; the choice stays on the phone.
+Nothing is sent in debug builds or in demo mode. To see events live in
+Firebase console > Analytics > DebugView, run a debug build with
+`--dart-define=ANALYTICS_DEBUG=true` (on Android, also
+`adb shell setprop debug.firebase.analytics.app app.matumizi`; on iOS, add
+`-FIRDebugEnabled` to the scheme's launch arguments).
+
+Add an event in `analytics_event.dart`, and say what it sends in the
+privacy policy (`website/_pages/`) and `docs/fiches_stores.md`.
+
 ### Crash reports (Crashlytics)
 
 Serious errors and crashes go to Firebase Crashlytics, through `ErrorLogger`
