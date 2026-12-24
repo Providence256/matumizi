@@ -5,6 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:matumizi/src/features/analytics/data/performance_client.dart';
+import 'package:matumizi/src/utils/performance_interceptor.dart';
 
 class DioClient {
   late final Dio _dio;
@@ -13,7 +15,7 @@ class DioClient {
   // Their terms require an attribution, shown in the Settings screen.
   static final String exchangeRateUrl = 'https://open.er-api.com/v6/';
 
-  DioClient() {
+  DioClient({PerformanceClient performance = const NoPerformanceClient()}) {
     _dio = Dio(
       BaseOptions(
         baseUrl: exchangeRateUrl,
@@ -33,6 +35,9 @@ class DioClient {
         return client;
       },
     );
+
+    // Response times, for Firebase Performance (nothing in debug builds).
+    _dio.interceptors.add(PerformanceInterceptor(performance));
 
     // Logs only in debug builds, to the developer log. The response body
     // (~160 rates) is left out: it floods the console without helping.
@@ -55,5 +60,5 @@ class DioClient {
 }
 
 final dioClientProvider = Provider<DioClient>((ref) {
-  return DioClient();
+  return DioClient(performance: ref.watch(performanceClientProvider));
 });

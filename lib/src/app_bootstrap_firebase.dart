@@ -6,6 +6,9 @@ import 'package:matumizi/src/exceptions/firebase_crash_reporter.dart';
 import 'package:matumizi/src/routing/app_router.dart';
 import 'package:matumizi/src/routing/screen_tracker.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_performance/firebase_performance.dart';
+import 'package:matumizi/src/features/analytics/data/firebase_performance_client.dart';
+import 'package:matumizi/src/features/analytics/data/performance_client.dart';
 import 'package:matumizi/src/features/analytics/application/analytics_service.dart';
 import 'package:matumizi/src/features/analytics/application/analytics_user_properties.dart';
 import 'package:matumizi/src/features/analytics/data/firebase_analytics_client.dart';
@@ -64,6 +67,11 @@ extension AppBootstrapFirebase on AppBootstrap {
       ),
     );
 
+    // Start-up time until the first frame (`startup`), with each step's
+    // duration. Sent only if the user allowed the statistics last time.
+    final performance = FirebasePerformanceClient(FirebasePerformance.instance);
+    final startupTrace = await performance.startTrace('startup');
+
     // Crashlytics, off in debug builds. Set up first: the steps below can
     // fail too.
     final crashReporter = FirebaseCrashReporter(FirebaseCrashlytics.instance);
@@ -116,6 +124,7 @@ extension AppBootstrapFirebase on AppBootstrap {
       attachments: attachmentSync,
       failures: syncFailures,
       logger: errorLogger,
+      performance: performance,
     );
 
     final session = SessionController(
@@ -203,6 +212,7 @@ extension AppBootstrapFirebase on AppBootstrap {
         analyticsClientProvider.overrideWithValue(
           FirebaseAnalyticsClient(FirebaseAnalytics.instance),
         ),
+        performanceClientProvider.overrideWithValue(performance),
         // Store review requests: only in the real app.
         reviewServiceProvider.overrideWithValue(
           ReviewService(
@@ -274,6 +284,7 @@ extension AppBootstrapFirebase on AppBootstrap {
           showSignedOutNotice(reason, container.read(appLocalizationsProvider)),
     ).start();
 
+    await startupTrace.stop(metrics: startupMetrics());
     return container;
   }
 }

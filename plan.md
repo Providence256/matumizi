@@ -708,7 +708,7 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 - [x] Avec `--obfuscate` (7.4) : les symboles Dart de chaque build publiée sont envoyés par `tool/build_release.sh` (23 décembre 2026).
 - [x] (P2) Firebase Analytics, fait le 24 décembre 2026 (`features/analytics`) : inscription (e-mail ou Google), premier compte, transaction (type, photo, récurrente) et première transaction, budget (période) et premier budget, virement, objectif, dette, rappel, export (CSV ou sauvegarde), restauration, verrou activé, ouverture depuis le widget, écrans (via `ScreenTracker`) et propriétés utilisateur (langue, thème, devise par défaut, verrou). Aucun montant ni donnée personnelle, pas d'identifiant publicitaire, rien d'envoyé en debug ni en mode démo (`--dart-define=ANALYTICS_DEBUG=true` pour DebugView). Politique de confidentialité et fiches des stores mises à jour.
 - [x] (P2) Interrupteur pour désactiver Analytics dans les réglages, fait le 24 décembre 2026 : Paramètres > Confidentialité > « Partager des statistiques anonymes », activé par défaut, choix gardé sur le téléphone.
-- [ ] (P2) Firebase Performance pour le démarrage et la synchronisation.
+- [x] (P2) Firebase Performance pour le démarrage et la synchronisation, fait le 24 décembre 2026 : trace `startup` (jusqu'à la première image, avec la durée de chaque étape de `timeStartupStep` en métrique `<étape>_ms`), trace `initial_sync` (jusqu'à la réponse du cloud, attributs `local_data` et `existing_user`), temps de réponse de l'API des taux (`PerformanceInterceptor` sur Dio : Firebase ne voit pas seul les requêtes de Dart). Même interrupteur que les statistiques, rien en debug ni en mode démo. Politique de confidentialité et fiches des stores mises à jour.
 
 ---
 

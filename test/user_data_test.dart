@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
+import 'helpers/fake_analytics.dart';
 import 'helpers/fake_remote_store.dart';
 
 final eur = Currency(code: 'EUR', name: 'Euro', symbol: '€');
@@ -212,6 +213,26 @@ void main() {
         isTrue,
       );
       expect(server.live('settings')['profile']?['didAddFirstAccount'], isTrue);
+      await sync.close();
+      await settle();
+    });
+
+    test('the first sync of a session is timed', () async {
+      final performance = FakePerformanceClient();
+      final sync = UserSync(
+        dataStore: store,
+        remoteFor: (_) => FakeDevice(FakeServer()),
+        defaultCategories: () => [food],
+        performance: performance,
+      );
+      await store.openSession('alice');
+      await sync.open('alice', existingUser: true);
+      await settle();
+
+      final trace = performance.traces.single;
+      expect(trace.name, 'initial_sync');
+      expect(trace.stopped, isTrue);
+      expect(trace.attributes, {'local_data': 'no', 'existing_user': 'yes'});
       await sync.close();
       await settle();
     });

@@ -41,7 +41,9 @@ When the app crashes or hits a serious error, it sends a technical report: where
 ### Usage statistics
 To learn which features are used and where the app can improve, it sends anonymous usage statistics: the screens opened and a few actions (for example "a transaction was added", "a budget was created", with only their kind: expense or income, monthly or weekly), the language, theme and default currency, the phone's model and system, the approximate country and a technical installation identifier. They **never contain your amounts, notes, account names, email or account identifier**. They do not use the phone's advertising identifier and are not used for advertising.
 
-You can turn them off at any time: Profile, Settings, Privacy, then "Share anonymous usage statistics".
+Along with these statistics, the app also measures its performance: how long its start-up, its first sync and its exchange-rate requests take (address without parameters, response code, size), with the phone's model and system, the network type (Wi-Fi or mobile), the carrier and the approximate country.
+
+You can turn the statistics and these measures off at any time: Profile, Settings, Privacy, then "Share anonymous usage statistics".
 
 ### Permissions the app asks for
 - **Camera and photos**: only when you add a receipt or a profile photo.
@@ -67,6 +69,7 @@ We do this because it is necessary to provide the service you ask for by using t
 | **Cloud Storage for Firebase** (Google) | Storing receipt photos | The photos you attach to your transactions |
 | **Firebase Crashlytics** (Google) | Crash and serious error reports | Technical trace of the error, phone model and system, app version, installation identifier, account identifier |
 | **Google Analytics for Firebase** (Google) | Anonymous usage statistics (can be turned off) | Screens opened and kinds of actions, language, theme, default currency, phone model and system, approximate country, installation identifier. No amounts, no email, no advertising identifier. |
+| **Firebase Performance Monitoring** (Google) | Performance measures (turned off with the statistics) | How long start-up, sync and exchange-rate requests take, phone model and system, network type, carrier, approximate country, installation identifier. No amounts, no email. |
 | **Firebase App Check** (Google) | Checking that requests come from the official app | An attestation provided by the phone (Play Integrity or App Attest), with no personal data you entered |
 | **Firebase Hosting** (Google) | This website and the pages opened from emails | The technical information of any website visit (IP address) |
 | **Exchange Rate API** ([open.er-api.com](https://www.exchangerate-api.com)) | Exchange rates to convert your amounts | No personal data: only a currency code. As with any website, the service sees your phone's IP address. |

@@ -4,32 +4,42 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:matumizi/src/exceptions/error_logger.dart';
 import 'package:matumizi/src/features/analytics/data/analytics_client.dart';
 import 'package:matumizi/src/features/analytics/data/analytics_preferences_repository.dart';
+import 'package:matumizi/src/features/analytics/data/performance_client.dart';
 import 'package:matumizi/src/features/analytics/domain/analytics_event.dart';
 
 /// The app's way to usage statistics: sends only while the user allows it
 /// (Settings), never waits for the network and never fails a user's
-/// action. A failed send is only logged.
+/// action. A failed send is only logged. The same switch turns the
+/// performance measures ([PerformanceClient]) on and off.
 class AnalyticsService {
   AnalyticsService({
     required AnalyticsClient client,
     required AnalyticsPreferencesRepository preferences,
     required ErrorLogger logger,
+    PerformanceClient performance = const NoPerformanceClient(),
   }) : _client = client,
+       _performance = performance,
        _preferences = preferences,
        _logger = logger;
 
   final AnalyticsClient _client;
+  final PerformanceClient _performance;
   final AnalyticsPreferencesRepository _preferences;
   final ErrorLogger _logger;
 
   bool get enabled => _preferences.enabled;
 
   /// At launch: applies the stored choice (collection starts off).
-  Future<void> start() => _client.setCollectionEnabled(enabled);
+  Future<void> start() => _apply(enabled);
 
   Future<void> setEnabled(bool enabled) async {
     await _preferences.saveEnabled(enabled);
+    await _apply(enabled);
+  }
+
+  Future<void> _apply(bool enabled) async {
     await _client.setCollectionEnabled(enabled);
+    await _performance.setCollectionEnabled(enabled);
   }
 
   void track(AnalyticsEvent event) =>
@@ -63,5 +73,6 @@ final analyticsServiceProvider = Provider<AnalyticsService>(
     client: ref.watch(analyticsClientProvider),
     preferences: ref.watch(analyticsPreferencesRepositoryProvider),
     logger: ref.watch(errorLoggerProvider),
+    performance: ref.watch(performanceClientProvider),
   ),
 );

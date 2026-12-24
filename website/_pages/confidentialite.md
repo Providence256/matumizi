@@ -41,7 +41,9 @@ Quand l'application plante ou rencontre une erreur grave, elle envoie un rapport
 ### Les statistiques d'utilisation
 Pour savoir quelles fonctions servent et où l'application peut être améliorée, elle envoie des statistiques anonymes d'utilisation : les écrans ouverts et quelques actions (par exemple « une transaction a été ajoutée », « un budget a été créé », avec seulement leur type : dépense ou revenu, mensuel ou hebdomadaire), la langue, le thème, la devise par défaut, le modèle et le système du téléphone, le pays approximatif et un identifiant technique de l'installation. Elles ne contiennent **jamais vos montants, vos notes, vos noms de comptes, votre e-mail ni l'identifiant de votre compte**. Elles n'utilisent pas l'identifiant publicitaire du téléphone et ne servent pas à la publicité.
 
-Vous pouvez les désactiver à tout moment : Profil, Paramètres, Confidentialité, puis « Partager des statistiques anonymes ».
+Avec ces statistiques, l'application mesure aussi ses performances : la durée de son démarrage, de la première synchronisation et des demandes de taux de change (adresse sans paramètres, code de réponse, taille), avec le modèle et le système du téléphone, le type de réseau (Wi-Fi ou mobile), l'opérateur et le pays approximatif.
+
+Vous pouvez désactiver les statistiques et ces mesures à tout moment : Profil, Paramètres, Confidentialité, puis « Partager des statistiques anonymes ».
 
 ### Les autorisations demandées
 - **Appareil photo et photos** : seulement quand vous ajoutez un reçu ou une photo de profil.
@@ -67,6 +69,7 @@ Nous le faisons parce que c'est nécessaire au service que vous demandez en util
 | **Cloud Storage for Firebase** (Google) | Enregistrement des photos de reçus | Les photos que vous joignez à vos transactions |
 | **Firebase Crashlytics** (Google) | Rapports de plantage et d'erreurs graves | Trace technique de l'erreur, modèle et système du téléphone, version de l'application, identifiant d'installation, identifiant du compte |
 | **Google Analytics for Firebase** (Google) | Statistiques anonymes d'utilisation (désactivables) | Écrans ouverts et types d'actions, langue, thème, devise par défaut, modèle et système du téléphone, pays approximatif, identifiant d'installation. Sans montant, sans e-mail, sans identifiant publicitaire. |
+| **Firebase Performance Monitoring** (Google) | Mesures de performance (désactivables avec les statistiques) | Durées du démarrage, de la synchronisation et des demandes de taux de change, modèle et système du téléphone, type de réseau, opérateur, pays approximatif, identifiant d'installation. Sans montant ni e-mail. |
 | **Firebase App Check** (Google) | Vérifier que les demandes viennent bien de l'application officielle | Une attestation fournie par le téléphone (Play Integrity ou App Attest), sans donnée personnelle saisie par vous |
 | **Firebase Hosting** (Google) | Ce site et les pages ouvertes depuis les e-mails | Les informations techniques de toute visite d'un site (adresse IP) |
 | **Exchange Rate API** ([open.er-api.com](https://www.exchangerate-api.com)) | Taux de change pour convertir vos montants | Aucune donnée personnelle : seulement le code d'une devise. Comme pour tout site, le service voit l'adresse IP de votre téléphone. |

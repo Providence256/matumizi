@@ -50,6 +50,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Performance measures: off until the app reads the user's choice
+             (Settings > Privacy); Firebase keeps it for the next launches. -->
+        <meta-data
+            android:name="firebase_performance_collection_enabled"
+            android:value="false" />
         <!-- Firebase Analytics: off until the app reads the user's choice
              (AnalyticsService.start); no advertising ID, no ad
              personalisation. -->
