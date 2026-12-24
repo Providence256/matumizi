@@ -19,7 +19,7 @@ import 'package:matumizi/src/theme/app_theme.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:hive/hive.dart';
 
-import '../test_regression/screens_golden_test.dart' show FakeAuth, seed;
+import '../test_regression/screens_golden_test.dart' show amaniAuth, seed;
 import 'helpers/l10n.dart';
 
 /// What screen readers (VoiceOver, TalkBack) are told about the controls
@@ -185,7 +185,7 @@ void main() {
         overrides: [
           dataStoreProvider.overrideWithValue(store),
           sessionProvider.overrideWith(() => SessionController.fixed('u1')),
-          authRepositoryProvider.overrideWithValue(FakeAuth()),
+          authRepositoryProvider.overrideWithValue(amaniAuth()),
           exchangeRatesProvider.overrideWith(
             (ref, base) async => ExchangeRates(
               base: 'EUR',

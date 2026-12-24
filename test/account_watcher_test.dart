@@ -1,45 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matumizi/src/features/authentication/application/account_watcher.dart';
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
-import 'package:matumizi/src/features/authentication/domain/app_user.dart';
 import 'package:matumizi/src/features/authentication/presentation/signed_out_notice.dart';
 
 import 'helpers/l10n.dart';
-
-/// Signed in as alice; Firebase answers [status].
-class FakeAuth implements AuthRepository {
-  FakeAuth(this.status, this.calls);
-
-  AccountStatus status;
-  final List<String> calls;
-  bool signedIn = true;
-
-  @override
-  AppUser? get currentUser =>
-      signedIn ? const AppUser(uid: 'alice', email: 'a@x.io') : null;
-
-  @override
-  Future<AccountStatus> checkAccount() async {
-    calls.add('check');
-    return status;
-  }
-
-  @override
-  Future<void> signOut() async {
-    calls.add('signOut');
-    signedIn = false;
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
+import 'helpers/recording_auth.dart';
 
 void main() {
   late List<String> calls;
   late List<AccountStatus> notices;
 
+  /// Signed in as alice; Firebase answers [status].
   AccountWatcher watcher(AccountStatus status) => AccountWatcher(
-    auth: FakeAuth(status, calls),
+    auth: RecordingAuth(calls: calls, status: status),
     stopSync: () async => calls.add('stopSync'),
     deleteLocalData: (uid) async => calls.add('erase $uid'),
     onSignedOut: notices.add,
@@ -77,7 +50,11 @@ void main() {
   });
 
   test('signed out: does not even ask', () async {
-    final auth = FakeAuth(AccountStatus.deleted, calls)..signedIn = false;
+    final auth = RecordingAuth(
+      calls: calls,
+      status: AccountStatus.deleted,
+      signedIn: false,
+    );
     await AccountWatcher(
       auth: auth,
       stopSync: () async => calls.add('stopSync'),

@@ -7,7 +7,6 @@ import 'dart:typed_data';
 import 'package:matumizi/src/features/sync/application/user_sync.dart';
 import 'package:matumizi/src/features/authentication/application/account_deletion.dart';
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
-import 'package:matumizi/src/features/authentication/domain/app_user.dart';
 import 'package:matumizi/src/features/settings/application/notification_settings_controller.dart';
 import 'package:matumizi/src/features/settings/presentation/widgets/delete_account_dialog.dart';
 import 'package:matumizi/src/localization/app_localizations.dart';
@@ -23,56 +22,7 @@ import 'package:hive/hive.dart';
 import 'package:toastification/toastification.dart';
 
 import 'helpers/fake_remote_store.dart';
-
-/// Records the steps; fails on demand.
-class FakeAuth implements AuthRepository {
-  FakeAuth(
-    this.steps, {
-    this.password = 'secret1',
-    this.failDelete = false,
-    this.google = false,
-    this.googleCancels = false,
-  });
-
-  final List<String> steps;
-  final String password;
-  final bool failDelete;
-
-  /// Signs in with Google: no password.
-  final bool google;
-
-  /// The user closes the Google sheet.
-  final bool googleCancels;
-
-  @override
-  bool get hasPassword => !google;
-
-  @override
-  Future<bool> reauthenticateWithGoogle() async {
-    steps.add('reauthGoogle');
-    return !googleCancels;
-  }
-
-  @override
-  AppUser? get currentUser => const AppUser(uid: 'alice', email: 'a@x.io');
-
-  @override
-  Future<void> reauthenticate(String password) async {
-    steps.add('reauth');
-    if (password != this.password) {
-      throw AuthException(AuthErrorCode.invalidCredentials);
-    }
-  }
-
-  @override
-  Future<void> deleteCurrentUser() async {
-    steps.add('deleteUser');
-    if (failDelete) throw AuthException(AuthErrorCode.network);
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
+import 'helpers/recording_auth.dart';
 
 AccountDeletion deletion(
   List<String> steps, {
@@ -81,8 +31,9 @@ AccountDeletion deletion(
   bool google = false,
   bool googleCancels = false,
 }) => AccountDeletion(
-  auth: FakeAuth(
-    steps,
+  auth: RecordingAuth(
+    calls: steps,
+    password: 'secret1',
     failDelete: failDelete,
     google: google,
     googleCancels: googleCancels,
@@ -262,7 +213,7 @@ void main() {
               deletion(steps, google: google, googleCancels: googleCancels),
             ),
             authRepositoryProvider.overrideWithValue(
-              FakeAuth(steps, google: google),
+              RecordingAuth(calls: steps, google: google),
             ),
           ],
           child: ToastificationWrapper(
@@ -409,7 +360,7 @@ void main() {
         ],
       );
       final signingOut = AccountDeletion(
-        auth: FakeAuth(<String>[]),
+        auth: RecordingAuth(),
         stopSync: () async {},
         restartSync: (_) async {},
         deleteCloudData: (_) async {},
@@ -426,7 +377,7 @@ void main() {
         ProviderScope(
           overrides: [
             accountDeletionProvider.overrideWithValue(signingOut),
-            authRepositoryProvider.overrideWithValue(FakeAuth(<String>[])),
+            authRepositoryProvider.overrideWithValue(RecordingAuth()),
             sessionProvider.overrideWith(() => session),
           ],
           child: ToastificationWrapper(

@@ -5,7 +5,7 @@ import 'package:matumizi/src/constants/app_assets.dart';
 import 'package:matumizi/src/localization/error_messages.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
-import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
+import 'package:matumizi/src/features/account/application/first_account_service.dart';
 import 'package:matumizi/src/routing/app_route.dart';
 import 'package:matumizi/src/features/currency/application/currency_service.dart';
 import 'package:flutter/material.dart';
@@ -52,15 +52,7 @@ class _DefaultAccountScreenState extends ConsumerState<DefaultAccountScreen> {
     );
 
     try {
-      final dataStore = ref.read(dataStoreProvider);
-      // The user's accounts arrived from another phone meanwhile: no
-      // second "Main account".
-      if (!dataStore.didAddFirstAccount()) {
-        await dataStore.createAccount(account);
-      }
-      // Set the flag only once the account exists: the router redirect
-      // reacts to it and leaves the setup flow.
-      await dataStore.setDidAddFirstAccount(true);
+      await ref.read(firstAccountServiceProvider).create(account);
       if (mounted) context.goNamed(AppRoute.home.name);
     } catch (e) {
       if (!mounted) return;

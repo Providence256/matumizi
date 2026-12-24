@@ -1,5 +1,4 @@
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
-import 'package:matumizi/src/features/authentication/domain/app_user.dart';
 import 'package:matumizi/src/features/authentication/presentation/auth_screen.dart';
 import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:matumizi/src/localization/error_messages.dart';
@@ -10,91 +9,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:toastification/toastification.dart';
 
 import 'helpers/l10n.dart';
+import 'helpers/recording_auth.dart';
 
-/// Records calls instead of talking to Firebase.
-class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({this.error, this.googleCancels = false});
-
-  final AuthException? error;
-
-  /// The user closes the Google sheet.
-  final bool googleCancels;
-  final calls = <String>[];
-
-  @override
-  bool get isExistingUser => false;
-
-  @override
-  Future<void> signIn(String email, String password) async {
-    calls.add('signIn $email');
-    if (error != null) throw error!;
-  }
-
-  @override
-  Future<void> signUp(
-    String email,
-    String password, {
-    String? name,
-    String? languageCode,
-  }) async {
-    calls.add('signUp $email as $name in $languageCode');
-    if (error != null) throw error!;
-  }
-
-  @override
-  Future<void> updateDisplayName(String name) async =>
-      calls.add('rename $name');
-
-  @override
-  Stream<AppUser?> userChanges() => const Stream.empty();
-
-  @override
-  Future<void> sendPasswordResetEmail(
-    String email, {
-    String? languageCode,
-  }) async {
-    calls.add('reset ${email.trim()} in $languageCode');
-    if (error != null) throw error!;
-  }
-
-  @override
-  Future<void> sendEmailVerification({String? languageCode}) async =>
-      calls.add('verify in $languageCode');
-
-  @override
-  Future<bool> reloadUser() async => false;
-
-  @override
-  Future<AccountStatus> checkAccount() async => AccountStatus.active;
-
-  @override
-  Future<bool> signInWithGoogle() async {
-    calls.add('google');
-    if (error != null) throw error!;
-    return !googleCancels;
-  }
-
-  @override
-  Future<bool> reauthenticateWithGoogle() async => true;
-
-  @override
-  bool get hasPassword => true;
-
-  @override
-  Future<void> reauthenticate(String password) async {}
-
-  @override
-  Future<void> deleteCurrentUser() async {}
-
-  @override
-  Future<void> signOut() async {}
-
-  @override
-  AppUser? get currentUser => null;
-
-  @override
-  Stream<AppUser?> authStateChanges() => const Stream.empty();
-}
+/// Signed out: the screen is where the user signs in.
+RecordingAuth signedOut({AuthException? error, bool googleCancels = false}) =>
+    RecordingAuth(signedIn: false, error: error, googleCancels: googleCancels);
 
 Widget app(AuthRepository repository) => ProviderScope(
   overrides: [authRepositoryProvider.overrideWithValue(repository)],
@@ -126,7 +45,7 @@ Future<void> fillAndSubmit(WidgetTester tester, String button) async {
 
 void main() {
   testWidgets('signs in by default, with a trimmed email', (tester) async {
-    final repository = FakeAuthRepository();
+    final repository = signedOut();
     await tester.pumpWidget(app(repository));
 
     await fillAndSubmit(tester, 'Sign in');
@@ -135,7 +54,7 @@ void main() {
   });
 
   testWidgets('creates an account only in sign-up mode', (tester) async {
-    final repository = FakeAuthRepository();
+    final repository = signedOut();
     await tester.pumpWidget(app(repository));
 
     await tester.tap(find.text("Don't have an account? Create one"));
@@ -153,7 +72,7 @@ void main() {
   });
 
   testWidgets('sign-up requires a name', (tester) async {
-    final repository = FakeAuthRepository();
+    final repository = signedOut();
     await tester.pumpWidget(app(repository));
 
     await tester.tap(find.text("Don't have an account? Create one"));
@@ -165,7 +84,7 @@ void main() {
   });
 
   testWidgets('shows a readable error', (tester) async {
-    final repository = FakeAuthRepository(
+    final repository = signedOut(
       error: AuthException.fromFirebase(
         FirebaseAuthException(code: 'invalid-credential'),
       ),
@@ -194,7 +113,7 @@ void main() {
   testWidgets('forgot password: sends the link to the typed email', (
     tester,
   ) async {
-    final repository = FakeAuthRepository();
+    final repository = signedOut();
     await tester.pumpWidget(app(repository));
 
     await tester.enterText(
@@ -219,9 +138,7 @@ void main() {
   testWidgets('forgot password: errors are shown in the dialog', (
     tester,
   ) async {
-    final repository = FakeAuthRepository(
-      error: AuthException(AuthErrorCode.network),
-    );
+    final repository = signedOut(error: AuthException(AuthErrorCode.network));
     await tester.pumpWidget(app(repository));
 
     await tester.tap(find.text('Forgot password?'));
@@ -239,14 +156,14 @@ void main() {
   });
 
   testWidgets('no "forgot password" when creating an account', (tester) async {
-    await tester.pumpWidget(app(FakeAuthRepository()));
+    await tester.pumpWidget(app(signedOut()));
     await tester.tap(find.text("Don't have an account? Create one"));
     await tester.pump();
     expect(find.text('Forgot password?'), findsNothing);
   });
 
   testWidgets('continue with Google; no Apple button yet', (tester) async {
-    final repository = FakeAuthRepository();
+    final repository = signedOut();
     await tester.pumpWidget(app(repository));
 
     expect(find.text('Continue with Apple'), findsNothing);
@@ -258,7 +175,7 @@ void main() {
   });
 
   testWidgets('closing the Google sheet shows no error', (tester) async {
-    final repository = FakeAuthRepository(googleCancels: true);
+    final repository = signedOut(googleCancels: true);
     await tester.pumpWidget(app(repository));
 
     await tester.ensureVisible(find.text('Continue with Google'));
@@ -273,7 +190,7 @@ void main() {
   testWidgets('email that already has a password: says how to sign in', (
     tester,
   ) async {
-    final repository = FakeAuthRepository(
+    final repository = signedOut(
       error: AuthException.fromFirebase(
         FirebaseAuthException(code: 'account-exists-with-different-credential'),
       ),

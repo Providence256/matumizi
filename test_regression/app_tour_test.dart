@@ -19,7 +19,8 @@ import 'package:matumizi/src/features/notifications/data/notification_service.da
 import 'package:matumizi/src/features/transaction/data/attachment_repository.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 
-import 'screens_golden_test.dart' show FakeAuth, seed, loadFonts;
+import '../test/helpers/recording_auth.dart';
+import 'screens_golden_test.dart' show amani, seed, loadFonts;
 
 /// Notifications are the phone's: nothing to schedule in the tour.
 class FakeNotifications implements NotificationService {
@@ -36,26 +37,14 @@ final now = DateTime.now();
 /// (Closing or wiping Hive boxes between trips would wait forever on the
 /// last trip's writes, made on the test's fake clock.)
 var trip = 0;
-var user = FakeAuth.user;
-
-/// The signed-in account of the trip.
-class TripAuth extends FakeAuth {
-  @override
-  AppUser? get currentUser => user;
-
-  @override
-  Stream<AppUser?> authStateChanges() => Stream.value(user);
-
-  @override
-  Stream<AppUser?> userChanges() => Stream.value(user);
-}
+var user = amani;
 
 /// Real disk work runs outside the fake clock, where it would never finish.
 Future<void> freshData(WidgetTester tester) => tester.runAsync(() async {
   user = AppUser(
     uid: 'u${++trip}',
-    email: FakeAuth.user.email,
-    displayName: FakeAuth.user.displayName,
+    email: amani.email,
+    displayName: amani.displayName,
   );
   await store.openSession(user.uid);
   await seed(store);
@@ -75,7 +64,8 @@ Future<void> startApp(WidgetTester tester) async {
           AttachmentRepository(Directory('${dir.path}/docs')),
         ),
         sessionProvider.overrideWith(() => SessionController.fixed(user.uid)),
-        authRepositoryProvider.overrideWithValue(TripAuth()),
+        // The signed-in account of the trip.
+        authRepositoryProvider.overrideWithValue(RecordingAuth(user: user)),
         currentUserProvider.overrideWith((ref) => Stream.value(user)),
         exchangeRatesProvider.overrideWith(
           (ref, base) async => ExchangeRates(
