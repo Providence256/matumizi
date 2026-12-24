@@ -3,8 +3,8 @@
 //
 // Run on Linux only (the CI): text is drawn slightly differently on a Mac,
 // so the captures would never match there. To update them after a visual
-// change, run the "Update goldens" workflow on the branch (GitHub, Actions
-// tab): it commits the new captures.
+// change, run CI by hand on the branch (GitHub, Actions tab, Run workflow)
+// with "Update goldens" ticked: it commits the new captures.
 //
 // The demo mode's data at a fixed date (withClock): the captures don't
 // change from one day to the next.

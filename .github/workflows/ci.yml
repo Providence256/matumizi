@@ -2,7 +2,8 @@
 #
 # - checks (Linux, every push and pull request): generated code up to date,
 #   formatting, analysis, no print() or DateTime.now(), unit, widget and
-#   golden tests (test/goldens/, see goldens.yml), Android build.
+#   golden tests (test/goldens/), Android build.
+# - goldens (by hand, "Update goldens" ticked): takes the golden captures.
 # - ios (macOS, only on main or when run by hand): macOS minutes cost ten
 #   times Linux ones on a private repository.
 #
@@ -15,6 +16,13 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      update_goldens:
+        description: >-
+          Update goldens: take the captures of test/goldens/ and commit them
+          to the branch (never on main), instead of the checks
+        type: boolean
+        default: false
 
 # A new push to the same branch cancels the run still going.
 concurrency:
@@ -25,7 +33,45 @@ env:
   FLUTTER_VERSION: 3.47.1
 
 jobs:
+  # Run by hand with "Update goldens" ticked, after a visual change: takes
+  # the golden captures on Linux, like the checks that compare them, and
+  # commits them to the branch. A commit pushed by a workflow doesn't start
+  # the CI: run CI again (box unticked) afterwards.
+  goldens:
+    if: inputs.update_goldens && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      - name: Take the captures
+        run: flutter test test/goldens --update-goldens
+
+      - name: Commit them
+        run: |
+          git add test/goldens
+          if git diff --cached --quiet; then
+            echo "The captures did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the golden captures"
+          git push
+
   checks:
+    if: ${{ !inputs.update_goldens }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
