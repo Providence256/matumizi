@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/category/data/category_repository.dart';
 import 'package:matumizi/src/features/category/domain/category_title.dart';
 import 'package:matumizi/src/features/transaction/data/transaction_repository.dart';
@@ -32,7 +33,7 @@ final filteredTransactionsProvider =
           .whenData(
             (transactions) => filter.apply(
               transactions,
-              now: DateTime.now(),
+              now: clock.now(),
               categoryTitle: (id) => titles[id] ?? '',
             ),
           );

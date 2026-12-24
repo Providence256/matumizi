@@ -39,7 +39,7 @@ final class DebtControllerProvider
   DebtController create() => DebtController();
 }
 
-String _$debtControllerHash() => r'e6d662a742ee3fbd011a53e82fd0f6b4af43f120';
+String _$debtControllerHash() => r'd26a746394bc2b7150a03cf5278db49795071fc2';
 
 /// Writes of the debt screens. Each method returns whether it succeeded;
 /// the error, if any, is in the state.

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/outlined_surface.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/features/home/presentation/widgets/transaction_tile.dart';
@@ -103,7 +104,7 @@ class DayHeader extends StatelessWidget {
   final DateTime day;
 
   String _label(AppLocalizations l10n) {
-    final now = DateTime.now();
+    final now = clock.now();
     // UTC calendar dates: a daylight-saving change can't shift the count.
     final difference = DateTime.utc(
       now.year,

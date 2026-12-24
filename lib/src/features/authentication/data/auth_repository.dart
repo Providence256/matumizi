@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/authentication/domain/app_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,7 @@ class AuthRepository {
   bool get isExistingUser {
     final created = _auth.currentUser?.metadata.creationTime;
     return created != null &&
-        DateTime.now().difference(created) > const Duration(minutes: 2);
+        clock.now().difference(created) > const Duration(minutes: 2);
   }
 
   AppUser? _convertUser(User? user) => user == null

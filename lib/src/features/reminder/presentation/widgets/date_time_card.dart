@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/outlined_surface.dart';
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:matumizi/src/localization/l10n.dart';
@@ -24,7 +25,7 @@ class DateTimeCard extends StatelessWidget {
     final results = await showCalendarDatePicker2Dialog(
       context: context,
       config: CalendarDatePicker2WithActionButtonsConfig(
-        firstDate: DateTime.now(),
+        firstDate: clock.now(),
         calendarType: CalendarDatePicker2Type.single,
         // One "December 2026" button that can shrink. The separate month
         // and year buttons can't, and overflowed the dialog's width.
@@ -38,7 +39,7 @@ class DateTimeCard extends StatelessWidget {
       ),
       // The reminder's date, or today: shown selected, so OK alone picks
       // it (an empty selection made OK do nothing).
-      value: [dateLabel ?? DateTime.now()],
+      value: [dateLabel ?? clock.now()],
       dialogSize: const Size(325, 400),
       // The package's own dialog: the corners and colour of the others.
       borderRadius: BorderRadius.circular(context.shapes.card),

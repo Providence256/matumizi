@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/segmented_pill.dart';
 import 'package:matumizi/src/features/recurring/domain/recurring_transaction.dart';
@@ -162,7 +163,7 @@ class RepeatSection extends StatelessWidget {
                                   l10n.nextOn(
                                     DateFormat.yMMMd().format(
                                       RecurringTransaction.stepFrom(
-                                        date ?? DateTime.now(),
+                                        date ?? clock.now(),
                                         frequency,
                                         1,
                                       ),

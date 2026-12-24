@@ -142,7 +142,13 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontWeight: FontWeight.w600,
       color: p.textMuted,
     ),
-    buttonLabel: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+    // Button labels name the family: a button's text style replaces the
+    // inherited one, which had it.
+    buttonLabel: TextStyle(
+      fontFamily: t.bodyMedium!.fontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+    ),
     codeBadge: const TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w700,
@@ -174,7 +180,8 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     mediaTitle: TextStyle(color: p.onMedia, fontSize: 16),
     tileLabel: t.bodySmall!.copyWith(fontSize: 13, color: p.neutral),
     amountInput: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-    buttonLabelSmall: const TextStyle(
+    buttonLabelSmall: TextStyle(
+      fontFamily: t.bodyMedium!.fontFamily,
       fontSize: 15,
       fontWeight: FontWeight.bold,
     ),

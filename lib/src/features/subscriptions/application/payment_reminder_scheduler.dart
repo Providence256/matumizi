@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/exceptions/error_logger.dart';
 import 'dart:async';
 
@@ -81,7 +82,7 @@ final paymentReminderSchedulerProvider = Provider<PaymentReminderScheduler?>((
           return byId[s.categoryId]?.displayTitle(l10n) ?? '';
         },
         l10n: l10n,
-        now: DateTime.now(),
+        now: clock.now(),
       );
     },
     schedule: (reminders) => notifications.schedulePaymentReminders(

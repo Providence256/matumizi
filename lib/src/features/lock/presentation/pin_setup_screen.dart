@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/features/lock/domain/app_lock_state.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/features/lock/application/app_lock_controller.dart';
@@ -51,9 +52,7 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
           setState(
             () => _error = until == null
                 ? l10n.wrongPin
-                : l10n.tryAgainIn(
-                    until.difference(DateTime.now()).inSeconds + 1,
-                  ),
+                : l10n.tryAgainIn(until.difference(clock.now()).inSeconds + 1),
           );
           return;
         }

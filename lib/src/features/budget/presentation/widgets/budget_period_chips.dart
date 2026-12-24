@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/segmented_pill.dart';
 import 'package:matumizi/src/features/budget/domain/budget.dart';
 import 'package:matumizi/src/localization/enum_labels.dart';
@@ -60,7 +61,7 @@ class BudgetPeriodChips extends StatelessWidget {
                   children: [...previous, ?current],
                 ),
                 child: Text(
-                  l10n.budgetCurrentPeriod(_range(selected, DateTime.now())),
+                  l10n.budgetCurrentPeriod(_range(selected, clock.now())),
                   key: ValueKey(selected),
                   style: theme.textTheme.labelLarge!.copyWith(
                     color: context.palette.textSubtle,

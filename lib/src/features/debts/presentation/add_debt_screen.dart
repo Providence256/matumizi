@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/utils/async_value_ui.dart';
 import 'package:matumizi/src/features/debts/presentation/debt_controller.dart';
 import 'package:matumizi/src/common_widgets/animated_choice_chip.dart';
@@ -43,7 +44,7 @@ class _AddDebtScreenState extends ConsumerState<AddDebtScreen> {
   late DebtDirection _direction = widget.debt?.direction ?? widget.direction;
   late Currency _currency =
       widget.debt?.currency ?? ref.read(defaultCurrencyProvider);
-  late DateTime _date = widget.debt?.date ?? DateTime.now();
+  late DateTime _date = widget.debt?.date ?? clock.now();
   late DateTime? _dueDate = widget.debt?.dueDate;
   String? _personError;
   String? _amountError;
@@ -102,7 +103,7 @@ class _AddDebtScreenState extends ConsumerState<AddDebtScreen> {
       context: context,
       initialDate: initial,
       firstDate: first ?? DateTime(2000),
-      lastDate: DateTime(DateTime.now().year + 50),
+      lastDate: DateTime(clock.now().year + 50),
     );
   }
 

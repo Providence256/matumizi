@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:async';
 import 'dart:ui';
 
@@ -42,7 +43,7 @@ class GoalController extends _$GoalController {
           currency: currency,
           deadline: deadline,
           color: color,
-          createdAt: DateTime.now(),
+          createdAt: clock.now(),
         );
     return _run(() => repository.saveGoal(goal));
   }
@@ -65,7 +66,7 @@ class GoalController extends _$GoalController {
       id: ref.read(idGeneratorProvider)(),
       goalId: goalId,
       amount: amount,
-      date: DateTime.now(),
+      date: clock.now(),
       note: (note?.isEmpty ?? true) ? null : note,
     );
     final saved = await _run(() => repository.addContribution(contribution));

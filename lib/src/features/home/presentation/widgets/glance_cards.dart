@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/utils/money_format.dart';
 import 'package:matumizi/src/features/budget/domain/budget_progress.dart';
@@ -28,7 +29,7 @@ class GlanceCards extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final now = DateTime.now();
+    final now = clock.now();
     final hidden = ref.watch(amountsHiddenProvider);
     final cards = <Widget>[];
 

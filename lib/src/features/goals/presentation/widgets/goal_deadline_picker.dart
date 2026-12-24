@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/segmented_pill.dart';
 import 'package:matumizi/src/localization/l10n.dart';
@@ -39,7 +40,7 @@ class GoalDeadlinePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     final date = deadline;
 

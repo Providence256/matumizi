@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -24,14 +25,14 @@ class NotificationUtils {
     DateTime from,
     TimeOfDay time, {
     DateTime? now,
-  }) => _nextAfter(from, time, stepDays: 1, now: now ?? DateTime.now());
+  }) => _nextAfter(from, time, stepDays: 1, now: now ?? clock.now());
 
   /// Like [nextDailyDate], keeping the weekday of [from].
   static DateTime nextWeeklyDate(
     DateTime from,
     TimeOfDay time, {
     DateTime? now,
-  }) => _nextAfter(from, time, stepDays: 7, now: now ?? DateTime.now());
+  }) => _nextAfter(from, time, stepDays: 7, now: now ?? clock.now());
 
   static DateTime _nextAfter(
     DateTime from,
@@ -93,7 +94,7 @@ class NotificationUtils {
     TimeOfDay time, {
     DateTime? now,
   }) {
-    now ??= DateTime.now();
+    now ??= clock.now();
 
     DateTime candidate = DateTime(
       from.year,

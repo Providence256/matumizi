@@ -37,7 +37,7 @@ final class ReminderSaveControllerProvider
 }
 
 String _$reminderSaveControllerHash() =>
-    r'b2a454e903ae5b20b750825223680cf1d3cb7223';
+    r'd64c2265549f57eceda674a6496dfa572cebfea9';
 
 /// Saves reminders and keeps their notifications in step.
 

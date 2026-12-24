@@ -151,7 +151,7 @@ final class BudgetSaveControllerProvider
 }
 
 String _$budgetSaveControllerHash() =>
-    r'fe080aba8386f973678ed81fcba6cb64cd8abaff';
+    r'b0b73e17855ddfd0ea4708084a8bca1d1e8af8ba';
 
 /// Saves and deletes budgets.
 

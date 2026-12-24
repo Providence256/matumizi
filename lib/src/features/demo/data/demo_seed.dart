@@ -1,3 +1,6 @@
+// Only the clock: the package's deprecated top-level now() would clash
+// with the constructor's parameter.
+import 'package:clock/clock.dart' show clock;
 import 'package:flutter/material.dart';
 import 'package:matumizi/src/constants/app_assets.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
@@ -33,7 +36,7 @@ part 'demo_transactions.dart';
 /// from [now] so the screens always look current.
 class DemoSeed {
   DemoSeed(this._store, this._l10n, {DateTime? now})
-    : _now = now ?? DateTime.now(),
+    : _now = now ?? clock.now(),
       _texts = DemoTexts.of(_l10n.localeName);
 
   final HiveDataStore _store;

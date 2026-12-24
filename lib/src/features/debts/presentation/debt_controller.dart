@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:async';
 
 import 'package:matumizi/src/features/currency/domain/currency.dart';
@@ -46,7 +47,7 @@ class DebtController extends _$DebtController {
           date: date,
           dueDate: dueDate,
           note: note,
-          createdAt: DateTime.now(),
+          createdAt: clock.now(),
         );
     return _run(() => repository.saveDebt(debt));
   }
@@ -66,7 +67,7 @@ class DebtController extends _$DebtController {
       id: ref.read(idGeneratorProvider)(),
       debtId: debtId,
       amount: amount,
-      date: DateTime.now(),
+      date: clock.now(),
       note: (note?.isEmpty ?? true) ? null : note,
     );
     return _run(() => repository.addPayment(payment));

@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/utils/async_value_ui.dart';
 import 'package:matumizi/src/features/goals/presentation/goal_controller.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
@@ -91,7 +92,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
   }
 
   Future<void> _pickDeadline() async {
-    final now = DateTime.now();
+    final now = clock.now();
     final picked = await showDatePicker(
       context: context,
       initialDate: _deadline ?? DateTime(now.year + 1, now.month, now.day),
@@ -118,11 +119,11 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
         currency: _currency,
         deadline: deadline,
         color: _color,
-        createdAt: DateTime.now(),
+        createdAt: clock.now(),
       ),
       contributions,
     );
-    final monthly = progress.monthlyNeeded(DateTime.now());
+    final monthly = progress.monthlyNeeded(clock.now());
     if (monthly == null || monthly <= 0) return null;
     return context.l10n.goalMonthly(
       MoneyFormat.format(monthly, _currency),

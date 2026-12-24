@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/skeleton.dart';
 import 'package:matumizi/src/common_widgets/title_widget.dart';
@@ -24,7 +25,7 @@ class HomeScreen extends ConsumerWidget {
   static const _recentCount = 5;
 
   static List<Transaction> _recentOfThisMonth(List<Transaction> all) {
-    final now = DateTime.now();
+    final now = clock.now();
     return all
         .where((t) => t.date.year == now.year && t.date.month == now.month)
         .take(_recentCount)

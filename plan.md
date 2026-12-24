@@ -724,10 +724,13 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
 
 **Captures de référence officielles** (aujourd'hui seulement en brouillon, dans le scratchpad)
 
-- [ ] Helper commun dans `test/helpers/` pour charger Poppins, iconsax et MaterialIcons.
-- [ ] Fausses données communes pour les providers (Hive, stockage des pièces jointes, rappels).
-- [ ] Captures des écrans principaux en clair et en sombre, dans `test/goldens/`.
-- [ ] Les mêmes captures en français et en anglais.
+- [x] Helper commun `test/helpers/app_fonts.dart` (`loadAppFonts()`) pour Poppins, Iconsax et MaterialIcons, qui trouve les paquets où pub les a mis (Mac ou machine de GitHub). Utilisé aussi par `test_regression/`.
+- [x] Données communes : celles du mode démo (`DemoSeed`), dans la langue de l'app, à une date fixe.
+- [x] Captures des écrans principaux en clair et en sombre, dans `test/goldens/` — faites le 24 décembre 2026 (branche `official-goldens`). 12 écrans (accueil, aperçu, transactions, nouvelle transaction, budgets, comptes, virements, paramètres, profil, connexion, bienvenue, premier compte), taille iPhone 15. Lancées par `flutter test`, donc par la CI à chaque push et PR.
+  - Comparées **sous Linux seulement** (la CI) : le texte n'est pas dessiné exactement pareil sur un Mac ; elles y sont sautées. Les captures de référence viennent de la CI : workflow **CI** lancé à la main sur une branche avec la case **Update goldens** cochée (jamais sur main), qui les commite sur la branche ; ensuite, relancer la CI case décochée. (Un workflow séparé ne marchait pas : GitHub ne propose « Run workflow » que pour les workflows déjà présents sur main.) En cas d'écart, la CI joint les images attendue, obtenue et la différence (artefact `golden-failures`).
+  - Date fixe (lundi 15 juin 2026) : l'app lit l'heure par `clock.now()` (paquet `clock`) au lieu de `DateTime.now()` (52 appels remplacés), et le test la fige avec `withClock`. La CI refuse un `DateTime.now()` dans `lib/`.
+  - Défaut corrigé au passage : les libellés des boutons principaux (`ElevatedButton`) et du bouton de devise à côté des montants n'avaient pas de police, et s'affichaient sur téléphone dans celle du système (San Francisco, Roboto) au lieu de Poppins. C'étaient les « barres blanches » des captures.
+- [x] Les mêmes captures en français et en anglais (48 captures en tout).
 - [ ] Une implémentation factice (`FakeXRepository`, en mémoire) pour chaque dépôt, utilisée par `app_bootstrap_fakes.dart` et par les tests. Fait pour ce qui touche l'extérieur (connexion, taux de change, stockage sécurisé, notifications) ; les dépôts Hive restent réels (dossier à part), ce qui suffit au mode démo.
 - [x] Créer `lib/src/app_bootstrap_fakes.dart` (extension `createFakesProviderContainer()`), reporté depuis 1.1 : fait le 22 décembre 2026.
 - [x] Mode démo (`--dart-define=DEMO=true`), fait le 22 décembre 2026 et vérifié sur un simulateur iPhone 17 Pro Max :

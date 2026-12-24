@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:clock/clock.dart';
 import 'package:matumizi/src/exceptions/app_exception.dart';
 import 'package:matumizi/src/features/transfer/domain/transfer.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
@@ -12,7 +13,7 @@ class TransferFormData {
     this.amountTo,
     DateTime? date,
     this.comment,
-  }) : date = date ?? DateTime.now();
+  }) : date = date ?? clock.now();
 
   final String? id;
   final Account? transferFrom;

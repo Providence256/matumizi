@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:io';
 
 import 'package:matumizi/src/features/account/application/accounts_service.dart';
@@ -43,7 +44,7 @@ Future<void> shareTransactionsCsv(
   final file = File(
     p.join(
       folder.path,
-      'transactions_${DateFormat('yyyy-MM-dd').format(DateTime.now())}.csv',
+      'transactions_${DateFormat('yyyy-MM-dd').format(clock.now())}.csv',
     ),
   );
   await file.writeAsString(csv, flush: true);

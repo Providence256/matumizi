@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'dart:async';
 
 import 'package:matumizi/src/features/reminder/data/reminder_repository.dart';
@@ -55,7 +56,7 @@ class ReminderSaveController extends _$ReminderSaveController {
 
   Future<void> checkAndDeactivateOnceReminders(List<Reminder> reminders) async {
     final repository = _repository;
-    final now = DateTime.now();
+    final now = clock.now();
 
     for (final reminder in reminders) {
       if (!reminder.isActive) continue;

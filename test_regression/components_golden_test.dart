@@ -18,7 +18,7 @@ import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:matumizi/src/theme/app_theme.dart';
 import 'package:iconsax/iconsax.dart';
 
-import 'screens_golden_test.dart' show loadFonts;
+import '../test/helpers/app_fonts.dart';
 
 final _goldens = Platform.environment['GOLDENS_DIR'] ?? 'goldens/components';
 
@@ -127,7 +127,7 @@ final _cases = <String, (Widget, _Opener)>{
 };
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(loadAppFonts);
 
   for (final MapEntry(key: name, value: (page, open)) in _cases.entries) {
     for (final mode in [ThemeMode.light, ThemeMode.dark]) {

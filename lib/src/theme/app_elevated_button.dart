@@ -11,7 +11,13 @@ class AppElevatedButton {
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      // The family too: this style replaces the text theme's, and without
+      // it the labels fell back to the system font.
+      textStyle: const TextStyle(
+        fontFamily: 'Poppins',
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      ),
     ),
   );
 
@@ -22,7 +28,13 @@ class AppElevatedButton {
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      // The family too: this style replaces the text theme's, and without
+      // it the labels fell back to the system font.
+      textStyle: const TextStyle(
+        fontFamily: 'Poppins',
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      ),
     ),
   );
 }
