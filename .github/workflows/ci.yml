@@ -118,8 +118,18 @@ jobs:
             exit 1
           fi
 
+      # Also a JSON report, for the annotations below.
       - name: Tests
-        run: flutter test
+        run: flutter test --file-reporter json:build/test-report.json
+
+      # The failed tests' names and messages on the run and the pull
+      # request, readable without opening (or signing in to) the logs.
+      - name: Failed tests
+        if: failure()
+        run: |
+          if [ -f build/test-report.json ]; then
+            python3 tool/annotate_test_failures.py build/test-report.json
+          fi
 
       # A golden capture that differs: the expected, actual and diff images.
       - name: Golden differences
