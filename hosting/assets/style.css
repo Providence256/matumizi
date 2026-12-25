@@ -105,5 +105,11 @@ button:disabled { opacity: .6; cursor: default; }
 .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.5; }
 .check input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--danger); }
 button.danger { background: var(--danger); color: var(--on-danger); }
+button.google {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  font-weight: 500;
+}
+.separator { margin: 18px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 .link { display: inline-block; margin-top: 14px; background: none; border: 0; width: auto; height: auto; padding: 4px; color: var(--brand); font-weight: 500; font-size: 14px; }
 .notice { margin-top: 14px; font-size: 13px; }

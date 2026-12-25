@@ -525,7 +525,7 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [ ] Empreintes de Play App Signing quand la Play Console existera, puis retélécharger `google-services.json`.
 - [x] `google-services.json` et `GoogleService-Info.plist` retéléchargés (identifiants OAuth) ; `GIDClientID` et le schéma d'URL inversé ajoutés dans `ios/Runner/Info.plist`.
 - [x] Essai réel réussi sur le simulateur iOS et l'émulateur Android (15 décembre 2026).
-- [ ] Page web de suppression : connexion Google pour les comptes Google (ils n'ont pas de mot de passe).
+- [x] Page web de suppression : connexion Google pour les comptes Google (ils n'ont pas de mot de passe), faite le 25 décembre 2026 (branche `delete-page-google`). Bouton « Continuer avec Google » (fenêtre de Google, `signInWithPopup`) sous la case de confirmation, puis le même effacement que pour un compte avec mot de passe. Un compte Google qui n'avait pas de compte Matumizi : le compte vide que Firebase vient de créer est aussitôt supprimé, et la page le dit. Fenêtre fermée : rien ; fenêtre bloquée par le navigateur : message. CSP : `https://apis.google.com` (scripts) et `https://expense-tracker-96bbb.firebaseapp.com` (cadre de connexion). Textes dans `texts.js`. Vérifié en local dans Chrome : aucune erreur ni violation de la CSP, la fenêtre mène à la connexion Google. **À essayer par vous** avant le déploiement (voir le compte rendu).
 
 **Apple** (après l'inscription à l'Apple Developer Program)
 
@@ -572,7 +572,7 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [x] Compte supprimé sur la page alors que l'app est connectée (15 décembre 2026) : `AccountWatcher` (`authentication/application/account_watcher.dart`) demande à Firebase si le compte existe encore, au démarrage, au retour dans l'app et chaque minute à l'écran. Supprimé : arrêt de la synchronisation (rien n'est renvoyé dans Firestore), déconnexion, effacement des données du téléphone (la même fonction que la suppression dans l'app), et message « Ce compte a été supprimé ». Désactivé ou session révoquée : déconnexion seulement. Hors ligne : rien. Tests : `account_watcher_test.dart`.
 - [x] Essai réel fait par vous (15 décembre 2026) : compte supprimé sur la page pendant que l'app était ouverte sur le simulateur ; l'app s'est déconnectée.
 - [ ] Mettre l'adresse dans la Play Console (Contenu de l'application > Sécurité des données > Suppression des données) : attend l'inscription à la Play Console (25 $) et la création de la fiche (phase 9).
-- [ ] À reprendre plus tard sur cette page : connexion Google et Apple (3.1) ; App Check pour le web (reCAPTCHA) avant d'imposer App Check sur Firestore et Storage (4.2), sinon la page ne pourra plus effacer les données ; e-mail de support quand `support@matumizi.app` existera.
+- [ ] À reprendre plus tard sur cette page : connexion Apple (3.1 ; Google fait le 25 décembre 2026) ; App Check pour le web (reCAPTCHA) avant d'imposer App Check sur Firestore et Storage (4.2), sinon la page ne pourra plus effacer les données ; e-mail de support quand `support@matumizi.app` existera.
 
 ---
 
