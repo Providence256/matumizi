@@ -3,12 +3,13 @@
 # - checks (Linux, every push and pull request): generated code up to date,
 #   formatting, analysis, no print() or DateTime.now(), unit, widget and
 #   golden tests (test/goldens/), Android build.
+# - rules (Linux, every push and pull request): Firestore rules tests
+#   (firestore-tests/) and Storage rules checks, in the local emulators.
 # - goldens (by hand, "Update goldens" ticked): takes the golden captures.
 # - ios (macOS, only on main or when run by hand): macOS minutes cost ten
 #   times Linux ones on a private repository.
 #
-# Not here: test_regression (the captures show today's date), the Firestore
-# rules tests (firestore-tests/, need the emulator), signed release builds
+# Not here: test_regression (the captures show today's date), signed release builds
 # (need the upload key and Apple certificates: with Fastlane, plan 7.3 P2).
 name: CI
 
@@ -31,6 +32,7 @@ concurrency:
 
 env:
   FLUTTER_VERSION: 3.47.1
+  FIREBASE_TOOLS_VERSION: 15.39.0
 
 jobs:
   # Run by hand with "Update goldens" ticked, after a visual change: takes
@@ -116,8 +118,18 @@ jobs:
             exit 1
           fi
 
+      # Also a JSON report, for the annotations below.
       - name: Tests
-        run: flutter test
+        run: flutter test --file-reporter json:build/test-report.json
+
+      # The failed tests' names and messages on the run and the pull
+      # request, readable without opening (or signing in to) the logs.
+      - name: Failed tests
+        if: failure()
+        run: |
+          if [ -f build/test-report.json ]; then
+            python3 tool/annotate_test_failures.py build/test-report.json
+          fi
 
       # A golden capture that differs: the expected, actual and diff images.
       - name: Golden differences
@@ -137,6 +149,45 @@ jobs:
       # Still compiles all the native code (Gradle plugins, Firebase).
       - name: Android build
         run: flutter build apk --debug
+
+  # Security rules, in the Firebase emulators of a made-up project
+  # (demo-matumizi): no real project, no account, no data touched.
+  rules:
+    if: ${{ !inputs.update_goldens }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firestore-tests/package-lock.json
+
+      # The emulators run on Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Firebase CLI
+        run: npm install -g firebase-tools@${{ env.FIREBASE_TOOLS_VERSION }}
+
+      # The emulators' jars, downloaded by the CLI on first use.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ env.FIREBASE_TOOLS_VERSION }}
+
+      - name: Firestore rules tests
+        working-directory: firestore-tests
+        run: |
+          npm ci
+          npm test
+
+      - name: Storage rules checks
+        run: firebase emulators:exec --only storage --project demo-matumizi "bash tool/check_storage_rules.sh"
 
   ios:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'

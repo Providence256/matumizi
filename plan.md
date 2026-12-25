@@ -779,7 +779,7 @@ Faits le 23 décembre 2026 (`integration_test/app_flows_test.dart`), sur l'app r
 - [ ] Quand les builds publiées passeront par la CI avec `--split-debug-info` (7.4) : y envoyer les symboles Dart à Crashlytics (`firebase crashlytics:symbols:upload`), avec un compte de service Firebase gardé dans les secrets de GitHub (plutôt que `firebase login:ci`, dont le jeton est déprécié).
 - [ ] (P2) Envoi automatique vers les pistes internes de Play et TestFlight (Fastlane).
 - [x] Commité et poussé le 22 décembre 2026 (branche `production-readiness`, PR #1), CI verte, fusionné dans `main`.
-- [ ] (P2) Tests des règles Firestore (`firestore-tests/`, Java et émulateur) dans la CI.
+- [x] (P2) Tests des règles Firestore (`firestore-tests/`, Java et émulateur) dans la CI, faits le 24 décembre 2026 (branche `rules-ci`) : job `rules` à chaque push et pull request, avec les 12 tests Firestore et les 13 vérifications des règles Storage (`tool/check_storage_rules.sh`), dans les émulateurs d'un projet fictif (`demo-matumizi`) : aucun vrai projet, aucun compte ni secret. Version de la CLI Firebase fixée (`FIREBASE_TOOLS_VERSION`), émulateurs gardés en cache.
 
 ### 7.4 Performances
 

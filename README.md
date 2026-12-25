@@ -104,9 +104,9 @@ the repository. To point the app at another Firebase project, run
 | Website: landing page, privacy policy and terms (`website/`, Jekyll; needs `brew install ruby`) plus the pages of `hosting/` (sign-in email links, account deletion) | `firebase deploy --only hosting` (builds first with `website/build.sh`) |
 | Website: preview locally, with the real security headers | `bash website/build.sh serve`, then http://localhost:4000 |
 | Firestore rules | `firebase deploy --only firestore:rules` |
-| Firestore rules tests | `cd firestore-tests && npm install && npm test` (needs Java 21) |
+| Firestore rules tests (also run by the CI, job `rules`) | `cd firestore-tests && npm install && npm test` (needs Java 21) |
 | Storage rules (receipt photos) | `firebase deploy --only storage` |
-| Storage rules check, in the local emulator (needs Java 21) | `firebase emulators:exec --only storage --project demo-matumizi "bash tool/check_storage_rules.sh"` |
+| Storage rules check, in the local emulator (needs Java 21; also run by the CI) | `firebase emulators:exec --only storage --project demo-matumizi "bash tool/check_storage_rules.sh"` |
 
 Continuous integration (`.github/workflows/ci.yml`) runs on every push and
 pull request: generated code up to date, formatting, analysis, no `print()`
