@@ -3,7 +3,11 @@ export { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebas
 export {
   initializeAuth,
   inMemoryPersistence,
+  browserPopupRedirectResolver,
   signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  getAdditionalUserInfo,
   sendPasswordResetEmail,
   deleteUser,
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
