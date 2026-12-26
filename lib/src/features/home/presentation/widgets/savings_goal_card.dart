@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/utils/money_format.dart';
 import 'package:matumizi/src/features/goals/data/goals_repository.dart';
 import 'package:matumizi/src/features/home/presentation/amounts_hidden_controller.dart';
@@ -5,7 +6,6 @@ import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:matumizi/src/features/home/presentation/widgets/goal_ring.dart';
 import 'package:matumizi/src/features/home/presentation/widgets/dashboard_card.dart';
 
@@ -21,7 +21,7 @@ class SavingsGoalCard extends ConsumerWidget {
 
     if (goals.isEmpty) {
       return DashboardCard(
-        onTap: () => context.pushNamed(AppRoute.goal.name),
+        onTap: () => context.openDetail(AppRoute.goal.name),
         child: EmptyCardContent(
           title: l10n.glanceGoal,
           text: l10n.homeStartGoal,
@@ -37,7 +37,8 @@ class SavingsGoalCard extends ConsumerWidget {
     );
     final goal = progress.goal;
     return DashboardCard(
-      onTap: () => context.pushNamed(AppRoute.goalDetails.name, extra: goal.id),
+      onTap: () =>
+          context.openDetail(AppRoute.goalDetails.name, extra: goal.id),
       child: Row(
         spacing: 18,
         children: [

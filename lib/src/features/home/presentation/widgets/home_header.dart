@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/features/authentication/data/auth_repository.dart';
@@ -69,7 +70,7 @@ class HomeHeader extends ConsumerWidget {
         ),
         IconButton.filledTonal(
           tooltip: l10n.remindersTitle,
-          onPressed: () => context.pushNamed(AppRoute.reminders.name),
+          onPressed: () => context.openDetail(AppRoute.reminders.name),
           icon: const Icon(Iconsax.notification),
         ),
       ],

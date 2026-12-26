@@ -45,7 +45,10 @@ import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:matumizi/src/features/authentication/data/session.dart';
+import 'package:matumizi/src/common_widgets/tablet_scale.dart';
 import 'package:matumizi/src/routing/animated_branch_container.dart';
+import 'package:matumizi/src/routing/app_layout.dart';
+import 'package:matumizi/src/routing/branch_root.dart';
 import 'package:matumizi/src/routing/scaffold_with_nested_navigation.dart';
 import 'package:matumizi/src/routing/go_router_refresh_listenable_stream.dart';
 import 'package:matumizi/src/routing/session_loading_screen.dart';
@@ -69,6 +72,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   final dataStore = ref.watch(dataStoreProvider);
   final refresh = RouterRefresh(ref, authRepository.authStateChanges());
   ref.onDispose(refresh.dispose);
+  // On a tablet, the screens opened from a tab stay in it: shown on the
+  // right of the tab's main screen (two columns), or in the tab's column
+  // next to the rail. On a phone they cover the tabs (and the tab bar).
+  final inTab = ref.read(tabletDeviceProvider) ? null : _rootNavigatorKey;
 
   return GoRouter(
     initialLocation: '/',
@@ -86,42 +93,61 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/',
         name: AppRoute.onboarding.name,
-        pageBuilder: (context, state) =>
-            fadeThroughPage(state, const OnboardingScreen()),
+        pageBuilder: (context, state) => fadeThroughPage(
+          state,
+          const TabletColumn(child: OnboardingScreen()),
+        ),
       ),
       GoRoute(
         path: '/loading',
-        pageBuilder: (context, state) =>
-            fadeThroughPage(state, const SessionLoadingScreen()),
+        pageBuilder: (context, state) => fadeThroughPage(
+          state,
+          const TabletColumn(child: SessionLoadingScreen()),
+        ),
       ),
       GoRoute(
         path: '/auth',
         name: AppRoute.authentication.name,
         pageBuilder: (context, state) =>
-            fadeThroughPage(state, const AuthScreen()),
+            fadeThroughPage(state, const TabletColumn(child: AuthScreen())),
       ),
       GoRoute(
         path: '/verify-email',
         name: AppRoute.verifyEmail.name,
-        pageBuilder: (context, state) =>
-            fadeThroughPage(state, const VerifyEmailScreen()),
+        pageBuilder: (context, state) => fadeThroughPage(
+          state,
+          const TabletColumn(child: VerifyEmailScreen()),
+        ),
       ),
       GoRoute(
         path: '/default-currency',
         name: AppRoute.defaultCurrency.name,
-        pageBuilder: (context, state) =>
-            fadeThroughPage(state, const DefaultCurrencyScreen()),
+        pageBuilder: (context, state) => fadeThroughPage(
+          state,
+          const TabletColumn(child: DefaultCurrencyScreen()),
+        ),
       ),
       GoRoute(
         path: '/default-account',
         name: AppRoute.defaultAccount.name,
-        pageBuilder: (context, state) =>
-            fadeThroughPage(state, const DefaultAccountScreen()),
+        pageBuilder: (context, state) => fadeThroughPage(
+          state,
+          const TabletColumn(child: DefaultAccountScreen()),
+        ),
       ),
       StatefulShellRoute(
         pageBuilder: (context, state, navigationShell) => fadeThroughPage(
           state,
-          ScaffoldWithNestedNavigation(navigationShell: navigationShell),
+          ScaffoldWithNestedNavigation(
+            navigationShell: navigationShell,
+            // On the left in two columns. Overview has none: it takes both.
+            listPanes: const [
+              HomeScreen(),
+              null,
+              BudgetsScreen(),
+              ProfileScreen(),
+            ],
+          ),
         ),
         // Like indexedStack (every tab kept alive), with a cross-fade.
         navigatorContainerBuilder: (context, navigationShell, children) =>
@@ -136,10 +162,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/home',
                 name: AppRoute.home.name,
-                builder: (context, state) => const HomeScreen(),
+                builder: (context, state) =>
+                    const BranchRoot(child: HomeScreen()),
                 routes: [
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'transactions',
                     name: AppRoute.allTransactions.name,
                     builder: (context, state) => const AllTransactionsScreen(),
@@ -161,10 +188,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/wallet',
                 name: AppRoute.budgets.name,
-                builder: (context, state) => const BudgetsScreen(),
+                builder: (context, state) =>
+                    const BranchRoot(child: BudgetsScreen()),
                 routes: [
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'goal',
                     name: AppRoute.goal.name,
                     pageBuilder: (context, state) => MaterialPage(
@@ -173,14 +201,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'goal-details',
                     name: AppRoute.goalDetails.name,
                     builder: (context, state) =>
                         GoalDetailsScreen(goalId: state.extra as String),
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'budget',
                     name: AppRoute.newBudget.name,
                     pageBuilder: (context, state) => MaterialPage(
@@ -197,16 +225,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const ProfileScreen(),
+                builder: (context, state) =>
+                    const BranchRoot(child: ProfileScreen()),
                 routes: [
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'accounts',
                     name: AppRoute.accounts.name,
                     builder: (context, state) => const AccountScreen(),
                     routes: [
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'new-account',
                         name: AppRoute.newAccount.name,
                         pageBuilder: (context, state) {
@@ -218,14 +247,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         },
                       ),
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'transfer-history',
                         name: AppRoute.transferHistory.name,
                         builder: (context, state) =>
                             const TransferHistoryScreen(),
                       ),
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'add-transfer',
                         name: AppRoute.newTransfer.name,
                         pageBuilder: (context, state) {
@@ -239,19 +268,19 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'subscriptions',
                     name: AppRoute.subscriptions.name,
                     builder: (context, state) => const SubscriptionsScreen(),
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'debts',
                     name: AppRoute.debts.name,
                     builder: (context, state) => const DebtsScreen(),
                     routes: [
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'edit',
                         name: AppRoute.debt.name,
                         // A Debt to edit, or the direction of a new one.
@@ -267,7 +296,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                         ),
                       ),
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'details',
                         name: AppRoute.debtDetails.name,
                         builder: (context, state) =>
@@ -276,13 +305,13 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'recurring',
                     name: AppRoute.recurring.name,
                     builder: (context, state) => const RecurringScreen(),
                     routes: [
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'edit',
                         name: AppRoute.editRecurring.name,
                         builder: (context, state) => EditRecurringScreen(
@@ -292,19 +321,19 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'categories',
                     name: AppRoute.categories.name,
                     builder: (context, state) => const CategoriesScreen(),
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'reminders',
                     name: AppRoute.reminders.name,
                     builder: (context, state) => const ReminderScreen(),
                     routes: [
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'new-reminder',
                         name: AppRoute.addReminder.name,
                         pageBuilder: (context, state) {
@@ -318,20 +347,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'settings',
                     name: AppRoute.settings.name,
                     builder: (context, state) => const SettingsScreen(),
                     routes: [
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'pin',
                         name: AppRoute.pinSetup.name,
                         builder: (context, state) =>
                             PinSetupScreen(mode: state.extra as PinSetupMode),
                       ),
                       GoRoute(
-                        parentNavigatorKey: _rootNavigatorKey,
+                        parentNavigatorKey: inTab,
                         path: 'appearance',
                         name: AppRoute.appearance.name,
                         builder: (context, state) => const AppearanceScreen(),
@@ -339,7 +368,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(
-                    parentNavigatorKey: _rootNavigatorKey,
+                    parentNavigatorKey: inTab,
                     path: 'about',
                     name: AppRoute.about.name,
                     builder: (context, state) => const AboutScreen(),
@@ -353,8 +382,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/transaction-details',
         name: AppRoute.transactionDetails.name,
-        builder: (context, state) =>
-            TransactionDetailsScreen(transactionId: state.extra as String),
+        builder: (context, state) => TabletColumn(
+          child: TransactionDetailsScreen(transactionId: state.extra as String),
+        ),
       ),
       GoRoute(
         path: '/transaction',
@@ -363,16 +393,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           fullscreenDialog: true,
           // A Transaction as extra opens it for editing; a frequency starts
           // a new recurring one.
-          child: TransactionScreen(
-            transaction: state.extra is Transaction
-                ? state.extra as Transaction
-                : null,
-            initialRepeat: state.extra is RecurrenceFrequency
-                ? state.extra as RecurrenceFrequency
-                : null,
-            initialType: state.extra is TransactionType
-                ? state.extra as TransactionType
-                : null,
+          child: TabletColumn(
+            child: TransactionScreen(
+              transaction: state.extra is Transaction
+                  ? state.extra as Transaction
+                  : null,
+              initialRepeat: state.extra is RecurrenceFrequency
+                  ? state.extra as RecurrenceFrequency
+                  : null,
+              initialType: state.extra is TransactionType
+                  ? state.extra as TransactionType
+                  : null,
+            ),
           ),
         ),
         routes: [
@@ -383,7 +415,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               final args = state.extra as CategoryArgs;
               return MaterialPage(
                 fullscreenDialog: true,
-                child: AddCategoryScreen(args: args),
+                child: TabletColumn(child: AddCategoryScreen(args: args)),
               );
             },
             routes: [
@@ -392,7 +424,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 name: AppRoute.currency.name,
                 builder: (context, state) {
                   final extra = state.extra as CurrencyScreenArgs?;
-                  return CurrencyScreen(args: extra ?? CurrencyScreenArgs());
+                  return TabletColumn(
+                    child: CurrencyScreen(args: extra ?? CurrencyScreenArgs()),
+                  );
                 },
               ),
             ],

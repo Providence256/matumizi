@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/custom_dialog.dart';
 import 'package:matumizi/src/common_widgets/menu_group.dart';
@@ -38,32 +39,32 @@ class ProfileScreen extends ConsumerWidget {
                       icon: Iconsax.wallet_3,
                       iconColor: context.menuIcons.accounts,
                       title: l10n.accountsTitle,
-                      onTap: () => context.pushNamed(AppRoute.accounts.name),
+                      onTap: () => context.openDetail(AppRoute.accounts.name),
                     ),
                     MenuTile(
                       icon: Iconsax.receipt_2,
                       iconColor: context.menuIcons.subscriptions,
                       title: l10n.subscriptionsTitle,
                       onTap: () =>
-                          context.pushNamed(AppRoute.subscriptions.name),
+                          context.openDetail(AppRoute.subscriptions.name),
                     ),
                     MenuTile(
                       icon: Iconsax.people,
                       iconColor: context.menuIcons.debts,
                       title: l10n.debtsTitle,
-                      onTap: () => context.pushNamed(AppRoute.debts.name),
+                      onTap: () => context.openDetail(AppRoute.debts.name),
                     ),
                     MenuTile(
                       icon: Iconsax.repeat,
                       iconColor: context.menuIcons.recurring,
                       title: l10n.recurringTitle,
-                      onTap: () => context.pushNamed(AppRoute.recurring.name),
+                      onTap: () => context.openDetail(AppRoute.recurring.name),
                     ),
                     MenuTile(
                       icon: Iconsax.category,
                       iconColor: context.menuIcons.categories,
                       title: l10n.categoriesTitle,
-                      onTap: () => context.pushNamed(AppRoute.categories.name),
+                      onTap: () => context.openDetail(AppRoute.categories.name),
                     ),
                   ],
                 ),
@@ -77,19 +78,19 @@ class ProfileScreen extends ConsumerWidget {
                       icon: Iconsax.notification,
                       iconColor: context.menuIcons.reminders,
                       title: l10n.remindersTitle,
-                      onTap: () => context.pushNamed(AppRoute.reminders.name),
+                      onTap: () => context.openDetail(AppRoute.reminders.name),
                     ),
                     MenuTile(
                       icon: Iconsax.setting_2,
                       iconColor: context.menuIcons.settings,
                       title: l10n.settingsTitle,
-                      onTap: () => context.pushNamed(AppRoute.settings.name),
+                      onTap: () => context.openDetail(AppRoute.settings.name),
                     ),
                     MenuTile(
                       icon: Iconsax.info_circle,
                       iconColor: context.menuIcons.about,
                       title: l10n.aboutTitle,
-                      onTap: () => context.pushNamed(AppRoute.about.name),
+                      onTap: () => context.openDetail(AppRoute.about.name),
                     ),
                   ],
                 ),

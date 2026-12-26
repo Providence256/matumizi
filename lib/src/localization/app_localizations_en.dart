@@ -1592,6 +1592,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlineBadge => 'Offline';
 
   @override
+  String get emptyDetailPane => 'Choose an item on the left to see it here.';
+
+  @override
   String get syncProblem =>
       'Sync problem: some changes may not be saved online. If it keeps happening, write to us from Profile > About.';
 

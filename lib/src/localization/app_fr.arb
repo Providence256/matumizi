@@ -447,6 +447,7 @@
   "photoMissing": "Photo indisponible",
   "photoLoading": "Chargement de la photo",
   "offlineBadge": "Hors ligne",
+  "emptyDetailPane": "Choisissez un élément à gauche pour l'afficher ici.",
   "syncProblem": "Problème de synchronisation : certaines modifications n'ont peut-être pas été enregistrées en ligne. Si le problème persiste, écrivez-nous depuis Profil > À propos.",
   "offlineExplained": "Hors ligne. Vos modifications sont enregistrées sur ce téléphone et seront synchronisées au retour du réseau.",
   "photoCounter": "{index} sur {total}",

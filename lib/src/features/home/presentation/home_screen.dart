@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/skeleton.dart';
@@ -14,7 +15,6 @@ import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 import 'package:matumizi/src/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:matumizi/src/features/home/presentation/widgets/transaction_list.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -56,7 +56,7 @@ class HomeScreen extends ConsumerWidget {
                 title: context.l10n.transactionsTitle,
                 showSeeAllButton: true,
                 onSeeAll: () =>
-                    context.pushNamed(AppRoute.allTransactions.name),
+                    context.openDetail(AppRoute.allTransactions.name),
               ),
               const SizedBox(height: 8),
               transactionList.when(

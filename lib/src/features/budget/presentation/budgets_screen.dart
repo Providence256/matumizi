@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
@@ -12,7 +13,6 @@ import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
 /// The Wallet tab: budgets and savings goals.
@@ -52,7 +52,7 @@ class _BudgetsScreenState extends State<BudgetsScreen>
                 final goals = _tabController.index == 1;
                 return IconButton(
                   tooltip: goals ? l10n.newGoal : l10n.newBudget,
-                  onPressed: () => context.pushNamed(
+                  onPressed: () => context.openDetail(
                     goals ? AppRoute.goal.name : AppRoute.newBudget.name,
                   ),
                   icon: const Icon(Iconsax.add_square),
@@ -100,7 +100,7 @@ class _BudgetsTab extends ConsumerWidget {
                   icon: Iconsax.wallet_money,
                 ),
                 FilledButton.icon(
-                  onPressed: () => context.pushNamed(AppRoute.newBudget.name),
+                  onPressed: () => context.openDetail(AppRoute.newBudget.name),
                   icon: const Icon(Iconsax.add),
                   label: Text(context.l10n.createABudget),
                 ),
@@ -121,7 +121,7 @@ class _BudgetsTab extends ConsumerWidget {
                 child: BudgetCard(
                   progress: progress,
                   now: now,
-                  onTap: () => context.pushNamed(
+                  onTap: () => context.openDetail(
                     AppRoute.newBudget.name,
                     extra: progress.budget,
                   ),

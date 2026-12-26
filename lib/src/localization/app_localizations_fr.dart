@@ -1619,6 +1619,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offlineBadge => 'Hors ligne';
 
   @override
+  String get emptyDetailPane =>
+      'Choisissez un élément à gauche pour l\'afficher ici.';
+
+  @override
   String get syncProblem =>
       'Problème de synchronisation : certaines modifications n\'ont peut-être pas été enregistrées en ligne. Si le problème persiste, écrivez-nous depuis Profil > À propos.';
 

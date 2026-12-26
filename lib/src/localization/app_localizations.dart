@@ -2780,6 +2780,12 @@ abstract class AppLocalizations {
   /// **'Offline'**
   String get offlineBadge;
 
+  /// Tablet, two columns: the right column before anything is opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item on the left to see it here.'**
+  String get emptyDetailPane;
+
   /// No description provided for @syncProblem.
   ///
   /// In en, this message translates to:

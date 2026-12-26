@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:matumizi/src/common_widgets/tablet_frame.dart';
+import 'package:matumizi/src/common_widgets/tablet_scale.dart';
 import 'package:matumizi/src/features/lock/presentation/app_lock_gate.dart';
 import 'package:matumizi/src/features/settings/application/app_locale.dart';
 import 'package:matumizi/src/features/settings/application/app_preferences_controller.dart';
@@ -60,16 +60,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     // DateFormat and NumberFormat (MoneyFormat) read this default.
     Intl.defaultLocale = ref.watch(appLocaleProvider).languageCode;
 
-    final dark = switch (preferences.themeMode) {
-      ThemeMode.dark => true,
-      ThemeMode.light => false,
-      ThemeMode.system =>
-        MediaQuery.platformBrightnessOf(context) == Brightness.dark,
-    };
-
-    return TabletFrame(
-      background: (dark ? AppTheme.darkTheme : AppTheme.lightTheme)
-          .scaffoldBackgroundColor,
+    return TabletScale(
       child: ToastificationWrapper(
         config: const ToastificationConfig(marginBuilder: toastMargin),
         child: MaterialApp.router(
