@@ -68,3 +68,6 @@ dart_defines.local.json
 # Dart symbols of the release builds (tool/build_release.sh): keep them
 # outside git, in a safe place.
 /symbols/
+
+# Firebase CLI cache of the last hosting deploy (local only, changes at each deploy)
+.firebase/
