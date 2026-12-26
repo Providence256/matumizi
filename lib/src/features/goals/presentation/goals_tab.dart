@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/empty_screen_widget.dart';
@@ -9,7 +10,6 @@ import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
 /// The savings goals, in the Wallet tab next to the budgets.
@@ -38,7 +38,7 @@ class GoalsTab extends ConsumerWidget {
                       icon: Iconsax.flag,
                     ),
                     FilledButton.icon(
-                      onPressed: () => context.pushNamed(AppRoute.goal.name),
+                      onPressed: () => context.openDetail(AppRoute.goal.name),
                       icon: const Icon(Iconsax.add),
                       label: Text(l10n.createAGoal),
                     ),
@@ -56,7 +56,7 @@ class GoalsTab extends ConsumerWidget {
                 child: GoalCard(
                   progress: goals[index],
                   now: now,
-                  onTap: () => context.pushNamed(
+                  onTap: () => context.openDetail(
                     AppRoute.goalDetails.name,
                     extra: goals[index].goal.id,
                   ),

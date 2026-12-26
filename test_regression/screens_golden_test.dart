@@ -18,7 +18,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:matumizi/src/common_widgets/tablet_frame.dart';
+import 'package:matumizi/src/common_widgets/tablet_scale.dart';
 import 'package:matumizi/src/constants/app_assets.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
@@ -375,10 +375,7 @@ void main() {
                 ),
               ),
             ],
-            child: TabletFrame(
-              background: mode == ThemeMode.dark
-                  ? AppTheme.darkTheme.scaffoldBackgroundColor
-                  : AppTheme.lightTheme.scaffoldBackgroundColor,
+            child: TabletScale(
               child: ToastificationWrapper(
                 child: MaterialApp(
                   debugShowCheckedModeBanner: false,
@@ -389,7 +386,8 @@ void main() {
                   theme: AppTheme.lightTheme,
                   darkTheme: AppTheme.darkTheme,
                   themeMode: mode,
-                  home: screen(),
+                  // On an iPad: as shown over the tabs, in a column.
+                  home: TabletColumn(child: screen()),
                 ),
               ),
             ),
@@ -413,7 +411,7 @@ void main() {
           addTearDown(() => goldenFileComparator = previous);
         }
         await expectLater(
-          find.byType(TabletFrame),
+          find.byType(TabletScale),
           matchesGoldenFile(Uri.file('$goldens/${name}_${mode.name}.png')),
         );
       });

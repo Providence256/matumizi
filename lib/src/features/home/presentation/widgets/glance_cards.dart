@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/utils/money_format.dart';
@@ -57,7 +58,7 @@ class GlanceCards extends ConsumerWidget {
           title: l10n.budgetsTitle,
           value: l10n.createABudget,
           detail: l10n.glanceStartBudget,
-          onTap: () => context.pushNamed(AppRoute.newBudget.name),
+          onTap: () => context.openDetail(AppRoute.newBudget.name),
         ),
       );
     }
@@ -87,7 +88,7 @@ class GlanceCards extends ConsumerWidget {
                   : days == 1
                   ? l10n.chargeTomorrow
                   : l10n.chargeInDays(days)}',
-          onTap: () => context.pushNamed(AppRoute.subscriptions.name),
+          onTap: () => context.openDetail(AppRoute.subscriptions.name),
         ),
       );
     }
@@ -107,8 +108,10 @@ class GlanceCards extends ConsumerWidget {
           value: '${(goal.ratio * 100).round()} %',
           detail: goal.goal.name,
           progress: goal.ratio,
-          onTap: () =>
-              context.pushNamed(AppRoute.goalDetails.name, extra: goal.goal.id),
+          onTap: () => context.openDetail(
+            AppRoute.goalDetails.name,
+            extra: goal.goal.id,
+          ),
         ),
       );
     }
@@ -133,7 +136,7 @@ class GlanceCards extends ConsumerWidget {
               ? hiddenAmount
               : MoneyFormat.format(totals[code]!, currency),
           detail: l10n.debtsTitle,
-          onTap: () => context.pushNamed(AppRoute.debts.name),
+          onTap: () => context.openDetail(AppRoute.debts.name),
         ),
       );
     }

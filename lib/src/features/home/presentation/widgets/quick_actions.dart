@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/localization/l10n.dart';
@@ -40,7 +41,7 @@ class QuickActions extends StatelessWidget {
           icon: Iconsax.arrow_swap_horizontal,
           label: l10n.quickTransfer,
           color: context.palette.transfer,
-          onTap: () => context.pushNamed(AppRoute.newTransfer.name),
+          onTap: () => context.openDetail(AppRoute.newTransfer.name),
         ),
         _QuickAction(
           icon: Iconsax.chart_21,

@@ -98,6 +98,22 @@ class AppTheme {
       selectedItemColor: AppColors.primaryColor,
       unselectedItemColor: Colors.grey,
     ),
+    // The tablets' tab rail: the tab bar's colours.
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: Colors.white,
+      labelType: NavigationRailLabelType.all,
+      indicatorColor: AppColors.primaryColor.withValues(alpha: 0.12),
+      selectedIconTheme: const IconThemeData(color: AppColors.primaryColor),
+      unselectedIconTheme: const IconThemeData(color: Colors.grey),
+      selectedLabelTextStyle: const TextStyle(
+        color: AppColors.primaryColor,
+        fontSize: 12,
+      ),
+      unselectedLabelTextStyle: const TextStyle(
+        color: Colors.grey,
+        fontSize: 12,
+      ),
+    ),
     dialogTheme: PickerTheme.dialog(AppShapes.light),
     datePickerTheme: PickerTheme.date(AppPalette.light, AppShapes.light),
     timePickerTheme: PickerTheme.time(
@@ -178,6 +194,21 @@ class AppTheme {
       backgroundColor: AppColors.darkSurface,
       selectedItemColor: AppColors.darkPrimaryColor,
       unselectedItemColor: AppColors.darkTextMuted,
+    ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: AppColors.darkSurface,
+      labelType: NavigationRailLabelType.all,
+      indicatorColor: AppColors.darkPrimaryColor.withValues(alpha: 0.16),
+      selectedIconTheme: const IconThemeData(color: AppColors.darkPrimaryColor),
+      unselectedIconTheme: const IconThemeData(color: AppColors.darkTextMuted),
+      selectedLabelTextStyle: const TextStyle(
+        color: AppColors.darkPrimaryColor,
+        fontSize: 12,
+      ),
+      unselectedLabelTextStyle: const TextStyle(
+        color: AppColors.darkTextMuted,
+        fontSize: 12,
+      ),
     ),
     bottomAppBarTheme: const BottomAppBarThemeData(
       color: AppColors.darkSurface,

@@ -925,6 +925,10 @@
   "photoMissing": "Photo unavailable",
   "photoLoading": "Loading the photo",
   "offlineBadge": "Offline",
+  "emptyDetailPane": "Choose an item on the left to see it here.",
+  "@emptyDetailPane": {
+    "description": "Tablet, two columns: the right column before anything is opened."
+  },
   "syncProblem": "Sync problem: some changes may not be saved online. If it keeps happening, write to us from Profile > About.",
   "offlineExplained": "Offline. Your changes are saved on this phone and will sync when the network is back.",
   "photoCounter": "{index} of {total}",

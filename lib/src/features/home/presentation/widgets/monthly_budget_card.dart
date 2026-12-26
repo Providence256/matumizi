@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/common_widgets/word_safe_text.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/utils/money_format.dart';
@@ -25,7 +26,7 @@ class MonthlyBudgetCard extends ConsumerWidget {
 
     if (total == null) {
       return DashboardCard(
-        onTap: () => context.pushNamed(AppRoute.newBudget.name),
+        onTap: () => context.openDetail(AppRoute.newBudget.name),
         child: EmptyCardContent(
           title: l10n.homeMonthlyBudget,
           text: l10n.glanceStartBudget,
