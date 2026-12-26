@@ -75,7 +75,16 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   // On a tablet, the screens opened from a tab stay in it: shown on the
   // right of the tab's main screen (two columns), or in the tab's column
   // next to the rail. On a phone they cover the tabs (and the tab bar).
-  final inTab = ref.read(tabletDeviceProvider) ? null : _rootNavigatorKey;
+  final tablet = ref.read(tabletDeviceProvider);
+  final inTab = tablet ? null : _rootNavigatorKey;
+  // A transaction's details: on a tablet in the Home tab (on the right of
+  // Home or of the list it was opened from), on a phone over everything.
+  GoRoute transactionDetails(String path) => GoRoute(
+    path: path,
+    name: AppRoute.transactionDetails.name,
+    builder: (context, state) =>
+        TransactionDetailsScreen(transactionId: state.extra as String),
+  );
 
   return GoRouter(
     initialLocation: '/',
@@ -171,6 +180,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     name: AppRoute.allTransactions.name,
                     builder: (context, state) => const AllTransactionsScreen(),
                   ),
+                  if (tablet) transactionDetails('transaction-details'),
                 ],
               ),
             ],
@@ -379,13 +389,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      GoRoute(
-        path: '/transaction-details',
-        name: AppRoute.transactionDetails.name,
-        builder: (context, state) => TabletColumn(
-          child: TransactionDetailsScreen(transactionId: state.extra as String),
-        ),
-      ),
+      if (!tablet) transactionDetails('/transaction-details'),
       GoRoute(
         path: '/transaction',
         name: AppRoute.transaction.name,

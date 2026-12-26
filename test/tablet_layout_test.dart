@@ -37,13 +37,25 @@ class _Main extends StatelessWidget {
 }
 
 class _Detail extends StatelessWidget {
-  const _Detail(this.name);
+  const _Detail(this.name, {this.links = const []});
 
   final String name;
+  final List<String> links;
 
   @override
-  Widget build(BuildContext context) =>
-      Scaffold(appBar: AppBar(), body: Text('detail $name'));
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(),
+    body: Column(
+      children: [
+        Text('detail $name'),
+        for (final link in links)
+          TextButton(
+            onPressed: () => context.openDetail(link),
+            child: Text('open $link'),
+          ),
+      ],
+    ),
+  );
 }
 
 /// The app's tabs as the router builds them (`app_router.dart`): Home,
@@ -53,14 +65,17 @@ GoRouter _router({required bool tablet}) {
   final root = GlobalKey<NavigatorState>();
   final inTab = tablet ? null : root;
   // Like Home's cards: debts and accounts belong to the Profile tab.
-  const home = _Main('home', links: ['transactions', 'debts', 'accounts']);
+  const home = _Main(
+    'home',
+    links: ['transactions', 'transaction', 'debts', 'accounts'],
+  );
   const wallet = _Main('wallet');
   const profile = _Main('profile', links: ['accounts', 'debts']);
-  GoRoute detail(String name) => GoRoute(
+  GoRoute detail(String name, {List<String> links = const []}) => GoRoute(
     parentNavigatorKey: inTab,
     path: name,
     name: name,
-    builder: (_, _) => _Detail(name),
+    builder: (_, _) => _Detail(name, links: links),
   );
   return GoRouter(
     navigatorKey: root,
@@ -82,7 +97,12 @@ GoRouter _router({required bool tablet}) {
               GoRoute(
                 path: '/home',
                 builder: (_, _) => const BranchRoot(child: home),
-                routes: [detail('transactions')],
+                // The list of all transactions, and a transaction opened from Home
+                // or from that list.
+                routes: [
+                  detail('transactions', links: ['transaction']),
+                  detail('transaction'),
+                ],
               ),
             ],
           ),
@@ -258,6 +278,46 @@ void main() {
       // The Profile tab was left alone.
       await tap(tester, en.profileTitle);
       expect(find.text(en.emptyDetailPane), findsOneWidget);
+    });
+
+    testWidgets('a transaction opened from the list on the right piles up', (
+      tester,
+    ) async {
+      await pumpAt(tester, ipad, tablet: true);
+      await tap(tester, en.homeTitle);
+
+      // From Home, on the left: replaces the list on the right.
+      await tap(tester, 'open transactions');
+      // Home's own link (the list on the right has one too).
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ListView),
+          matching: find.text('open transaction'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('detail transaction'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text(en.emptyDetailPane), findsOneWidget);
+
+      // From the list, on the right: over the list, back returns to it.
+      await tap(tester, 'open transactions');
+      // The list's own link (Home, on the left, has one too).
+      await tester.tap(
+        find.descendant(
+          of: find.ancestor(
+            of: find.text('detail transactions'),
+            matching: find.byType(Column),
+          ),
+          matching: find.text('open transaction'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('detail transaction'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('detail transactions'), findsOneWidget);
     });
 
     testWidgets('Overview, without a list, takes both columns', (tester) async {
