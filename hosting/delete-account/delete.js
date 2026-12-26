@@ -5,6 +5,8 @@
 // for good.
 import {
   initializeApp,
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
   initializeAuth,
   inMemoryPersistence,
   browserPopupRedirectResolver,
@@ -33,12 +35,25 @@ const FIREBASE = {
   authDomain: 'expense-tracker-96bbb.firebaseapp.com',
   projectId: 'expense-tracker-96bbb',
   storageBucket: 'expense-tracker-96bbb.firebasestorage.app',
+  // The page's entry in Firebase (« matumizi (web) »), for App Check.
+  appId: '1:567896834896:web:2ddceb1cc179184a5ae255',
 };
+
+// reCAPTCHA Enterprise key of this page (public, works on the site's two
+// domains only). App Check proves the requests come from this page: once
+// it is enforced on Firestore and Storage, others are refused. Elsewhere
+// (localhost) there is no token, which is fine while it isn't enforced.
+const RECAPTCHA_SITE_KEY = '6Lf7FlEuAAAAAOdbCIueWhoj7WV-qCQBaPfBPHzb';
 
 const language = pageLanguage(TEXTS);
 const t = TEXTS[language];
 
 const app = initializeApp(FIREBASE);
+// First: Auth, Firestore and Storage then send its token with each request.
+initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+  isTokenAutoRefreshEnabled: true,
+});
 // Nothing is remembered in this browser: the session ends with the page.
 // The resolver opens Google's sign-in window.
 const auth = initializeAuth(app, {
@@ -223,7 +238,22 @@ function renderForm() {
       forgot,
       notice,
     ]),
+    recaptchaNotice(),
   );
+}
+
+// Google asks for this line when its reCAPTCHA badge is hidden (style.css).
+function recaptchaNotice() {
+  const [before, privacy, middle, terms, after] = t.recaptcha;
+  const link = (text, href) =>
+    el('a', { text, attrs: { href, target: '_blank', rel: 'noopener noreferrer' } });
+  return el('p', { className: 'hint recaptcha' }, [
+    before,
+    link(privacy, 'https://policies.google.com/privacy'),
+    middle,
+    link(terms, 'https://policies.google.com/terms'),
+    after,
+  ]);
 }
 
 renderForm();

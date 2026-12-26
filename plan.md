@@ -572,7 +572,7 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [x] Compte supprimé sur la page alors que l'app est connectée (15 décembre 2026) : `AccountWatcher` (`authentication/application/account_watcher.dart`) demande à Firebase si le compte existe encore, au démarrage, au retour dans l'app et chaque minute à l'écran. Supprimé : arrêt de la synchronisation (rien n'est renvoyé dans Firestore), déconnexion, effacement des données du téléphone (la même fonction que la suppression dans l'app), et message « Ce compte a été supprimé ». Désactivé ou session révoquée : déconnexion seulement. Hors ligne : rien. Tests : `account_watcher_test.dart`.
 - [x] Essai réel fait par vous (15 décembre 2026) : compte supprimé sur la page pendant que l'app était ouverte sur le simulateur ; l'app s'est déconnectée.
 - [ ] Mettre l'adresse dans la Play Console (Contenu de l'application > Sécurité des données > Suppression des données) : attend l'inscription à la Play Console (25 $) et la création de la fiche (phase 9).
-- [ ] À reprendre plus tard sur cette page : connexion Apple (3.1 ; Google fait le 25 décembre 2026) ; App Check pour le web (reCAPTCHA) avant d'imposer App Check sur Firestore et Storage (4.2), sinon la page ne pourra plus effacer les données ; e-mail de support quand `support@matumizi.app` existera.
+- [ ] À reprendre plus tard sur cette page : connexion Apple (3.1 ; Google fait le 25 décembre 2026)  ; App Check pour le web fait le 26 décembre 2026 (4.2) ; e-mail de support quand `support@matumizi.app` existera.
 
 ---
 
@@ -598,7 +598,7 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [ ] **Console Firebase > App Check** : enregistrer l'app Android avec Play Integrity, puis ajouter le jeton debug (Gérer les jetons de débogage) sur l'app Android et l'app iOS.
 - [ ] iOS : enregistrer App Attest (il faut le Team ID, donc l'Apple Developer Program) et ajouter la capacité App Attest (`com.apple.developer.devicecheck.appattest-environment` = `production`) dans Xcode.
 - [ ] Android : lier le projet à la Play Console (Play Integrity) quand elle existera.
-- [ ] Page web (`hosting/`) : App Check avec reCAPTCHA Enterprise (elle écrit dans Firestore pour supprimer le compte) ; ajouter les domaines reCAPTCHA à la CSP.
+- [x] Page web (`hosting/`) : App Check avec reCAPTCHA Enterprise, fait le 26 décembre 2026 (branche `web-app-check`). Fiche web Firebase « matumizi (web) » créée pour la seule page de suppression (ce n'est pas une version web de l'app), API reCAPTCHA Enterprise activée, clé invisible à score limitée à `expense-tracker-96bbb.web.app` et `expense-tracker-96bbb.firebaseapp.com`, enregistrée dans App Check (score minimum 0,5, jeton d'une heure). La page envoie son jeton avec chaque requête ; en local (`localhost`), pas de jeton, sans gêne tant qu'App Check n'est pas imposé. CSP élargie aux adresses de reCAPTCHA et d'App Check ; badge reCAPTCHA remplacé par la mention exigée par Google (FR et EN) ; politique de confidentialité mise à jour. Gratuit jusqu'à 10 000 vérifications par mois.
 - [ ] Surveiller les métriques (App Check > API) quelques jours après la sortie : imposer sur Firestore et Authentication seulement quand presque toutes les requêtes sont vérifiées (les anciennes versions de l'app n'ont pas App Check).
 - [ ] Imposer sur Storage, une fois 4.3 faite et les métriques propres.
 
