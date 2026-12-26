@@ -1,3 +1,4 @@
+import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/utils/time_of_day_x.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/custom_dialog.dart';
@@ -90,7 +91,7 @@ class TransactionTile extends ConsumerWidget {
       ),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => context.pushNamed(
+        onTap: () => context.openDetail(
           AppRoute.transactionDetails.name,
           extra: transaction.id,
         ),

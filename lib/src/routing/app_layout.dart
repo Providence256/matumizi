@@ -81,15 +81,27 @@ bool tabletDevice(Ref ref) {
   return size.shortestSide >= AppLayout.tabletShortestSide;
 }
 
+/// Marks the left column in two columns: what is opened from there
+/// replaces the right column's screens ([OpenDetail.openDetail]).
+class ListPaneScope extends InheritedWidget {
+  const ListPaneScope({super.key, required super.child});
+
+  @override
+  bool updateShouldNotify(ListPaneScope oldWidget) => false;
+}
+
 extension OpenDetail on BuildContext {
-  /// Opens a screen from a tab's main screen (a menu entry, a card). In two
-  /// columns it takes the place of whatever is open on the right, instead
-  /// of piling up on it (going back would walk through every screen opened
-  /// there). Elsewhere it is simply pushed, as before.
+  /// Opens a screen from a tab's main screen (a menu entry, a card, a
+  /// transaction). From the left column, it takes the place of whatever is
+  /// open on the right instead of piling up on it (going back would walk
+  /// through every screen opened there). Elsewhere, the right column
+  /// included, it is simply pushed, as before.
   void openDetail(String name, {Object? extra}) {
-    final scope = getInheritedWidgetOfExactType<AppLayoutScope>();
-    if (scope?.layout == AppLayout.expanded) {
-      scope?.detailNavigator?.currentState?.popUntil((route) => route.isFirst);
+    if (getInheritedWidgetOfExactType<ListPaneScope>() != null) {
+      getInheritedWidgetOfExactType<AppLayoutScope>()
+          ?.detailNavigator
+          ?.currentState
+          ?.popUntil((route) => route.isFirst);
     }
     unawaited(pushNamed<void>(name, extra: extra));
   }

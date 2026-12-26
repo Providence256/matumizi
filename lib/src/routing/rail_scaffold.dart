@@ -112,14 +112,16 @@ class _ListColumnState extends State<_ListColumn> {
                 child: _Pane(
                   keepRightPadding: false,
                   maxWidth: AppLayout.listWidth,
-                  child: IndexedStack(
-                    index: widget.index,
-                    children: [
-                      for (var i = 0; i < widget.panes.length; i++)
-                        _opened.contains(i)
-                            ? widget.panes[i] ?? const SizedBox.shrink()
-                            : const SizedBox.shrink(),
-                    ],
+                  child: ListPaneScope(
+                    child: IndexedStack(
+                      index: widget.index,
+                      children: [
+                        for (var i = 0; i < widget.panes.length; i++)
+                          _opened.contains(i)
+                              ? widget.panes[i] ?? const SizedBox.shrink()
+                              : const SizedBox.shrink(),
+                      ],
+                    ),
                   ),
                 ),
               ),
