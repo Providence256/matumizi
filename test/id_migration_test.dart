@@ -1,3 +1,8 @@
+import 'package:matumizi/src/features/account/data/account_adapter.dart';
+import 'package:matumizi/src/features/category/data/category_adapter.dart';
+import 'package:matumizi/src/features/currency/data/currency_adapter.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_adapter.dart';
+import 'package:matumizi/src/features/transfer/data/transfer_adapter.dart';
 import 'dart:io';
 
 import 'package:matumizi/src/features/transaction/data/transaction_type_adapter.dart';

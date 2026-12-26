@@ -1,11 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/adapters.dart';
 
 import 'package:matumizi/src/features/reminder/domain/frequency_options.dart';
-part 'reminder.g.dart';
 
-@HiveType(typeId: 6)
 class Reminder {
   Reminder({
     required this.id,
@@ -17,19 +14,12 @@ class Reminder {
     this.isActive = false,
   });
 
-  @HiveField(0)
   final String id;
-  @HiveField(1)
   final String name;
-  @HiveField(2)
   final FrequencyOptions option;
-  @HiveField(3)
   final DateTime date;
-  @HiveField(4)
   final TimeOfDay time;
-  @HiveField(5)
   final String comment;
-  @HiveField(6)
   final bool isActive;
 
   Reminder copyWith({

@@ -1,20 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
-import 'package:hive/hive.dart';
-part 'currency.g.dart';
-
-@HiveType(typeId: 3)
 class Currency {
   Currency({required this.code, required this.name, this.symbol, this.flag});
 
-  @HiveField(0)
   final String code;
-  @HiveField(1)
   final String name;
-  @HiveField(2)
   final String? symbol;
-  @HiveField(3)
   final String? flag;
 
   Currency copyWith({

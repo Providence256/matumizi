@@ -1,8 +1,3 @@
-import 'package:hive/hive.dart';
-
-part 'exchange_rates.g.dart';
-
-@HiveType(typeId: 5)
 class ExchangeRates {
   ExchangeRates({
     required this.base,
@@ -11,16 +6,12 @@ class ExchangeRates {
     this.lastUpdateUnix,
   });
 
-  @HiveField(0)
   final String base;
-  @HiveField(1)
   final Map<String, double> rates;
-  @HiveField(2)
   final int nextUpdateUnix;
 
   /// When the source published them; missing in rates cached by older
   /// versions.
-  @HiveField(3)
   final int? lastUpdateUnix;
 
   /// The day of these rates. The source publishes once a day: without

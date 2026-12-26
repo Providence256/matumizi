@@ -170,7 +170,7 @@ Résultat : `lib/` ne contient plus que `main.dart`, `firebase_options.dart` (g�
 **Vérification**
 
 - [x] Aucun `domain/` n'importe Riverpod, Firestore ou une autre couche.
-- [ ] Aucun `domain/` n'importe Hive : **nouvelle tâche 1.1 bis** ci-dessous. 11 modèles portent encore des annotations Hive (`@HiveType`) ou des adaptateurs.
+- [x] Aucun `domain/` n'importe Hive : fait le 26 décembre 2026 (tâche 1.1 bis ci-dessous).
 - [x] Les imports Flutter restants dans `domain/` ne servent qu'à des types de valeur (`Color`, `TimeOfDay`, `IconData`, `ThemeMode`, `Locale`). On les garde.
 - [x] Aucune couche `data/` n'importe `application/` ou `presentation/`.
 - [x] Aucun `application/` n'importe `presentation/` (fait en 1.2).
@@ -182,13 +182,13 @@ Résultat : `lib/` ne contient plus que `main.dart`, `firebase_options.dart` (g�
 - [x] Imports des tests mis à jour (les tests qui construisaient un contrôleur avec une boîte Hive passent maintenant par le dépôt).
 - **Fini quand** : ✅ `lib/` ne contient que `main.dart`, `firebase_options.dart` et `src/` ; `analyze` ne signale rien ; les 262 tests passent.
 
-### 1.1 bis Sortir Hive du `domain/` (P2, après la publication)
+### 1.1 bis Sortir Hive du `domain/` — ✅ faite le 26 décembre 2026 (branche `hive-out-of-domain`)
 
-Les modèles `Account`, `Category`, `Transaction`, `Currency`, `ExchangeRates`, `Budget`, `Debt`, `SavingsGoal`, `RecurringTransaction`, `Reminder` et `Transfer` portent leurs annotations ou adaptateurs Hive. Les sortir demande d'écrire des adaptateurs à la main dans `data/`, en gardant exactement les mêmes `typeId` et numéros de champs, sinon les données existantes deviennent illisibles. C'est risqué et sans effet visible : je propose de le faire après la publication.
+Les modèles `Account`, `Category`, `Transaction`, `Currency`, `ExchangeRates`, `Budget`, `Debt`, `SavingsGoal`, `RecurringTransaction`, `Reminder` et `Transfer` portaient leurs annotations ou adaptateurs Hive. Leurs adaptateurs sont maintenant dans `data/`, avec exactement les mêmes `typeId` et numéros de champs : les données déjà enregistrées restent lisibles. Rien ne change pour les utilisateurs.
 
-- [ ] Écrire, pour chaque modèle, un adaptateur dans `<feature>/data/` avec les mêmes `typeId` et numéros de champs.
-- [ ] Retirer `@HiveType`, `@HiveField` et les `part '*.g.dart'` des modèles.
-- [ ] Test de compatibilité : relire une boîte écrite avec les anciens adaptateurs.
+- [x] Les 13 adaptateurs (11 modèles, plus les versements des objectifs et des dettes) sont dans `<feature>/data/` (`account_adapter.dart`, `debt_adapters.dart`…), recopiés tels quels : mêmes `typeId`, mêmes numéros de champs. Les 4 qui étaient générés (`Category`, `Currency`, `ExchangeRates`, `Reminder`) sont maintenant écrits à la main ; plus de `*.g.dart` Hive. Chaque fichier rappelle en tête que ces numéros ne doivent jamais changer.
+- [x] `@HiveType`, `@HiveField`, les `part '*.g.dart'` et les imports de Hive retirés des modèles : aucun `domain/` n'importe plus Hive.
+- [x] Test de compatibilité (`test/hive_compatibility_test.dart`) : `test/fixtures/hive_records.json` garde les octets exacts écrits par les anciens adaptateurs pour les données du mode démo (66 enregistrements, les 13 types). Chacun doit être relu comme le même type et réécrit à l'octet près. Vérifié : un numéro de champ changé fait échouer le test.
 
 ### 1.2 Contrôleurs Riverpod modernes (plus d'API legacy) — ✅ faite le 4 décembre 2026
 
