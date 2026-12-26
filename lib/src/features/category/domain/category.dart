@@ -1,13 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/widgets.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:matumizi/src/features/transaction/domain/transaction.dart';
 
-part 'category.g.dart';
-
-@HiveType(typeId: 1)
 class Category {
   const Category({
     required this.id,
@@ -34,15 +30,10 @@ class Category {
     );
   }
 
-  @HiveField(0)
   final String id;
-  @HiveField(1)
   final String title;
-  @HiveField(2)
   final String iconName;
-  @HiveField(3)
   final Color iconColor;
-  @HiveField(4)
   final TransactionType categoryType;
 
   @override

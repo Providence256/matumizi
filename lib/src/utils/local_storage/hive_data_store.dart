@@ -1,3 +1,14 @@
+import 'package:matumizi/src/features/account/data/account_adapter.dart';
+import 'package:matumizi/src/features/budget/data/budget_adapter.dart';
+import 'package:matumizi/src/features/category/data/category_adapter.dart';
+import 'package:matumizi/src/features/currency/data/currency_adapter.dart';
+import 'package:matumizi/src/features/currency/data/exchange_rates_adapter.dart';
+import 'package:matumizi/src/features/debts/data/debt_adapters.dart';
+import 'package:matumizi/src/features/goals/data/savings_goal_adapters.dart';
+import 'package:matumizi/src/features/recurring/data/recurring_transaction_adapter.dart';
+import 'package:matumizi/src/features/reminder/data/reminder_adapter.dart';
+import 'package:matumizi/src/features/transaction/data/transaction_adapter.dart';
+import 'package:matumizi/src/features/transfer/data/transfer_adapter.dart';
 import 'package:matumizi/src/features/account/domain/balance_calculator.dart';
 import 'package:matumizi/src/features/budget/domain/budget.dart';
 import 'package:matumizi/src/features/debts/domain/debt.dart';

@@ -1,5 +1,8 @@
 // Reading StateNotifier.state from outside the class is fine in tests.
 // ignore_for_file: invalid_use_of_protected_member
+import 'package:matumizi/src/features/account/data/account_adapter.dart';
+import 'package:matumizi/src/features/currency/data/currency_adapter.dart';
+import 'package:matumizi/src/features/transfer/data/transfer_adapter.dart';
 import 'dart:io';
 
 import 'package:matumizi/src/features/account/data/account_repository.dart';

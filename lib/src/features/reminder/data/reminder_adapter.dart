@@ -1,10 +1,11 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
-part of 'reminder.dart';
-
-// **************************************************************************
-// TypeAdapterGenerator
-// **************************************************************************
+// How Reminder is stored on the device (Hive). The type id and the
+// field numbers must never change: the data already saved on users'
+// phones is read with them. A new field takes the next free number, and
+// must be read as optional (older records don't have it).
+import 'package:hive/hive.dart';
+import 'package:matumizi/src/features/reminder/domain/reminder.dart';
+import 'package:flutter/material.dart';
+import 'package:matumizi/src/features/reminder/domain/frequency_options.dart';
 
 class ReminderAdapter extends TypeAdapter<Reminder> {
   @override

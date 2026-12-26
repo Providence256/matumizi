@@ -196,9 +196,10 @@ void main() {
 
     await tapTab(tester, Iconsax.profile_circle);
     await tapText(tester, en.logout);
-    // The dialog's button (the Profile row behind has the same word).
+    // The dialog's button (its title and the Profile row behind have the
+    // same words).
     await waitFor(tester, find.text(en.logoutConfirm));
-    await tapText(tester, en.logout);
+    await tapButton(tester, en.logout);
     await waitFor(tester, find.text(en.signIn));
     await first.close(tester);
 
