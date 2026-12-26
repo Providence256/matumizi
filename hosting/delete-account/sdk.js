@@ -1,6 +1,10 @@
 // The Firebase functions the page uses, in one place (pinned version).
 export { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 export {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js';
+export {
   initializeAuth,
   inMemoryPersistence,
   browserPopupRedirectResolver,
