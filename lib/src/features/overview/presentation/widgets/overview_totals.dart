@@ -1,6 +1,6 @@
 import 'package:matumizi/src/utils/money_format.dart';
 import 'package:matumizi/src/features/overview/domain/period_report.dart';
-import 'package:matumizi/src/features/overview/presentation/widgets/expense_income_container.dart';
+import 'package:matumizi/src/features/overview/presentation/widgets/overview_total_tile.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:flutter/material.dart';
@@ -22,22 +22,22 @@ class OverviewTotals extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String format(double v) => MoneyFormat.format(v, currency);
     final boxes = [
-      ExpenseIncomeContainer(
-        text: context.l10n.overviewTotalIncome,
+      OverviewTotalTile(
+        label: context.l10n.overviewTotalIncome,
         icon: Iconsax.arrow_down,
-        amount: MoneyFormat.format(report.income, currency),
+        // The brand purple, brighter in dark mode (readable on its badge).
+        color: context.theme.colorScheme.primary,
         value: report.income,
-        format: (v) => MoneyFormat.format(v, currency),
-        bgColor: context.palette.brand,
+        format: format,
       ),
-      ExpenseIncomeContainer(
-        text: context.l10n.overviewTotalExpenses,
+      OverviewTotalTile(
+        label: context.l10n.overviewTotalExpenses,
         icon: Iconsax.arrow_up_3,
-        amount: MoneyFormat.format(report.expense, currency),
+        color: context.palette.accent,
         value: report.expense,
-        format: (v) => MoneyFormat.format(v, currency),
-        bgColor: context.palette.accent,
+        format: format,
       ),
     ];
     // Large text: one under the other, or "Dépenses totales" would be cut
@@ -51,7 +51,7 @@ class OverviewTotals extends StatelessWidget {
     }
     return IntrinsicHeight(
       child: Row(
-        spacing: 20,
+        spacing: 16,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [for (final box in boxes) Expanded(child: box)],
       ),
