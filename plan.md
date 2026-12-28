@@ -87,7 +87,7 @@ Ces choix sont les vôtres. Ils conditionnent les phases 1.2, 2, 3 et 5.
 - [ ] Connexion Google et Apple : les mettre en place, ou retirer les boutons. Apple impose « Se connecter avec Apple » dès qu'une autre connexion sociale est proposée sur iOS. « Se connecter avec Apple » demande l'Apple Developer Program payant (voir 2.3).
 - [x] Adresse publique de la politique de confidentialité et des CGU : https://expense-tracker-96bbb.web.app/confidentialite/ et /conditions/ (anglais : /en/privacy/, /en/terms/), le 19 décembre 2026 ; `matumizi.app` plus tard.
 - [ ] Apple Developer Program (99 $ par an) : pas encore inscrit (5 décembre 2026). Nécessaire pour l'App Store, TestFlight et « Se connecter avec Apple » (voir 2.3).
-- [ ] Plateformes : uniquement Android et iOS ?
+- [x] Plateformes : **uniquement Android et iOS** (votre décision du 28 décembre 2026). Les dossiers `macos/`, `linux/`, `windows/` et `web/` sont supprimés (branche `remove-desktop-platforms`). La page de suppression du compte n'en dépend pas (`hosting/`, `website/`).
 - [x] Génération de code Riverpod : **oui**, `riverpod_generator` et l'annotation `@riverpod` (votre décision du 3 décembre 2026). Les contrôleurs de 1.2 sont écrits ainsi.
 - [x] `hive_generator` retiré (votre décision du 4 décembre 2026) : il bloquait `analyzer` en 6.4.1, incompatible avec `riverpod_generator` 4. Les 4 adaptateurs qu'il avait générés (`category`, `currency`, `exchange_rates`, `reminder`) restent dans le code et se modifient désormais à la main. Un `build.yaml` empêche `build_runner` d'écrire dans les dossiers `domain/`.
 
@@ -439,7 +439,7 @@ Méthode : chaque widget sorti devient un fichier de `widgets/`. Il devient publ
 - [x] Remplacer « Expense Tracker » dans les descriptions d'autorisations iOS : seule celle de Face ID le contenait. Celles de l'appareil photo et des photos sont à réécrire en 2.5.
 - [x] Traduire le nom de l'app si besoin : inutile, « Matumizi » est le même en français et en anglais.
 - [x] Le canal entre Android et Dart pour les liens du widget s'appelle maintenant `matumizi/launch` (des deux côtés).
-- Pas touchés, en attendant la décision « Plateformes : uniquement Android et iOS ? » : `web/`, `macos/`, `linux/`, `windows/` gardent `expense_tracker`. À renommer ou supprimer selon cette décision.
+- Plateformes (décision du 28 décembre 2026 : Android et iOS seulement) : `macos/`, `linux/`, `windows/` et `web/` (l'app Flutter pour le web, qui n'est pas la page de suppression) supprimés. Plus aucun `expense_tracker` ni `com.example` dans le projet.
 
 ### 2.2 Signature Android — ✅ faite le 5 décembre 2026 (sauf Play App Signing, à faire dans la Play Console)
 
