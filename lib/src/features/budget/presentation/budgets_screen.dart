@@ -1,3 +1,5 @@
+import 'package:matumizi/src/common_widgets/ui_id.dart';
+import 'package:matumizi/src/constants/ui_ids.dart';
 import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:clock/clock.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
@@ -65,7 +67,7 @@ class _BudgetsScreenState extends State<BudgetsScreen>
           controller: _tabController,
           tabs: [
             Tab(text: l10n.budgetsTitle),
-            Tab(text: l10n.goalsTab),
+            UiId(UiIds.goalsTab, child: Tab(text: l10n.goalsTab)),
           ],
         ),
       ),

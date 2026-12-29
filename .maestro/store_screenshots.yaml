@@ -1,0 +1,55 @@
+# Store screenshots, in demo mode (--dart-define=DEMO=true). Run by
+# tool/take_screenshots_ios.sh and tool/take_screenshots_android.sh,
+# which set the device's language and appearance and collect the
+# pictures. Widgets are found by their UiIds.
+appId: app.matumizi
+name: Store screenshots
+---
+- runFlow: subflows/launch.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 1_home
+
+- tapOn:
+    id: tab_overview
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 2_overview
+
+- tapOn:
+    id: tab_wallet
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 4_budgets
+
+- tapOn:
+    id: goals_tab
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 5_goals
+
+- tapOn:
+    id: tab_profile
+- tapOn:
+    id: profile_accounts
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 6_accounts
+
+# The pushed screen covers the tabs and iOS has no back command:
+# relaunch (demo mode rebuilds the same data).
+- runFlow: subflows/launch.yaml
+- tapOn:
+    id: tab_profile
+- tapOn:
+    id: profile_debts
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 7_debts
+
+- runFlow: subflows/launch.yaml
+- tapOn:
+    id: new_transaction
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 3_add_transaction

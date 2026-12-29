@@ -1,3 +1,5 @@
+import 'package:matumizi/src/common_widgets/ui_id.dart';
+import 'package:matumizi/src/constants/ui_ids.dart';
 import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/common_widgets/animations.dart';
 import 'package:matumizi/src/common_widgets/custom_dialog.dart';
@@ -35,11 +37,14 @@ class ProfileScreen extends ConsumerWidget {
                 child: MenuGroup(
                   title: l10n.profileMoneySection,
                   children: [
-                    MenuTile(
-                      icon: Iconsax.wallet_3,
-                      iconColor: context.menuIcons.accounts,
-                      title: l10n.accountsTitle,
-                      onTap: () => context.openDetail(AppRoute.accounts.name),
+                    UiId(
+                      UiIds.profileAccounts,
+                      child: MenuTile(
+                        icon: Iconsax.wallet_3,
+                        iconColor: context.menuIcons.accounts,
+                        title: l10n.accountsTitle,
+                        onTap: () => context.openDetail(AppRoute.accounts.name),
+                      ),
                     ),
                     MenuTile(
                       icon: Iconsax.receipt_2,
@@ -48,11 +53,14 @@ class ProfileScreen extends ConsumerWidget {
                       onTap: () =>
                           context.openDetail(AppRoute.subscriptions.name),
                     ),
-                    MenuTile(
-                      icon: Iconsax.people,
-                      iconColor: context.menuIcons.debts,
-                      title: l10n.debtsTitle,
-                      onTap: () => context.openDetail(AppRoute.debts.name),
+                    UiId(
+                      UiIds.profileDebts,
+                      child: MenuTile(
+                        icon: Iconsax.people,
+                        iconColor: context.menuIcons.debts,
+                        title: l10n.debtsTitle,
+                        onTap: () => context.openDetail(AppRoute.debts.name),
+                      ),
                     ),
                     MenuTile(
                       icon: Iconsax.repeat,

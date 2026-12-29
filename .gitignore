@@ -73,3 +73,6 @@ dart_defines.local.json
 
 # Firebase CLI cache of the last hosting deploy (local only, changes at each deploy)
 .firebase/
+
+# Store screenshots (tool/take_screenshots_*.sh)
+/screenshots/
