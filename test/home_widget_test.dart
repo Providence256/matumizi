@@ -108,6 +108,15 @@ void main() {
   test('only the widget "+" link opens Add transaction', () {
     expect(isWidgetAddLink(Uri.parse('expensetracker://add')), isTrue);
     expect(isWidgetAddLink(Uri.parse('expensetracker://open')), isFalse);
+    // iOS: the widget adds `homeWidget` for home_widget.
+    expect(
+      isWidgetAddLink(Uri.parse('expensetracker://add?homeWidget')),
+      isTrue,
+    );
+    expect(
+      isWidgetAddLink(Uri.parse('expensetracker://open?homeWidget')),
+      isFalse,
+    );
     expect(isWidgetAddLink(null), isFalse);
   });
 }

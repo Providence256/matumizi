@@ -1,0 +1,5 @@
+// The widget extension's build settings file: it only takes the app's
+// version and build number from Flutter (pubspec.yaml), which an extension
+// must share with its app. Not Flutter/Debug.xcconfig: that one also brings
+// the app's CocoaPods settings.
+#include "../Flutter/Generated.xcconfig"

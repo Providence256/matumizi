@@ -97,6 +97,12 @@ class HomeWidgetUpdater {
   /// Android class of the widget (BalanceWidgetProvider.kt).
   static const androidName = 'BalanceWidgetProvider';
 
+  /// iOS widget kind (ios/BalanceWidget/BalanceWidget.swift).
+  static const iOSName = 'BalanceWidget';
+
+  /// Shared by the app and the iOS widget (Runner.entitlements).
+  static const appGroupId = 'group.app.matumizi';
+
   void update(HomeWidgetContent content) {
     _timer?.cancel();
     _timer = Timer(delay, () async {
@@ -105,7 +111,7 @@ class HomeWidgetUpdater {
         await _send(content);
         _sent = content;
       } catch (e, st) {
-        // No widget support (tests, iOS without the extension yet).
+        // No widget support (tests, a platform without the widget).
         _logger.logError(
           e,
           st,
@@ -119,20 +125,23 @@ class HomeWidgetUpdater {
   void dispose() => _timer?.cancel();
 
   static Future<void> _sendToWidget(HomeWidgetContent content) async {
-    // The widget only exists on Android so far: iOS needs a WidgetKit
-    // extension and an App Group (without them: "AppGroupId not set").
-    if (!Platform.isAndroid) return;
+    if (!Platform.isAndroid && !Platform.isIOS) return;
+    // iOS: the widget reads the App Group's data ("AppGroupId not set"
+    // without it). Android ignores it.
+    if (Platform.isIOS) await HomeWidget.setAppGroupId(appGroupId);
     for (final entry in content.toData().entries) {
       await HomeWidget.saveWidgetData<String>(entry.key, entry.value);
     }
-    await HomeWidget.updateWidget(androidName: androidName);
+    await HomeWidget.updateWidget(androidName: androidName, iOSName: iOSName);
   }
 }
 
-/// The widget link that launched the app, if any (read from MainActivity:
-/// home_widget's own `initiallyLaunchedFromHomeWidget` misses it with the
-/// FragmentActivity the fingerprint unlock needs). Android only.
+/// The widget link that launched the app, if any. Android: read from
+/// MainActivity (home_widget's own `initiallyLaunchedFromHomeWidget` misses
+/// it with the FragmentActivity the fingerprint unlock needs). iOS: from
+/// home_widget.
 Future<Uri?> widgetLaunchLink() async {
+  if (Platform.isIOS) return HomeWidget.initiallyLaunchedFromHomeWidget();
   if (!Platform.isAndroid) return null;
   final link = await const MethodChannel(
     'matumizi/launch',
@@ -140,6 +149,7 @@ Future<Uri?> widgetLaunchLink() async {
   return link == null ? null : Uri.tryParse(link);
 }
 
-/// "+" on the widget opens the app with this link.
+/// "+" on the widget opens the app with this link (with `?homeWidget` on
+/// iOS, for home_widget).
 bool isWidgetAddLink(Uri? uri) =>
     uri != null && uri.scheme == 'expensetracker' && uri.host == 'add';
