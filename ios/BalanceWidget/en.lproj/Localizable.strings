@@ -1,0 +1,6 @@
+/* Home screen widget, before the app sends its own texts (same as Android). */
+"widget_name" = "Balance";
+"widget_description" = "Your total balance and this month's spending, with a button to add a transaction.";
+"widget_label" = "Total balance";
+"widget_add" = "Add a transaction";
+"widget_open_app" = "Open the app to see your balance";

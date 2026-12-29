@@ -1,0 +1,6 @@
+/* Widget de l'écran d'accueil, avant que l'app envoie ses textes (comme sur Android). */
+"widget_name" = "Solde";
+"widget_description" = "Votre solde total et vos dépenses du mois, avec un bouton pour ajouter une transaction.";
+"widget_label" = "Solde total";
+"widget_add" = "Ajouter une transaction";
+"widget_open_app" = "Ouvrez l'app pour voir votre solde";

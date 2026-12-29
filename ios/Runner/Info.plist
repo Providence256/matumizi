@@ -72,7 +72,21 @@
 					<string>com.googleusercontent.apps.567896834896-a85vlh8gng1llosoknu4nmt1k4lqqb4e</string>
 				</array>
 			</dict>
+			<!-- Links of the home screen widget (ios/BalanceWidget), the same as
+			     on Android: expensetracker://add opens "Add transaction". -->
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>expensetracker</string>
+				</array>
+			</dict>
 		</array>
+		<!-- The app has no deep links: without this, the widget's links would
+		     also be handed to the router (same setting as on Android). -->
+		<key>FlutterDeepLinkingEnabled</key>
+		<false/>
 	<!-- Performance measures: off until the app reads the user's choice
 	     (Settings > Privacy); Firebase keeps it for the next launches. -->
 	<key>FirebasePerformanceCollectionEnabled</key>
