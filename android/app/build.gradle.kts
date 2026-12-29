@@ -11,6 +11,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Same bytecode level as compileOptions above (Java 11).
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+    }
+}
+
 // Upload key for Google Play, kept out of git (see README, "Release").
 // android/key.properties: storeFile, storePassword, keyAlias, keyPassword.
 val keystorePropertiesFile = rootProject.file("key.properties")
@@ -30,10 +37,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
         // Required by flutter_local_notifications (scheduled notifications).
         isCoreLibraryDesugaringEnabled = true
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
     }
 
     defaultConfig {
