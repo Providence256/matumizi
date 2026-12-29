@@ -209,6 +209,7 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+				5E1D3C7A2B9F4E6D8A0C1B2D /* Demo mode: no Firebase */,
 				4C7A2B1E9D3F5A6B8C0D1E2F /* Upload Crashlytics Symbols */,
 			);
 			buildRules = (
@@ -382,7 +383,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Crashlytics: uploads the dSYM of Release builds, so iOS crash reports\n# show readable stack traces. Firebase comes through Swift Package Manager:\n# its checkouts are under BUILD_DIR when built by Flutter, in DerivedData\n# when built by Xcode.\nif [ \"${CONFIGURATION}\" != \"Release\" ]; then\n  exit 0\nfi\n# Not from CI (unsigned check builds), unless asked for.\nif [ \"${CI}\" = \"true\" ] && [ \"${UPLOAD_CRASHLYTICS_SYMBOLS}\" != \"true\" ]; then\n  exit 0\nfi\nRUN=\"${BUILD_DIR}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\nif [ ! -f \"$RUN\" ]; then\n  DERIVED_DATA=$(echo \"${BUILD_ROOT}\" | sed -E 's|(.*DerivedData/[^/]+).*|\\1|')\n  RUN=$(find \"${BUILD_DIR}\" \"${DERIVED_DATA}\" -type f -path '*firebase-ios-sdk/Crashlytics/run' -print -quit 2>/dev/null)\nfi\nif [ -z \"$RUN\" ]; then\n  echo \"warning: Crashlytics upload script not found: dSYM not uploaded\"\n  exit 0\nfi\n/bin/sh \"$RUN\"\n";
+			shellScript = "# Crashlytics: uploads the dSYM of Release builds, so iOS crash reports\n# show readable stack traces. Firebase comes through Swift Package Manager:\n# its checkouts are under BUILD_DIR when built by Flutter, in DerivedData\n# when built by Xcode.\nif [ \"${CONFIGURATION}\" != \"Release\" ]; then\n  exit 0\nfi\n# Demo builds have no GoogleService-Info.plist (\"Demo mode: no Firebase\").\nif [ ! -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\" ]; then\n  exit 0\nfi\n# Not from CI (unsigned check builds), unless asked for.\nif [ \"${CI}\" = \"true\" ] && [ \"${UPLOAD_CRASHLYTICS_SYMBOLS}\" != \"true\" ]; then\n  exit 0\nfi\nRUN=\"${BUILD_DIR}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\nif [ ! -f \"$RUN\" ]; then\n  DERIVED_DATA=$(echo \"${BUILD_ROOT}\" | sed -E 's|(.*DerivedData/[^/]+).*|\\1|')\n  RUN=$(find \"${BUILD_DIR}\" \"${DERIVED_DATA}\" -type f -path '*firebase-ios-sdk/Crashlytics/run' -print -quit 2>/dev/null)\nfi\nif [ -z \"$RUN\" ]; then\n  echo \"warning: Crashlytics upload script not found: dSYM not uploaded\"\n  exit 0\nfi\n/bin/sh \"$RUN\"\n";
+		};
+		5E1D3C7A2B9F4E6D8A0C1B2D /* Demo mode: no Firebase */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Demo mode: no Firebase";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The demo mode (--dart-define=DEMO=true, lib/main.dart) must touch nothing\n# of Firebase. firebase_core starts Firebase by itself, before Dart, when\n# GoogleService-Info.plist is in the app: a demo build leaves it out.\nfor define in $(echo \"${DART_DEFINES}\" | tr ',' ' '); do\n  if [ \"$(echo \"$define\" | base64 --decode)\" = \"DEMO=true\" ]; then\n    rm -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n    echo \"Demo mode: GoogleService-Info.plist left out of the app\"\n  fi\ndone\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
