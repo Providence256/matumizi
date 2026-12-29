@@ -851,6 +851,8 @@ Faits le 23 décembre 2026 (`integration_test/app_flows_test.dart`), sur l'app r
 
 - [x] Projet Firebase de Matumizi : `expense-tracker-96bbb`, réservé à Matumizi depuis le 14 décembre 2026 (voir 2.1). Plus de migration à prévoir.
 - [ ] Build release signée.
+  - [x] Android, vérifiée le 29 décembre 2026 : `app-release.aab` signé avec la clé d'envoi (empreinte SHA-256 identique à `matumizi-upload.jks`, pas la clé de debug), obfusqué, réduit par R8. APK release en mode démo essayé sur un émulateur Android 15 : démarrage, onglets, ajout d'une dépense (compte, catégorie, calendrier, solde à jour), export JSON et feuille de partage, sans erreur de l'app. Construit par Gradle sans `uploadCrashlyticsMappingFileRelease` pour ne rien envoyer : la vraie build passe par `tool/build_release.sh`. Non essayés en release : connexion, synchronisation et App Check (mode normal).
+  - [ ] iOS : attend l'Apple Developer Program (2.3).
 - [ ] Règles Firestore et Storage déployées (par vous).
 - [ ] App Check imposé.
 - [ ] Crashlytics reçoit bien un plantage de test.
