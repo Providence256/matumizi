@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:matumizi/src/constants/ui_ids.dart';
 import 'package:matumizi/src/features/sync/application/connection_status.dart';
 import 'package:matumizi/src/localization/app_localizations.dart';
 import 'package:matumizi/src/routing/animated_branch_container.dart';
@@ -331,6 +332,22 @@ void main() {
         tester.getSize(find.byType(ListView).last).width,
         AppLayout.maxContentWidth,
       );
+    });
+
+    testWidgets('screen readers reach the rail and both columns', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpAt(tester, ipad, tablet: true);
+      await tap(tester, 'open accounts');
+
+      // The right column's screens must not hide what is painted before
+      // them (their modal barrier blocks the semantics of earlier nodes).
+      expect(find.bySemanticsIdentifier(UiIds.tabHome), findsOneWidget);
+      expect(find.bySemanticsIdentifier(UiIds.newTransaction), findsOneWidget);
+      expect(find.bySemanticsLabel('main profile'), findsOneWidget);
+      expect(find.bySemanticsLabel('detail accounts'), findsOneWidget);
+      semantics.dispose();
     });
 
     testWidgets('the rail opens a new transaction', (tester) async {

@@ -1,0 +1,13 @@
+# Launches the app and waits until the welcome splash is gone (the tabs
+# are already there under it).
+appId: app.matumizi
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: tab_home
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible:
+      id: welcome_splash
+    timeout: 15000

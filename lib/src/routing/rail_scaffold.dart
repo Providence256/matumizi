@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:matumizi/src/common_widgets/ui_id.dart';
 import 'package:matumizi/src/features/sync/presentation/offline_badge.dart';
 import 'package:matumizi/src/routing/app_layout.dart';
 import 'package:matumizi/src/routing/scaffold_with_nested_navigation.dart';
@@ -45,8 +46,8 @@ class RailScaffold extends StatelessWidget {
               destinations: [
                 for (final tab in tabs)
                   NavigationRailDestination(
-                    icon: Icon(tab.icon),
-                    selectedIcon: Icon(tab.activeIcon),
+                    icon: UiId(tab.id, child: Icon(tab.icon)),
+                    selectedIcon: UiId(tab.id, child: Icon(tab.activeIcon)),
                     label: Text(tab.label),
                   ),
               ],
@@ -57,7 +58,13 @@ class RailScaffold extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _Pane(child: navigationShell),
+                // A semantics container of its own: its screens' modal
+                // barriers would otherwise hide the rail and the left
+                // column, painted before, from screen readers.
+                Semantics(
+                  container: true,
+                  child: _Pane(child: navigationShell),
+                ),
                 const Positioned(
                   left: 16,
                   right: 16,

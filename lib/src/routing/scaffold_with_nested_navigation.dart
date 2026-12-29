@@ -1,3 +1,5 @@
+import 'package:matumizi/src/common_widgets/ui_id.dart';
+import 'package:matumizi/src/constants/ui_ids.dart';
 import 'package:matumizi/src/features/sync/presentation/offline_badge.dart';
 import 'package:matumizi/src/localization/l10n.dart';
 import 'package:matumizi/src/routing/app_layout.dart';
@@ -60,8 +62,10 @@ class ScaffoldWithNestedNavigation extends StatelessWidget {
 
 /// One tab: its icons and its name (read by screen readers too).
 class TabDestination {
-  const TabDestination(this.icon, this.activeIcon, this.label);
+  const TabDestination(this.id, this.icon, this.activeIcon, this.label);
 
+  /// For UI tests (`UiIds`).
+  final String id;
   final IconData icon;
   final IconData activeIcon;
   final String label;
@@ -69,10 +73,26 @@ class TabDestination {
   static List<TabDestination> all(BuildContext context) {
     final l10n = context.l10n;
     return [
-      TabDestination(Iconsax.home_1, Iconsax.home5, l10n.homeTitle),
-      TabDestination(Iconsax.chart_2, Iconsax.chart_215, l10n.overviewTitle),
-      TabDestination(Iconsax.wallet_1, Iconsax.wallet_1, l10n.walletTitle),
       TabDestination(
+        UiIds.tabHome,
+        Iconsax.home_1,
+        Iconsax.home5,
+        l10n.homeTitle,
+      ),
+      TabDestination(
+        UiIds.tabOverview,
+        Iconsax.chart_2,
+        Iconsax.chart_215,
+        l10n.overviewTitle,
+      ),
+      TabDestination(
+        UiIds.tabWallet,
+        Iconsax.wallet_1,
+        Iconsax.wallet_1,
+        l10n.walletTitle,
+      ),
+      TabDestination(
+        UiIds.tabProfile,
         Iconsax.profile_circle,
         Iconsax.profile_circle5,
         l10n.profileTitle,
@@ -89,11 +109,14 @@ class NewTransactionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FloatingActionButton(
-      shape: const CircleBorder(),
-      elevation: elevation,
-      onPressed: () => context.pushNamed(AppRoute.transaction.name),
-      child: const Icon(Iconsax.add),
+    return UiId(
+      UiIds.newTransaction,
+      child: FloatingActionButton(
+        shape: const CircleBorder(),
+        elevation: elevation,
+        onPressed: () => context.pushNamed(AppRoute.transaction.name),
+        child: const Icon(Iconsax.add),
+      ),
     );
   }
 }
@@ -136,8 +159,8 @@ class _BottomTabs extends StatelessWidget {
         items: [
           for (final tab in tabs)
             BottomNavigationBarItem(
-              icon: Icon(tab.icon),
-              activeIcon: Icon(tab.activeIcon),
+              icon: UiId(tab.id, child: Icon(tab.icon)),
+              activeIcon: UiId(tab.id, child: Icon(tab.activeIcon)),
               label: tab.label,
             ),
         ],

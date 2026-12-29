@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:matumizi/src/common_widgets/ui_id.dart';
+import 'package:matumizi/src/constants/ui_ids.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:matumizi/src/constants/app_assets.dart';
 import 'package:matumizi/src/localization/l10n.dart';
@@ -60,14 +62,18 @@ class _WelcomeSplashState extends State<WelcomeSplash>
       children: [
         widget.child,
         if (!_done)
-          FadeTransition(
-            opacity: ReverseAnimation(
-              CurvedAnimation(
-                parent: _controller,
-                curve: const Interval(0.87, 1, curve: Curves.easeOut),
+          // UI tests wait for it to go before looking at the app.
+          UiId(
+            UiIds.welcomeSplash,
+            child: FadeTransition(
+              opacity: ReverseAnimation(
+                CurvedAnimation(
+                  parent: _controller,
+                  curve: const Interval(0.87, 1, curve: Curves.easeOut),
+                ),
               ),
+              child: WelcomeView(progress: _controller),
             ),
-            child: WelcomeView(progress: _controller),
           ),
       ],
     );
