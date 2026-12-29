@@ -820,6 +820,7 @@ Faits le 23 décembre 2026 (`integration_test/app_flows_test.dart`), sur l'app r
 - [x] (P2) Notifications refusées : fait le 23 décembre 2026. Avant, tout était sauté sans rien dire. Maintenant, une bannière « Les notifications de Matumizi sont désactivées… » avec « Activer » (ouvre les réglages de notifications de l'app, paquet `app_settings`) s'affiche en haut de Rappels et au-dessus des réglages de notifications. La permission est relue à chaque retour dans l'app (`NotificationPermissionMonitor`) : quand elle vient d'être donnée, le récap, le rappel quotidien et les rappels de paiement sautés sont planifiés aussitôt, et les rappels replanifiés. Coupé en mode démo. 8 tests (`notification_permission_test.dart`).
 - [ ] (P2) Widget d'accueil : vérifier l'App Group iOS.
 - [x] (P2) Widget d'accueil : mise à jour après une synchronisation, faite le 24 décembre 2026 (branche `widget-sync-update`). Les comptes et les transactions reçus du cloud mettaient déjà le widget à jour (fournisseurs branchés sur Hive). Seule la devise par défaut changée sur un autre téléphone (ou par une restauration) n'était jamais relue : le widget, et toute l'app, gardaient l'ancienne devise jusqu'au relancement. `DefaultCurrencyController` suit maintenant la boîte Hive (`HiveDataStore.watchDefaultCurrency`). Test de bout en bout (`home_widget_sync_test.dart`) : un autre téléphone change la devise et ajoute un compte, le widget affiche le nouveau total dans la nouvelle devise. Le widget ne bouge pas tant que l'app est fermée : Firestore ne synchronise que quand l'app tourne.
+- [ ] (P2, après la première sortie) D'autres langues, puisque l'app vise le monde entier (votre décision du 29 décembre 2026) : d'abord les fiches des stores (traduire `docs/textes_stores.md`), puis l'app (fichiers `app_<langue>.arb`, formats de date et de montants, sens de lecture de droite à gauche pour l'arabe). Langues à choisir par vous, par exemple espagnol, portugais, arabe, swahili. Vérifier aussi les textes à 200 % et les captures de référence dans chaque langue.
 
 ---
 
@@ -837,8 +838,8 @@ Faits le 23 décembre 2026 (`integration_test/app_flows_test.dart`), sur l'app r
   - Scripts `take_screenshots_ios.sh` et `take_screenshots_android.sh` : simulateurs et émulateurs créés exprès (jamais l'iPhone 14 Pro ni `emulator-5554` de développement), barre d'état nettoyée (9:41, batterie pleine : `simctl status_bar override`, mode démo d'Android), taille de texte normale.
   - Formats : iPhone 6,9 pouces 1320 × 2868 (obligatoire) ; iPad 13 pouces 2064 × 2752 (obligatoire tant que l'app est compatible iPad, il montrera le rail et les deux colonnes) ; téléphone Android (au moins 2) ; tablettes Android 7 et 10 pouces (conseillé).
   - Montage marketing (titres, fond) : Figma (connecteur à autoriser) ou script et page HTML ; textes à choisir par vous.
-- [ ] Texte de présentation, court et long, en français et en anglais.
-- [ ] Mots-clés et catégorie (Finance).
+- [ ] Texte de présentation, court et long, en français et en anglais : brouillon du 29 décembre 2026 dans `docs/textes_stores.md` (Google Play et App Store), à relire par vous.
+- [ ] Mots-clés et catégorie (Finance) : proposés dans le même document (Finance, et Productivité en secondaire sur l'App Store), à valider.
 - [ ] E-mail de support et URL de la politique de confidentialité.
 
 **Bêta**
