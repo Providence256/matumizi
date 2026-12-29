@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -26,6 +27,16 @@ val keystoreProperties = Properties().apply {
     }
 }
 
+// The demo mode (--dart-define=DEMO=true, lib/main.dart) must touch nothing
+// of Firebase. Flutter hands the --dart-define values to Gradle, base64
+// encoded: in a demo build, Firebase no longer starts by itself before
+// Dart (FirebaseInitProvider, see AndroidManifest.xml), so neither do
+// Crashlytics, Sessions or Analytics.
+val demoMode = (project.findProperty("dart-defines") as String?)
+    ?.split(",")
+    ?.any { String(Base64.getDecoder().decode(it)) == "DEMO=true" }
+    ?: false
+
 android {
     namespace = "app.matumizi"
     compileSdk = flutter.compileSdkVersion
@@ -47,6 +58,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["firebaseAutoStart"] = (!demoMode).toString()
     }
 
     signingConfigs {

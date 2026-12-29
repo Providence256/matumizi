@@ -67,6 +67,14 @@
         <meta-data
             android:name="google_analytics_default_allow_ad_personalization_signals"
             android:value="false" />
+        <!-- Firebase starts by itself before Dart, except in the demo mode,
+             which must touch nothing of Firebase (see demoMode in
+             app/build.gradle.kts). -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            android:enabled="${firebaseAutoStart}"
+            tools:replace="android:authorities" />
         <!-- flutter_local_notifications: deliver scheduled notifications and
              reschedule them after a reboot or an app update. Must be inside
              <application>, otherwise Android ignores them. -->
