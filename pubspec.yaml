@@ -31,17 +31,17 @@ dependencies:
   toastification: ^3.0.3
   timezone: ^0.11.0
   flutter_local_notifications: ^21.0.0
-  flutter_timezone: ^5.0.2
+  flutter_timezone: ^5.1.1
   path: ^1.9.1
   path_provider: ^2.1.5
   cloud_firestore: ^7.3.0
-  share_plus: ^12.0.2
+  share_plus: ^13.3.1
   local_auth: ^3.0.2
   flutter_secure_storage: ^10.3.4
   crypto: ^3.0.7
-  home_widget: ^0.10.0
+  home_widget: ^0.11.0
   riverpod_annotation: ^4.0.8
-  package_info_plus: ^9.0.0
+  package_info_plus: ^10.2.2
   # Keeps the launch screen until the welcome screen's logo is ready.
   flutter_native_splash: ^2.4.8
   google_sign_in: ^7.2.0
