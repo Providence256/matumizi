@@ -94,13 +94,13 @@
 				</array>
 			</dict>
 			<!-- Links of the home screen widget (ios/BalanceWidget), the same as
-			     on Android: expensetracker://add opens "Add transaction". -->
+			     on Android: matumizi://add opens "Add transaction". -->
 			<dict>
 				<key>CFBundleTypeRole</key>
 				<string>Editor</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>expensetracker</string>
+					<string>matumizi</string>
 				</array>
 			</dict>
 		</array>

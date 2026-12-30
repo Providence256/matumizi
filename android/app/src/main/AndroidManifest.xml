@@ -34,7 +34,7 @@
               android:resource="@style/NormalTheme"
               />
             <!-- The app has no deep links. Without this, the widget's "+" link
-                 (expensetracker://add) was also handed to the router, which
+                 (matumizi://add) was also handed to the router, which
                  went back to Home right after opening "Add transaction". -->
             <meta-data
               android:name="flutter_deeplinking_enabled"
