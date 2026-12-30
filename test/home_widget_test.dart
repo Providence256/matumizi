@@ -109,14 +109,8 @@ void main() {
     expect(isWidgetAddLink(Uri.parse('matumizi://add')), isTrue);
     expect(isWidgetAddLink(Uri.parse('matumizi://open')), isFalse);
     // iOS: the widget adds `homeWidget` for home_widget.
-    expect(
-      isWidgetAddLink(Uri.parse('matumizi://add?homeWidget')),
-      isTrue,
-    );
-    expect(
-      isWidgetAddLink(Uri.parse('matumizi://open?homeWidget')),
-      isFalse,
-    );
+    expect(isWidgetAddLink(Uri.parse('matumizi://add?homeWidget')), isTrue);
+    expect(isWidgetAddLink(Uri.parse('matumizi://open?homeWidget')), isFalse);
     expect(isWidgetAddLink(null), isFalse);
   });
 }
