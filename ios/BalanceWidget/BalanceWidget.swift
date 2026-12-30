@@ -12,8 +12,8 @@ private let appGroup = "group.app.matumizi"
 
 /// The same links as on Android. `homeWidget` lets home_widget hand them to
 /// Dart (HomeWidget.widgetClicked); isWidgetAddLink() reads "add".
-private let openLink = URL(string: "expensetracker://open?homeWidget")!
-private let addLink = URL(string: "expensetracker://add?homeWidget")!
+private let openLink = URL(string: "matumizi://open?homeWidget")!
+private let addLink = URL(string: "matumizi://add?homeWidget")!
 
 struct BalanceEntry: TimelineEntry {
   let date: Date

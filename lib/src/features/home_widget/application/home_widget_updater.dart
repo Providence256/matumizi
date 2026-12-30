@@ -152,4 +152,4 @@ Future<Uri?> widgetLaunchLink() async {
 /// "+" on the widget opens the app with this link (with `?homeWidget` on
 /// iOS, for home_widget).
 bool isWidgetAddLink(Uri? uri) =>
-    uri != null && uri.scheme == 'expensetracker' && uri.host == 'add';
+    uri != null && uri.scheme == 'matumizi' && uri.host == 'add';

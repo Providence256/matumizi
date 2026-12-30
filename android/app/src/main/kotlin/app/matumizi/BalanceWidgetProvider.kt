@@ -44,7 +44,7 @@ class BalanceWidgetProvider : HomeWidgetProvider() {
                     HomeWidgetLaunchIntent.getActivity(
                         context,
                         MainActivity::class.java,
-                        Uri.parse("expensetracker://add"),
+                        Uri.parse("matumizi://add"),
                     ),
                 )
             }
