@@ -7,7 +7,8 @@
 # App Info
 app_name                                  : Matumizi
 app_icon                                  : assets/appicon.png
-screenshot                                : assets/screenshot/home.png
+# home-<fr|en>-<light|dark>.png, see _includes/screencontent.html.
+screenshot_dir                            : assets/screenshot
 
 # Leave empty until the app is published: the buttons appear once filled.
 appstore_link                             :
@@ -44,8 +45,6 @@ topbar_title_color                        : "#ffffff"
 
 cover_start                               : "#8635F2"
 cover_end                                 : "#5B1FB0"
-
-device_color                              : black
 
 body_background_color                     : "#F7F4FB"
 
