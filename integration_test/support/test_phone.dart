@@ -195,7 +195,8 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   FocusManager.instance.primaryFocus?.unfocus();
   await settle(tester, const Duration(milliseconds: 400));
   await tester.ensureVisible(finder.first);
-  await settle(tester, const Duration(milliseconds: 300));
+  // Until it can be touched: a sheet may still be sliding up.
+  await waitFor(tester, finder.hitTestable());
   await tester.tap(finder.hitTestable().first);
   await settle(tester);
 }
