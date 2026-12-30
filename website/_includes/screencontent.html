@@ -1,2 +1,15 @@
 {%- assign t = site.data[page.lang] -%}
-<img class="iphoneScreen" src="{{ site.screenshot | relative_url }}" alt="{{ t.screenshot_alt }}">
+{%- comment -%}
+  The home screen in an iPhone 15 Pro Max drawn in CSS (_sass/layout.scss),
+  in the page's language, light or dark like the visitor's system (the site
+  follows it too). Taken with Maestro in demo mode on an iPhone 15 Pro Max
+  simulator (tool/take_screenshots_ios.sh), resized to twice the frame.
+{%- endcomment -%}
+{%- assign shot = site.screenshot_dir | append: '/home-' | append: page.lang -%}
+<div class="phoneFrame">
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset="{{ shot | append: '-dark.png' | relative_url }}">
+		<img class="phoneScreen" src="{{ shot | append: '-light.png' | relative_url }}" alt="{{ t.screenshot_alt }}">
+	</picture>
+	<span class="dynamicIsland" aria-hidden="true"></span>
+</div>

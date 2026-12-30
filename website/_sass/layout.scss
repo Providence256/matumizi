@@ -370,97 +370,100 @@ nav > ul li a:active {
 
 
 
-// iPhone Device Preview
+// iPhone Device Preview: an iPhone 15 Pro Max drawn in CSS (thin black
+// bezel, titanium edge, side buttons, Dynamic Island), with the app's
+// screenshot inside. Everything follows --w, the phone's width.
 
 .iphonePreview {
 	grid-area: p;
-	background-image: url($device-color);
-	background-size: 400px auto;
-	background-repeat: no-repeat;
 	margin-top: 68px;
 }
 
-.iphoneScreen {
-	width: 349px;
-	-webkit-clip-path: url(#screenMask);
-	clip-path: url(#screenMask);
-	margin-left: 26px;
-	margin-top: 23px;
+.phoneFrame {
+	--w: 384px;
+	--bezel: calc(var(--w) * 0.036);
+	--screen: calc(var(--w) - 2 * var(--bezel));
+	position: relative;
+	box-sizing: border-box;
+	width: var(--w);
+	padding: var(--bezel);
+	border-radius: calc(var(--w) * 0.165);
+	background: #0b0b0c;
+	box-shadow:
+		inset 0 0 0 calc(var(--w) * 0.007) #55545a,
+		inset 0 0 0 calc(var(--w) * 0.011) #1d1d20,
+		0 calc(var(--w) * 0.05) calc(var(--w) * 0.12) rgba(0, 0, 0, 0.35);
 }
 
-.videoContainer {
-	width: 349px;
-	height: 755px;
-	-webkit-clip-path: url(#screenMask);
-	clip-path: url(#screenMask);
-	margin-left: 26px;
-	margin-top: 23px;
+// Left: action button, volume up and down. Right: side button.
+.phoneFrame::before,
+.phoneFrame::after {
+	content: "";
+	position: absolute;
+	width: calc(var(--w) * 0.011);
 }
 
-.videoContainer > video {
-	width: 349px;
-	height: 755px;
+.phoneFrame::before {
+	left: calc(var(--w) * -0.009);
+	top: 17%;
+	height: 25%;
+	border-radius: 2px 0 0 2px;
+	background: linear-gradient(to bottom,
+		#3d3c41 0 12%, transparent 12% 26%,
+		#3d3c41 26% 56%, transparent 56% 66%,
+		#3d3c41 66% 100%);
+}
+
+.phoneFrame::after {
+	right: calc(var(--w) * -0.009);
+	top: 26%;
+	height: 13%;
+	border-radius: 0 2px 2px 0;
+	background: #3d3c41;
+}
+
+.phoneScreen {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: calc(var(--w) * 0.129);
+}
+
+// Sizes of the iPhone 15 Pro Max's island: 126 x 37 points, 11 from the
+// top, on a screen 430 points wide.
+.dynamicIsland {
+	position: absolute;
+	left: 50%;
+	top: calc(var(--bezel) + var(--screen) * 0.0256);
+	width: calc(var(--screen) * 0.293);
+	height: calc(var(--screen) * 0.086);
+	transform: translateX(-50%);
+	border-radius: 999px;
+	background: #000;
 }
 
 @media only screen and (max-width: 1070px) {
 
-	.iphonePreview {
-		background-size: 370px auto;
+	.phoneFrame {
+		--w: 356px;
 	}
 
-	.iphoneScreen {
-		width: 322px;
-		margin-left: 24px;
-		margin-top: 22px;
-	}
-
-	.videoContainer {
-		width: 322px;
-		height: 698px;
-		margin-left: 24px;
-		margin-top: 22px;
-	}
-	
-	.videoContainer > video {
-		width: 322px;
-		height: 698px;
-	}
-	
-} 
+}
 
 @media only screen and (max-width: 992px) {
 
 	.iphonePreview {
 		display: flex;
-		background-size: 260px auto;
-		background-position: center 0;
 		margin-top: 47px;
 		justify-content: center;
 		padding-bottom: 75px;
 	}
 
-	.iphoneScreen {
-		width: 226px;
-		height: 488px;
-		-webkit-clip-path: url(#screenMask);
-		clip-path: url(#screenMask);
-		margin: 0px;
-		margin-top: 17px;
+	.phoneFrame {
+		--w: 250px;
 	}
 
-	.videoContainer {
-		width: 226px;
-		height: 488px;
-		margin-left: 0px;
-		margin-top: 17px;
-	}
-
-	.videoContainer > video {
-		width: 226px;
-		height: 488px;
-	}
-	
-} 
+}
 
 
 // Feature List

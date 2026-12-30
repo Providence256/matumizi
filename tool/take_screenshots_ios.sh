@@ -6,7 +6,7 @@
 #   tool/take_screenshots_ios.sh light en fr      (the default)
 #   IOS_RUNTIME=com.apple.CoreSimulator.SimRuntime.iOS-26-4 tool/take_screenshots_ios.sh
 #
-# Pictures: screenshots/ios/<language>/<device>/<n>_<screen>.png
+# Pictures: screenshots/ios/<light|dark>/<language>/<device>/<n>_<screen>.png
 # Needs Maestro (~/.maestro/bin/maestro or on the PATH).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -28,7 +28,8 @@ DEVICES=(
 
 CREATED=()
 cleanup() {
-  for udid in "${CREATED[@]}"; do
+  # (Bash 3 calls an empty array unbound.)
+  for udid in ${CREATED[@]+"${CREATED[@]}"}; do
     xcrun simctl shutdown "$udid" 2>/dev/null || true
     xcrun simctl delete "$udid" 2>/dev/null || true
   done
@@ -62,7 +63,7 @@ for entry in "${DEVICES[@]}"; do
     # which demo mode forgets at each launch).
     xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array "$lang"
     xcrun simctl spawn "$udid" defaults write -g AppleLocale "$lang"
-    out="$PWD/screenshots/ios/$lang/$name"
+    out="$PWD/screenshots/ios/$APPEARANCE/$lang/$name"
     mkdir -p "$out"
     echo "→ $name, $lang, $APPEARANCE"
     # Maestro writes the pictures into its run folder only.

@@ -5,7 +5,7 @@
 #   tool/take_screenshots_android.sh [light|dark] [languages...]
 #   tool/take_screenshots_android.sh light en fr      (the default)
 #
-# Pictures: screenshots/android/<language>/<device>/<n>_<screen>.png
+# Pictures: screenshots/android/<light|dark>/<language>/<device>/<n>_<screen>.png
 # Needs Maestro (~/.maestro/bin/maestro or on the PATH) and the system
 # image below in the Android SDK.
 set -euo pipefail
@@ -69,7 +69,7 @@ for entry in "${DEVICES[@]}"; do
     # The app follows the language Android gives it (until chosen in the
     # settings, which demo mode forgets at each launch).
     "$ADB" -s "$SERIAL" shell cmd locale set-app-locales app.matumizi --locales "$lang"
-    out="$PWD/screenshots/android/$lang/$name"
+    out="$PWD/screenshots/android/$APPEARANCE/$lang/$name"
     mkdir -p "$out"
     echo "→ $name, $lang, $APPEARANCE"
     # Maestro writes the pictures into its run folder only.
