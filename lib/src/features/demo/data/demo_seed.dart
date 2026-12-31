@@ -161,8 +161,8 @@ class DemoSeed {
     Account(
       id: 'cash',
       name: _texts.cash,
-      currency: cdf,
-      balance: 420000,
+      currency: usd,
+      balance: 320,
       iconName: AppAssets.moneyCash,
       iconColor: const Color(0xFF43A047),
     ),

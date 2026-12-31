@@ -47,6 +47,9 @@ for entry in "${DEVICES[@]}"; do
   CREATED+=("$udid")
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" >/dev/null
+  # A new simulator shows its own notifications at first boot ("Ready for
+  # Apple Intelligence"…), over the app: let them come and go first.
+  sleep 60
   xcrun simctl ui "$udid" appearance "$APPEARANCE"
   xcrun simctl status_bar "$udid" override --time 9:41 \
     --dataNetwork wifi --wifiBars 3 --cellularBars 4 \

@@ -6,25 +6,28 @@ extension _DemoTransactions on DemoSeed {
     final l = _l10n;
     final t = _texts;
     // (category, account, amount, days ago, hour, note)
+    // Cash and bank in dollars; Mobile money in Congolese francs, older than
+    // the 5 latest so that Home shows one currency (multi-currency shows in
+    // Accounts, the transfer and a debt).
     final expenses = [
-      (l.categoryFood, 'cash', 12000.0, 0, 13, t.lunch),
-      (l.categoryGroceries, 'cash', 45000.0, 1, 10, t.market),
-      (l.categoryTransport, 'mobile', 8000.0, 2, 8, null),
-      (l.categoryCoffee, 'cash', 3500.0, 3, 9, null),
-      (l.categoryPhoneBill, 'mobile', 15000.0, 5, 18, t.airtime),
-      (l.categoryGroceries, 'bank', 62.5, 6, 17, t.supermarket),
+      (l.categoryFood, 'cash', 8.5, 0, 13, t.lunch),
+      (l.categoryGroceries, 'cash', 24.0, 1, 10, t.market),
+      (l.categoryCoffee, 'cash', 3.5, 2, 9, null),
+      (l.categoryGroceries, 'bank', 62.5, 4, 17, t.supermarket),
+      (l.categoryHealthcare, 'cash', 12.0, 5, 16, t.pharmacy),
+      (l.categoryTransport, 'mobile', 8000.0, 6, 8, null),
+      (l.categoryPhoneBill, 'mobile', 15000.0, 7, 18, t.airtime),
       (l.categoryWaterBill, 'mobile', 25000.0, 9, 11, t.waterBill),
-      (l.categoryHealthcare, 'cash', 30000.0, 11, 16, t.pharmacy),
       (l.categoryEducation, 'bank', 120.0, 15, 9, t.schoolFees),
-      (l.categoryEntertainment, 'cash', 20000.0, 17, 20, t.cinema),
-      (l.categoryGroceries, 'cash', 38000.0, 20, 10, t.market),
+      (l.categoryEntertainment, 'cash', 14.0, 17, 20, t.cinema),
+      (l.categoryGroceries, 'cash', 21.5, 20, 10, t.market),
       (l.categoryTransport, 'mobile', 6500.0, 22, 8, null),
-      (l.categoryFood, 'cash', 9000.0, 25, 13, t.lunch),
+      (l.categoryFood, 'cash', 9.0, 25, 13, t.lunch),
       (l.categoryGroceries, 'bank', 48.0, 33, 17, t.supermarket),
       (l.categoryPhoneBill, 'mobile', 15000.0, 36, 18, t.airtime),
-      (l.categoryCoffee, 'cash', 3500.0, 40, 9, null),
-      (l.categoryGroceries, 'cash', 52000.0, 44, 10, t.market),
-      (l.categoryHealthcare, 'cash', 18000.0, 50, 15, t.pharmacy),
+      (l.categoryCoffee, 'cash', 3.5, 40, 9, null),
+      (l.categoryGroceries, 'cash', 27.0, 44, 10, t.market),
+      (l.categoryHealthcare, 'cash', 8.0, 50, 15, t.pharmacy),
     ];
     // Paid on the 5th, this month (when past) and the month before.
     final rents = [
