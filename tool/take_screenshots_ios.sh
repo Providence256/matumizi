@@ -65,7 +65,21 @@ for entry in "${DEVICES[@]}"; do
     # The app follows the phone's language (until chosen in the settings,
     # which demo mode forgets at each launch).
     xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array "$lang"
-    xcrun simctl spawn "$udid" defaults write -g AppleLocale "$lang"
+    case "$lang" in
+      en) locale=en_US ;;
+      fr) locale=fr_FR ;;
+      *) locale="$lang" ;;
+    esac
+    xcrun simctl spawn "$udid" defaults write -g AppleLocale "$locale"
+    # The status bar (the iPad shows the date) only reads the region at
+    # boot: restart, then clean the status bar again.
+    xcrun simctl shutdown "$udid"
+    xcrun simctl boot "$udid"
+    xcrun simctl bootstatus "$udid" >/dev/null
+    xcrun simctl ui "$udid" appearance "$APPEARANCE"
+    xcrun simctl status_bar "$udid" override --time 9:41 \
+      --dataNetwork wifi --wifiBars 3 --cellularBars 4 \
+      --batteryState charged --batteryLevel 100
     out="$PWD/screenshots/ios/$APPEARANCE/$lang/$name"
     mkdir -p "$out"
     echo "→ $name, $lang, $APPEARANCE"
