@@ -28,6 +28,22 @@ SERIAL="emulator-$PORT"
 DEVICES=("phone|pixel_9" "tablet_10|pixel_tablet")
 [ "$APPEARANCE" = dark ] && NIGHT=yes || NIGHT=no
 
+# A clean status bar: 9:41, full battery and Wi-Fi (no "!"), no mobile
+# signal, no notifications. Sent again before each run, in case SystemUI
+# lost part of it.
+clean_status_bar() {
+  local cmd action
+  for cmd in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" \
+    "network -e wifi show -e level 4 -e fully true" "network -e mobile hide" \
+    "notifications -e visible false"; do
+    set -- $cmd
+    action="$1"; shift
+    "$ADB" -s "$SERIAL" shell am broadcast -a com.android.systemui.demo \
+      -e command "$action" "$@" >/dev/null
+  done
+  sleep 2
+}
+
 AVD=""
 cleanup() {
   "$ADB" -s "$SERIAL" emu kill >/dev/null 2>&1 || true
@@ -51,24 +67,23 @@ for entry in "${DEVICES[@]}"; do
   until [ "$("$ADB" -s "$SERIAL" shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do
     sleep 2
   done
+  # SystemUI drops demo commands sent too early, and the real network
+  # icons that come up later sit beside the demo ones: wait for the
+  # network to be up and settled first.
+  until "$ADB" -s "$SERIAL" shell dumpsys connectivity | grep -q IS_VALIDATED; do
+    sleep 2
+  done
+  sleep 15
 
   "$ADB" -s "$SERIAL" install -r "$APK" >/dev/null
   "$ADB" -s "$SERIAL" shell cmd uimode night "$NIGHT"
-  # A clean status bar: 9:41, full battery and signal, no notifications.
   "$ADB" -s "$SERIAL" shell settings put global sysui_demo_allowed 1
-  for cmd in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" \
-    "network -e wifi show -e level 4" "network -e mobile hide" \
-    "notifications -e visible false"; do
-    set -- $cmd
-    action="$1"; shift
-    "$ADB" -s "$SERIAL" shell am broadcast -a com.android.systemui.demo \
-      -e command "$action" "$@" >/dev/null
-  done
 
   for lang in "${LANGS[@]}"; do
     # The app follows the language Android gives it (until chosen in the
     # settings, which demo mode forgets at each launch).
     "$ADB" -s "$SERIAL" shell cmd locale set-app-locales app.matumizi --locales "$lang"
+    clean_status_bar
     out="$PWD/screenshots/android/$APPEARANCE/$lang/$name"
     mkdir -p "$out"
     echo "→ $name, $lang, $APPEARANCE"
