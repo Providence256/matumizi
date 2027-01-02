@@ -34,8 +34,8 @@ class PeriodBarChart extends StatelessWidget {
         barTouchData: BarTouchData(
           enabled: true,
           touchTooltipData: BarTouchTooltipData(
-            tooltipBgColor: palette.chartTooltip,
-            tooltipRoundedRadius: 10,
+            getTooltipColor: (_) => palette.chartTooltip,
+            tooltipBorderRadius: BorderRadius.circular(10),
             getTooltipItem: (group, groupIndex, rod, rodIndex) =>
                 BarTooltipItem(
                   MoneyFormat.format(rod.toY, currency),
@@ -68,8 +68,8 @@ class PeriodBarChart extends StatelessWidget {
             ),
         ],
       ),
-      swapAnimationDuration: const Duration(milliseconds: 700),
-      swapAnimationCurve: Curves.easeOutCubic,
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeOutCubic,
     );
   }
 

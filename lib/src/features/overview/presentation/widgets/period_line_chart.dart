@@ -35,8 +35,8 @@ class PeriodLineChart extends StatelessWidget {
         maxX: math.max(series.labels.length - 1, 1).toDouble(),
         lineTouchData: LineTouchData(
           touchTooltipData: LineTouchTooltipData(
-            tooltipBgColor: palette.chartTooltip,
-            tooltipRoundedRadius: 10,
+            getTooltipColor: (_) => palette.chartTooltip,
+            tooltipBorderRadius: BorderRadius.circular(10),
             getTooltipItems: (spots) => [
               for (final spot in spots)
                 LineTooltipItem(

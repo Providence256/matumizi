@@ -39,7 +39,10 @@ val demoMode = (project.findProperty("dart-defines") as String?)
 
 android {
     namespace = "app.matumizi"
-    compileSdk = flutter.compileSdkVersion
+    // Above Flutter's default (36): flutter_local_notifications 23 and
+    // flutter_secure_storage 11 compile against API 37. Only the APIs the
+    // app can call; the target (targetSdk) stays Flutter's.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
