@@ -120,7 +120,7 @@ Résultat : `lib/` ne contient plus que `main.dart`, `firebase_options.dart` (g�
 - [x] `lib/src/app.dart` : `MyApp` (`MaterialApp.router`, thèmes, l10n).
 - [x] `lib/src/app_bootstrap.dart` : classe `AppBootstrap` avec `initCommon()`, `createRootWidget()` et `startServices()` (rappels, transactions récurrentes, widget d'accueil, planificateurs).
 - [x] `lib/src/app_bootstrap_firebase.dart` : extension `createFirebaseProviderContainer()` (Firebase, Hive, notifications, verrouillage, synchronisation, session, suppression de compte).
-- [ ] `lib/src/app_bootstrap_fakes.dart` : **reporté en 7.1**, parce qu'il a besoin des dépôts factices qui y sont créés. Un fichier vide aujourd'hui ne servirait à rien.
+- [x] `lib/src/app_bootstrap_fakes.dart` : reporté en 7.1, puis fait le 22 décembre 2026 (extension `createFakesProviderContainer()`, utilisée par le mode démo).
 - [x] L'ouverture d'un écran depuis une notification ou depuis le widget d'accueil est dans `lib/src/routing/launch_route_handler.dart`. Je l'ai mise dans `routing/` plutôt que dans `home_widget/application/`, parce qu'elle gère aussi les notifications et pilote le routeur.
 
 **Modèles vers le `domain/` de leur fonctionnalité**
@@ -431,7 +431,7 @@ Méthode : chaque widget sorti devient un fichier de `widgets/`. Il devient publ
   - déployer les nouvelles règles : `firebase login --reauth`, puis `firebase deploy --only firestore:rules`. Dès ce moment, Moteki ne peut plus lire ni écrire ses données dans ce projet.
 - [x] Ré-enregistrer les apps dans Firebase, pour l'instant dans `expense-tracker-96bbb` : `flutterfire configure --project=expense-tracker-96bbb --platforms=android,ios --android-package-name=app.matumizi --ios-bundle-id=app.matumizi` (5 décembre 2026). Nouvelles apps : Android `1:567896834896:android:0084b78e6d1c8d475ae255`, iOS `1:567896834896:ios:32c17f26598e7c565ae255`.
 - [x] Régénérer `google-services.json`, `GoogleService-Info.plist` et `firebase_options.dart` (fait par la commande ci-dessus). Vérifié : `flutter build apk --debug` et `flutter build ios --debug --no-codesign` passent.
-- [ ] Quand vous voulez : supprimer dans la console Firebase les anciennes apps `com.example.expense_tracker` (Android) et `com.example.expenseTracker` (iOS), qui ne servent plus.
+- [x] Supprimer dans la console Firebase les anciennes apps `com.example.expense_tracker` (Android) et `com.example.expenseTracker` (iOS) : vérifié le 31 décembre 2026, elles n'y sont plus. Le projet n'a que `matumizi (android)` (`app.matumizi`), `matumizi (ios)` (`app.matumizi`) et `matumizi (web)`.
 - Moteki retiré (14 décembre 2026) : les comptes et les données ne sont plus partagés avec une autre app, étapes de la console faites le 15 décembre 2026.
 - [x] Remplacer `android:label="expense_tracker"` par « Matumizi ».
 - [x] Remplacer `CFBundleName` (`expense_tracker`) et `CFBundleDisplayName` (« Expense Tracker ») par « Matumizi ».
@@ -731,7 +731,10 @@ Site public fait le 19 décembre 2026 dans `website/` (Jekyll, à partir du mod�
   - Date fixe (lundi 15 juin 2026) : l'app lit l'heure par `clock.now()` (paquet `clock`) au lieu de `DateTime.now()` (52 appels remplacés), et le test la fige avec `withClock`. La CI refuse un `DateTime.now()` dans `lib/`.
   - Défaut corrigé au passage : les libellés des boutons principaux (`ElevatedButton`) et du bouton de devise à côté des montants n'avaient pas de police, et s'affichaient sur téléphone dans celle du système (San Francisco, Roboto) au lieu de Poppins. C'étaient les « barres blanches » des captures.
 - [x] Les mêmes captures en français et en anglais (48 captures en tout).
-- [ ] Une implémentation factice (`FakeXRepository`, en mémoire) pour chaque dépôt, utilisée par `app_bootstrap_fakes.dart` et par les tests. Fait pour ce qui touche l'extérieur (connexion, taux de change, stockage sécurisé, notifications) ; les dépôts Hive restent réels (dossier à part), ce qui suffit au mode démo.
+- [x] Une implémentation factice pour chaque dépôt qui touche l'extérieur, vérifié le 31 décembre 2026 :
+  - dans `lib/` (mode démo et tests) : connexion (`FakeAuthRepository`), taux de change (`FakeExchangeRateRemoteRepository`), stockage sécurisé (`InMemorySecureStore`), notifications (`SilentNotificationService`) ;
+  - dans `test/helpers/` : synchronisation Firestore (`FakeServer`), photos distantes (`FakeAttachmentRemote`), statistiques et performances (`FakeAnalyticsClient`, `FakePerformanceClient`), avis (`FakeInAppReview`) ; dans leurs tests : rapports de plantage (`FakeCrashReporter`), réseau des taux (`FakeRemote`).
+  - Les dépôts Hive restent réels, dans un dossier à part (temporaire pour les tests, `documents/demo` pour le mode démo), comme décidé le 23 décembre 2026 : ils ne touchent rien hors de l'appareil, et les tester sur un vrai Hive trouve plus de défauts qu'un faux en mémoire.
 - [x] Créer `lib/src/app_bootstrap_fakes.dart` (extension `createFakesProviderContainer()`), reporté depuis 1.1 : fait le 22 décembre 2026.
 - [x] Mode démo (`--dart-define=DEMO=true`), fait le 22 décembre 2026 et vérifié sur un simulateur iPhone 17 Pro Max :
   - choisi dans `main.dart` par une constante : dans une build normale, le code du mode démo n'est pas inclus ;
@@ -872,7 +875,7 @@ Faits le 23 décembre 2026 (`integration_test/app_flows_test.dart`), sur l'app r
 - [ ] App Check imposé.
 - [ ] Crashlytics reçoit bien un plantage de test.
 - [ ] Suppression de compte testée de bout en bout.
-- [x] Aucun identifiant `com.example` restant, vérifié le 30 décembre 2026 : Android (`applicationId`, `namespace`, dossier Kotlin), iOS (les 9 réglages de bundle : app, widget, tests), fichiers Firebase et paquet Dart utilisent tous `app.matumizi` ou `matumizi`. Le schéma des liens du widget, `expensetracker://` (ancien nom), est devenu `matumizi://`. Restent seulement les anciennes apps dans la console Firebase (voir 2.1).
+- [x] Aucun identifiant `com.example` restant, vérifié le 30 décembre 2026 : Android (`applicationId`, `namespace`, dossier Kotlin), iOS (les 9 réglages de bundle : app, widget, tests), fichiers Firebase et paquet Dart utilisent tous `app.matumizi` ou `matumizi`. Le schéma des liens du widget, `expensetracker://` (ancien nom), est devenu `matumizi://`. Les anciennes apps de la console Firebase n'y sont plus non plus (vérifié le 31 décembre 2026, voir 2.1).
 
 **Envoi**
 
