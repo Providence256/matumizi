@@ -1,5 +1,5 @@
 import 'package:matumizi/src/utils/time_of_day_x.dart';
-import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/account/application/accounts_service.dart';
 import 'package:matumizi/src/features/transfer/domain/transfer.dart';
 import 'package:matumizi/src/features/transfer/presentation/transfer_form_data.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
@@ -14,12 +14,12 @@ class TransferFormController extends _$TransferFormController {
   @override
   TransferFormData build(Transfer? transfer) {
     if (transfer == null) return TransferFormData();
-    final accountRepo = ref.read(accountsRepositoryProvider);
+    // From the provider: the default account's name in the app's language.
+    // Null if the account was deleted: the user must pick another.
     return TransferFormData(
       id: transfer.id,
-      // Null if the account was deleted: the user must pick another.
-      transferFrom: accountRepo.getById(transfer.fromAccountId),
-      transferTo: accountRepo.getById(transfer.toAccountId),
+      transferFrom: ref.read(accountByIdProvider(transfer.fromAccountId)),
+      transferTo: ref.read(accountByIdProvider(transfer.toAccountId)),
       amountFrom: transfer.amountFrom,
       amountTo: transfer.amountTo,
       date: transfer.date,

@@ -131,7 +131,7 @@ class AccountPickerSheet extends ConsumerWidget {
                         index: index,
                         child: _AccountRow(
                           account: account,
-                          selected: account == selectedAccount,
+                          selected: account.id == selectedAccount?.id,
                           onTap: () {
                             onAccountSelected(account);
                             Navigator.of(context).pop();

@@ -49,6 +49,17 @@ class SyncCollection<T> {
       await box.add(value as T);
     }
   }
+
+  /// Replaces the records [change] gives a new JSON for (null: left as it
+  /// is); the sync sends them to the cloud like any edit.
+  Future<void> rewriteAll(Json? Function(Json json) change) async {
+    for (final key in box.keys.toList()) {
+      final value = box.get(key);
+      if (value == null) continue;
+      final json = change(codec.encode(value));
+      if (json != null) await box.put(key, codec.decode(json));
+    }
+  }
 }
 
 /// Two-way sync between the user's Hive boxes and the cloud.
