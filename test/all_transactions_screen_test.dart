@@ -17,6 +17,7 @@ import 'package:matumizi/src/utils/local_storage/hive_data_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matumizi/src/features/settings/application/app_locale.dart';
 import 'package:toastification/toastification.dart';
 
 final usd = Currency(code: 'USD', name: 'US Dollar', symbol: '\$');
@@ -85,6 +86,10 @@ Transaction tx(
 Widget app(List<Transaction> transactions) => ProviderScope(
   overrides: [
     dataStoreProvider.overrideWithValue(FakeDataStore()),
+    // The accounts list follows the app's language (default account name).
+    appLocalizationsProvider.overrideWithValue(
+      lookupAppLocalizations(const Locale('en')),
+    ),
     accountsRepositoryProvider.overrideWithValue(
       FakeAccountRepository([mainAccount]),
     ),

@@ -9,6 +9,7 @@ import 'package:matumizi/src/features/currency/domain/currency.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matumizi/src/features/settings/application/app_locale.dart';
 import 'package:intl/intl.dart';
 
 final eur = Currency(code: 'EUR', name: 'Euro', symbol: '€');
@@ -57,6 +58,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          // The accounts list follows the app's language.
+          appLocalizationsProvider.overrideWithValue(
+            lookupAppLocalizations(const Locale('en')),
+          ),
           accountsRepositoryProvider.overrideWithValue(FakeAccountRepository()),
           transferListProvider.overrideWith(
             (ref) => Stream.value([

@@ -1,23 +1,31 @@
 import 'package:matumizi/src/features/currency/application/exchange_rate_service.dart';
+import 'package:matumizi/src/features/account/application/default_account_name.dart';
 import 'package:matumizi/src/features/account/data/account_repository.dart';
 import 'package:matumizi/src/features/account/domain/account.dart';
 import 'package:matumizi/src/features/currency/application/currency_service.dart';
+import 'package:matumizi/src/features/settings/application/app_locale.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'accounts_service.g.dart';
 
-/// Every account of the user, kept up to date with the repository.
+/// Every account of the user, kept up to date with the repository. The
+/// default account's name follows the app's language (see
+/// [withLocalizedName]).
 @Riverpod(keepAlive: true, name: 'accountsProvider')
 class AccountController extends _$AccountController {
   @override
   List<Account> build() {
     final repository = ref.watch(accountsRepositoryProvider);
+    final l10n = ref.watch(appLocalizationsProvider);
+    List<Account> shown(List<Account> accounts) => [
+      for (final account in accounts) withLocalizedName(account, l10n),
+    ];
     final subscription = repository.watchAll().listen(
-      (accounts) => state = accounts,
+      (accounts) => state = shown(accounts),
     );
     ref.onDispose(subscription.cancel);
-    return repository.getAll();
+    return shown(repository.getAll());
   }
 }
 

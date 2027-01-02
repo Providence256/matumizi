@@ -4,7 +4,7 @@ import 'package:matumizi/src/utils/async_value_ui.dart';
 import 'package:matumizi/src/common_widgets/app_bar_title.dart';
 import 'package:matumizi/src/common_widgets/custom_dialog.dart';
 import 'package:matumizi/src/common_widgets/primary_button.dart';
-import 'package:matumizi/src/features/account/data/account_repository.dart';
+import 'package:matumizi/src/features/account/application/accounts_service.dart';
 import 'package:matumizi/src/features/category/data/category_repository.dart';
 import 'package:matumizi/src/features/recurring/domain/recurring_transaction.dart';
 import 'package:matumizi/src/features/transaction/presentation/transaction_controller.dart';
@@ -78,9 +78,8 @@ class _TransactionScreenState extends ConsumerState<TransactionScreen> {
 
     final data = TransactionFormData.fromTransaction(
       transaction,
-      account: ref
-          .read(accountsRepositoryProvider)
-          .getById(transaction.accountId),
+      // From the provider: the default account's name in the app's language.
+      account: ref.read(accountByIdProvider(transaction.accountId)),
       category: ref
           .read(categoryRepositoryProvider)
           .getAll()
