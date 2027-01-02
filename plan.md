@@ -614,8 +614,8 @@ Décision du 15 décembre 2026 : Google maintenant ; Apple quand l'Apple Develop
 - [x] Supprimer tous les fichiers distants quand on supprime le compte : dans l'app (après Firestore, qui échoue tout de suite hors ligne ; si Storage échoue, la suppression est annulée et les photos seront renvoyées) et sur la page web de suppression (CSP mise à jour).
 - [x] Tests : `test/attachment_sync_test.dart` (13), `sync_test.dart` (3 nouveaux, remplacent « attachments stay on their phone »), `transaction_details_test.dart` (2 : photo téléchargée puis affichée, photo indisponible).
 - [x] Politique de confidentialité (FR et EN : section « Les photos de reçus », Cloud Storage dans le tableau des services), `docs/fiches_stores.md` (Photos cochées sur Play et App Store), README.
-- [ ] **À faire par vous** : passer le projet Firebase sur le forfait **Blaze** et créer une alerte de budget ; puis Storage > Commencer, emplacement **us-central1** (pour le volume gratuit), mode production.
-- [ ] Ensuite (avec votre accord) : `firebase deploy --only storage` pour les règles, et `firebase deploy --only hosting` pour la politique de confidentialité et la page de suppression.
+- [x] **À faire par vous** : passer le projet Firebase sur le forfait **Blaze** et créer une alerte de budget ; puis Storage > Commencer, emplacement **us-central1** (pour le volume gratuit), mode production. Fait par vous (confirmé le 2 janvier 2027).
+- [x] Ensuite (avec votre accord) : `firebase deploy --only storage` pour les règles, et `firebase deploy --only hosting` pour la politique de confidentialité et la page de suppression. Règles Storage déployées le 2 janvier 2027, après les 13 cas de `tool/check_storage_rules.sh` dans l'émulateur ; le vrai stockage (`expense-tracker-96bbb.firebasestorage.app`) refuse bien l'accès sans connexion (403). Site déployé le 31 décembre 2026.
 - [ ] Essai réel sur deux appareils (simulateur et téléphone) : photo prise sur l'un, visible sur l'autre ; retirée sur l'un, effacée sur l'autre et dans la console Storage.
 
 ### 4.4 Données locales — ✅ code fait le 18 décembre 2026, essai sur téléphone à faire
