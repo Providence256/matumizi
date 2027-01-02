@@ -92,7 +92,7 @@ FlTitlesData chartTitles(
             return const SizedBox.shrink();
           }
           return SideTitleWidget(
-            axisSide: meta.axisSide,
+            meta: meta,
             space: 4,
             child: FittedBox(
               fit: BoxFit.scaleDown,
