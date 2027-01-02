@@ -202,7 +202,10 @@ class _PressableScaleState extends State<PressableScale> {
   bool _pressed = false;
 
   void _set(bool pressed) {
-    if (_pressed != pressed) setState(() => _pressed = pressed);
+    // The finger can lift after the widget is gone: a list item scrolled
+    // away by a fling, or a screen closed by the tap itself.
+    if (!mounted || _pressed == pressed) return;
+    setState(() => _pressed = pressed);
   }
 
   @override
