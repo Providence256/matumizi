@@ -153,4 +153,30 @@ void main() {
     expect(find.text('profile'), findsNothing);
     expect(find.text('home'), findsOneWidget);
   });
+
+  testWidgets('a pressed card removed before the finger lifts: no error', (
+    tester,
+  ) async {
+    final shown = ValueNotifier(true);
+    await tester.pumpWidget(
+      app(
+        ValueListenableBuilder<bool>(
+          valueListenable: shown,
+          builder: (context, value, _) => value
+              ? const PressableScale(child: Text('card'))
+              : const SizedBox(),
+        ),
+      ),
+    );
+    final finger = await tester.startGesture(
+      tester.getCenter(find.text('card')),
+    );
+    await tester.pump();
+    // Like a list item scrolled away by a fling while still pressed.
+    shown.value = false;
+    await tester.pump();
+    await finger.up();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
 }
