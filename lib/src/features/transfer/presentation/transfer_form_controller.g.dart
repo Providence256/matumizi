@@ -66,7 +66,7 @@ final class TransferFormControllerProvider
 }
 
 String _$transferFormControllerHash() =>
-    r'4044440a5f1fc888dd4b036f46510d259671c4ec';
+    r'2d39b0c2ce4f837affe83be287d44e48b20b59dc';
 
 /// The new / edit transfer form. Keyed by the transfer being edited, or
 /// null for a new one.

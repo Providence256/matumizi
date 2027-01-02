@@ -8,15 +8,21 @@ part of 'accounts_service.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Every account of the user, kept up to date with the repository.
+/// Every account of the user, kept up to date with the repository. The
+/// default account's name follows the app's language (see
+/// [withLocalizedName]).
 
 @ProviderFor(AccountController)
 final accountsProvider = AccountControllerProvider._();
 
-/// Every account of the user, kept up to date with the repository.
+/// Every account of the user, kept up to date with the repository. The
+/// default account's name follows the app's language (see
+/// [withLocalizedName]).
 final class AccountControllerProvider
     extends $NotifierProvider<AccountController, List<Account>> {
-  /// Every account of the user, kept up to date with the repository.
+  /// Every account of the user, kept up to date with the repository. The
+  /// default account's name follows the app's language (see
+  /// [withLocalizedName]).
   AccountControllerProvider._()
     : super(
         from: null,
@@ -44,9 +50,11 @@ final class AccountControllerProvider
   }
 }
 
-String _$accountControllerHash() => r'd6f3f1ef0621b8cb6870f9e899f18114835e99e6';
+String _$accountControllerHash() => r'eb0a1d8b720a77474b3face8deccc1301adbd796';
 
-/// Every account of the user, kept up to date with the repository.
+/// Every account of the user, kept up to date with the repository. The
+/// default account's name follows the app's language (see
+/// [withLocalizedName]).
 
 abstract class _$AccountController extends $Notifier<List<Account>> {
   List<Account> build();
